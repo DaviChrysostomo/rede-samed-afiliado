@@ -215,7 +215,9 @@
     const photos = section.querySelectorAll('.story-layer');
     return {
       section,
-      stage: section.querySelector('.story-stage'),
+      frame: section.querySelector('.story-frame'),
+      panel: section.querySelector('.story-mobile-panel'),
+      track: section.querySelector('.story-mobile-track'),
       activeIndex: -1,
       steps: Array.from(section.querySelectorAll('.story-step'),(step,index) => ({
         step,
@@ -225,11 +227,17 @@
     };
   });
   const storyWide = matchMedia('(min-width: 790px)');
+  const storyMobile = matchMedia('(max-width: 789px) and (min-height: 560px)');
 
   function updateStoryMode() {
-    const enabled = !reducedMotion.matches;
-    for (const { section, steps } of stories) {
+    const enabled = !reducedMotion.matches && (storyWide.matches || storyMobile.matches);
+    const mobile = enabled && storyMobile.matches;
+    for (const story of stories) {
+      const { section, frame, steps } = story;
+      story.activeIndex = -2;
       section.classList.toggle('is-scroll-story',enabled);
+      section.classList.toggle('is-mobile-scroll-story',mobile);
+      if (mobile) frame.style.setProperty('--story-count',String(steps.length));
       if (enabled && !steps[0].heading.querySelector('.story-word')) {
         for (const { heading } of steps) prepareStoryWords(heading);
       }
@@ -238,14 +246,20 @@
   }
 
   function paintStory(story, viewport) {
-    const { section, stage, steps } = story;
+    const { section, frame, panel, track, steps } = story;
+    if (!section.classList.contains('is-scroll-story')) return;
     const bounds = section.getBoundingClientRect();
     if (bounds.bottom <= 0 || bounds.top >= viewport) return;
 
-    const readingLine = storyWide.matches
-      ? viewport * .68
-      : Math.min(viewport - 18,Math.max(viewport * .77,stage.getBoundingClientRect().bottom + 22));
-    const activeIndex = steps.findLastIndex(({ heading }) => heading.getBoundingClientRect().top <= readingLine);
+    let activeIndex;
+    if (storyMobile.matches) {
+      const stickyTop = parseFloat(getComputedStyle(panel).top);
+      const distance = Math.max(0,stickyTop - frame.getBoundingClientRect().top);
+      const interval = track.offsetHeight / steps.length;
+      activeIndex = Math.min(steps.length - 1,Math.floor(distance / interval));
+    } else {
+      activeIndex = steps.findLastIndex(({ heading }) => heading.getBoundingClientRect().top <= viewport * .68);
+    }
     if (activeIndex === story.activeIndex) return;
 
     // Scroll position selects the scene. CSS controls the timing of its transitions.
@@ -254,6 +268,7 @@
     steps.forEach(({ step, photo },index) => {
       const visible = index <= activeIndex;
       step.classList.toggle('is-story-step-visible',visible);
+      step.classList.toggle('is-story-step-current',index === activeIndex);
       photo.classList.toggle('is-story-photo-visible',visible);
     });
   }
@@ -298,6 +313,7 @@
       const readingLine = Math.round(window.innerHeight * .55);
       const candidates = direction > 0 ? stories : [...stories].reverse();
       for (const { section } of candidates) {
+        if (!section.classList.contains('is-scroll-story')) continue;
         const bounds = section.getBoundingClientRect();
         const start = Math.round(y + bounds.top - readingLine);
         const end = Math.round(y + bounds.bottom - readingLine);
@@ -403,6 +419,8 @@
   window.addEventListener('scroll',schedule,{passive:true});
   wide.addEventListener('change',schedule);
   window.addEventListener('resize',schedule,{passive:true});
+  storyWide.addEventListener('change',updateStoryMode);
+  storyMobile.addEventListener('change',updateStoryMode);
   reducedMotion.addEventListener('change',updateStoryMode);
   updateStoryMode();
 })();

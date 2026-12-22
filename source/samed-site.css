@@ -206,6 +206,8 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
 .hero-promise{font-size:clamp(1.16rem,3.35vw,1.7rem);line-height:1.22;font-weight:680;letter-spacing:-.039em;margin-bottom:13px}
 .home-story{background:#eaf2e7}
 .story-frame{min-width:0}
+.story-mobile-panel{display:contents}
+.story-mobile-track{display:none}
 .story-stage{min-width:0;margin:0;pointer-events:none}
 .story-stage-images{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:16/10;border-radius:18px;background:#dcebd9}
 .story-layer{display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%}
@@ -247,6 +249,26 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
  }
  .is-scroll-story .is-story-step-visible .story-word{
   opacity:1;transform:none;transition-delay:calc(var(--word-order,0) * 35ms);
+ }
+ .is-mobile-scroll-story .story-mobile-panel{
+  display:block;position:sticky;top:76px;z-index:2;
+  padding-block:4px 15px;background:var(--story-backdrop,#eaf2e7);
+ }
+ .is-mobile-scroll-story .story-stage{position:static;padding:0}
+ .is-mobile-scroll-story .story-stage-images{height:clamp(128px,23svh,209px)}
+ .is-mobile-scroll-story .story-mobile-track{display:block;height:calc(var(--story-count) * clamp(246px,52svh,440px))}
+ .is-mobile-scroll-story .story-steps{display:grid;margin-top:16px}
+ .is-mobile-scroll-story .story-step{grid-area:1/1;align-content:start;min-height:0;padding:0;visibility:hidden}
+ .is-mobile-scroll-story .story-step.is-story-step-current{visibility:visible}
+ .is-mobile-scroll-story .story-step h2,.is-mobile-scroll-story .story-step h3{
+  max-width:22ch;font-size:clamp(1.45rem,5.7vw,2.15rem);line-height:1.07;
+ }
+ .is-mobile-scroll-story .story-step .intro{margin-top:8px;font-size:clamp(.92rem,3.9vw,1.0625rem);line-height:1.4}
+ .is-mobile-scroll-story .story-step .text-link{margin-top:10px}
+ @media(max-width:789px) and (min-height:720px){
+  .is-mobile-scroll-story .story-stage-images{height:clamp(190px,35svh,330px)}
+  .is-mobile-scroll-story .story-steps{margin-top:20px}
+  .is-mobile-scroll-story .story-step h2,.is-mobile-scroll-story .story-step h3{font-size:clamp(1.65rem,7vw,2.65rem)}
  }
  @media(min-width:790px){
   .is-scroll-story .story-stage{top:clamp(88px,14svh,148px)}

@@ -67,29 +67,32 @@ function home(plusPrice) {
 
   <section class="section home-story" id="historia" aria-label="Como os benefícios acompanham sua rotina" data-scroll-story>
     <div class="wrap story-frame">
-      <figure class="story-stage" aria-hidden="true">
-        <div class="story-stage-images">
-          ${img('home/carteirinha.webp','','class="story-layer story-layer--member" loading="lazy" width="740" height="740"')}
-          ${img('home/Telemedicina_24h_e_Especialistas.webp','','class="story-layer" loading="lazy" width="750" height="750"')}
-          ${img('home/Consultas_e_Exames.webp','','class="story-layer" loading="lazy" width="750" height="750"')}
+      <div class="story-mobile-panel">
+        <figure class="story-stage" aria-hidden="true">
+          <div class="story-stage-images">
+            ${img('home/carteirinha.webp','','class="story-layer story-layer--member" loading="lazy" width="740" height="740"')}
+            ${img('home/Telemedicina_24h_e_Especialistas.webp','','class="story-layer" loading="lazy" width="750" height="750"')}
+            ${img('home/Consultas_e_Exames.webp','','class="story-layer" loading="lazy" width="750" height="750"')}
+          </div>
+          <div class="story-meter"><span></span></div>
+        </figure>
+        <div class="story-steps">
+          <article class="story-step">
+            <h2 data-story-text>Mais opções de cuidado. <em>Mais liberdade para escolher.</em></h2>
+            <p class="intro">Conte com uma mensalidade que você conhece de antemão e planeje com tranquilidade o que faz sentido para a sua rotina.</p>
+          </article>
+          <article class="story-step">
+            <h2 data-story-text>Quando precisar, <em>fale com um médico.</em></h2>
+            <p class="intro">O plantão online funciona 24 horas. Você também pode agendar consultas com especialistas conforme as condições da sua assinatura.</p>
+          </article>
+          <article class="story-step">
+            <h2 data-story-text>O cuidado começa <em>sem carência.</em></h2>
+            <p class="intro">Os benefícios podem ser usados após a ativação. Compare os planos e escolha os serviços que fazem sentido para você e sua família.</p>
+            <a class="text-link" href="#planos" data-route>Comparar planos <span aria-hidden="true">↓</span></a>
+          </article>
         </div>
-        <div class="story-meter"><span></span></div>
-      </figure>
-      <div class="story-steps">
-        <article class="story-step">
-          <h2 data-story-text>Mais opções de cuidado. <em>Mais liberdade para escolher.</em></h2>
-          <p class="intro">Conte com uma mensalidade que você conhece de antemão e planeje com tranquilidade o que faz sentido para a sua rotina.</p>
-        </article>
-        <article class="story-step">
-          <h2 data-story-text>Quando precisar, <em>fale com um médico.</em></h2>
-          <p class="intro">O plantão online funciona 24 horas. Você também pode agendar consultas com especialistas conforme as condições da sua assinatura.</p>
-        </article>
-        <article class="story-step">
-          <h2 data-story-text>O cuidado começa <em>sem carência.</em></h2>
-          <p class="intro">Os benefícios podem ser usados após a ativação. Compare os planos e escolha os serviços que fazem sentido para você e sua família.</p>
-          <a class="text-link" href="#planos" data-route>Comparar planos <span aria-hidden="true">↓</span></a>
-        </article>
       </div>
+      <div class="story-mobile-track" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -100,17 +103,20 @@ function home(plusPrice) {
         <p class="intro story-intro">Saiba com quais serviços você pode contar no dia a dia e quais benefícios fazem parte de cada plano.</p>
       </div>
       <div class="story-frame">
-        <figure class="story-stage" aria-hidden="true">
-          <div class="story-stage-images">
-            ${benefits.map(([file]) => img('home/'+file+'.webp','','class="story-layer" loading="lazy" width="750" height="750"')).join('')}
+        <div class="story-mobile-panel">
+          <figure class="story-stage" aria-hidden="true">
+            <div class="story-stage-images">
+              ${benefits.map(([file]) => img('home/'+file+'.webp','','class="story-layer" loading="lazy" width="750" height="750"')).join('')}
+            </div>
+            <div class="story-meter"><span></span></div>
+          </figure>
+          <div class="story-steps">
+            ${benefits.map(([file,title,copy]) => '<article class="story-step">'+
+              img('home/'+file+'.webp','','class="story-step-photo" loading="lazy" width="750" height="750"')+
+              '<h3 data-story-text>'+title.replace(/(\S+(?:\s+\S+)?)$/u,'<em>$1</em>')+'</h3><p class="intro">'+copy+'</p></article>').join('')}
           </div>
-          <div class="story-meter"><span></span></div>
-        </figure>
-        <div class="story-steps">
-          ${benefits.map(([file,title,copy]) => '<article class="story-step">'+
-            img('home/'+file+'.webp','','class="story-step-photo" loading="lazy" width="750" height="750"')+
-            '<h3 data-story-text>'+title.replace(/(\S+(?:\s+\S+)?)$/u,'<em>$1</em>')+'</h3><p class="intro">'+copy+'</p></article>').join('')}
         </div>
+        <div class="story-mobile-track" aria-hidden="true"></div>
       </div>
     </div>
   </section>
