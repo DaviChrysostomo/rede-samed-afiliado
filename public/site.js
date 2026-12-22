@@ -261,8 +261,9 @@
   function enableReadingScroll() {
     if (!stories.length) return;
 
-    const pixelsPerSecond = 220;
-    const maxQueuedPixels = pixelsPerSecond * 1.25;
+    const pixelsPerSecond = 480;
+    const maxQueuedPixels = pixelsPerSecond * .45;
+    const releaseDistance = 24;
     const nativeInput = '.samed-chat, input, textarea, select, video, [contenteditable]';
     let frame = 0;
     let position = 0;
@@ -291,7 +292,7 @@
     }
 
     function pace(delta) {
-      if (!delta || reducedMotion.matches) return false;
+      if (!Number.isFinite(delta) || !delta || reducedMotion.matches) return false;
       const y = window.scrollY;
       const direction = Math.sign(delta);
       const readingLine = Math.round(window.innerHeight * .55);
@@ -300,7 +301,11 @@
         const bounds = section.getBoundingClientRect();
         const start = Math.round(y + bounds.top - readingLine);
         const end = Math.round(y + bounds.bottom - readingLine);
-        if (direction > 0 ? y >= end || y + delta <= start : y <= start || y + delta >= end) continue;
+        const remaining = direction > 0 ? end - y : y - start;
+        const reachesSection = direction > 0 ? y + delta > start : y + delta < end;
+        if (!reachesSection || remaining <= 2) continue;
+        // Release at the edge even when zoom rounds the final scroll position.
+        if (remaining <= releaseDistance && Math.abs(delta) >= remaining) continue;
 
         const entry = Math.max(start, Math.min(end, y));
         if (entry !== y) {
@@ -317,6 +322,7 @@
         }
         return true;
       }
+      stop();
       return false;
     }
 
@@ -339,6 +345,7 @@
       const vertical = Math.abs(delta) > Math.abs(touch.x - point.clientX);
       touch.x = point.clientX;
       touch.y = point.clientY;
+      if (!delta) return;
       if ((touch.captured || vertical) && pace(delta)) {
         touch.captured = true;
         event.preventDefault();
@@ -360,7 +367,6 @@
 
     reducedMotion.addEventListener('change',stop);
     window.addEventListener('hashchange',stop);
-    window.addEventListener('resize',stop,{ passive: true });
   }
 
   enableReadingScroll();
