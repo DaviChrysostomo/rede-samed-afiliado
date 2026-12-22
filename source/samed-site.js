@@ -212,11 +212,12 @@
   }
 
 
-const stories = Array.from(document.querySelectorAll('[data-scroll-story]'),section => {
+  const stories = Array.from(document.querySelectorAll('[data-scroll-story]'),section => {
     const photos = section.querySelectorAll('.story-layer');
     return {
       section,
       stage: section.querySelector('.story-stage'),
+      activeIndex: -1,
       steps: Array.from(section.querySelectorAll('.story-step'),(step,index) => ({
         step,
         heading: step.querySelector('[data-story-text]'),
@@ -225,7 +226,6 @@ const stories = Array.from(document.querySelectorAll('[data-scroll-story]'),sect
     };
   });
   const storyWide = matchMedia('(min-width: 790px)');
-  const clamp = value => Math.max(0,Math.min(1,value));
 
   function updateStoryMode() {
     const enabled = !reducedMotion.matches;
@@ -238,21 +238,24 @@ const stories = Array.from(document.querySelectorAll('[data-scroll-story]'),sect
     schedule();
   }
 
-  function paintStory({ section, stage, steps }, viewport) {
+  function paintStory(story, viewport) {
+    const { section, stage, steps } = story;
     const bounds = section.getBoundingClientRect();
     if (bounds.bottom <= 0 || bounds.top >= viewport) return;
 
     const readingLine = storyWide.matches
       ? viewport * .68
       : Math.min(viewport - 18,Math.max(viewport * .77,stage.getBoundingClientRect().bottom + 22));
-    const positions = steps.map(({ heading }) => heading.getBoundingClientRect().top);
-    const progress = clamp((readingLine - positions[0]) / (positions.at(-1) - positions[0] + 140));
-    section.style.setProperty('--story-progress',progress);
+    const activeIndex = steps.findLastIndex(({ heading }) => heading.getBoundingClientRect().top <= readingLine);
+    if (activeIndex === story.activeIndex) return;
 
+    // Scroll position selects the scene. CSS controls the timing of its transitions.
+    story.activeIndex = activeIndex;
+    section.style.setProperty('--story-progress',(activeIndex + 1) / steps.length);
     steps.forEach(({ step, photo },index) => {
-      const distance = readingLine - positions[index];
-      step.style.setProperty('--step-progress',clamp(distance / 140));
-      if (index > 0) photo.style.setProperty('--photo-progress',clamp((distance + 22) / 118));
+      const visible = index <= activeIndex;
+      step.classList.toggle('is-story-step-visible',visible);
+      photo.classList.toggle('is-story-photo-visible',visible);
     });
   }
 

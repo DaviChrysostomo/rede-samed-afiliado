@@ -233,14 +233,20 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
  .entered[data-story] .story-photo img{animation:story-photo .55s ease-out both}
  .is-scroll-story .story-stage{position:sticky;top:86px;z-index:2;align-self:start;background:var(--story-backdrop,#eaf2e7);padding-block:4px 10px}
  .is-scroll-story .story-stage-images{height:clamp(132px,23svh,215px);aspect-ratio:auto}
- .is-scroll-story .story-layer:not(:first-child){display:block;position:absolute;inset:0;clip-path:inset(0 calc((1 - var(--photo-progress,0)) * 100%) 0 0);transform:scale(calc(1.06 - var(--photo-progress,0) * .06))}
+ .is-scroll-story .story-layer:not(:first-child){
+  display:block;position:absolute;inset:0;clip-path:inset(0 100% 0 0);transform:scale(1.06);
+  transition:clip-path .52s ease-in-out,transform .52s ease-in-out;
+ }
+ .is-scroll-story .story-layer.is-story-photo-visible{clip-path:inset(0);transform:none}
  .is-scroll-story .story-meter{display:block}
+ .is-scroll-story .story-meter span{transition:transform .52s ease-in-out}
  .is-scroll-story .story-step{display:grid;align-content:center;min-height:clamp(265px,49svh,450px)}
  .is-scroll-story .story-word{
-  --word-progress:clamp(0,calc((var(--step-progress,0) - var(--word-order,0) * .052) * 2.6),1);
-  display:inline-block;
-  opacity:calc(.61 + .39 * var(--word-progress));
-  transform:translateY(calc(.37em * (1 - var(--word-progress))));
+  display:inline-block;opacity:.82;transform:translateY(.2em);
+  transition:opacity .36s ease-out,transform .36s ease-out;
+ }
+ .is-scroll-story .is-story-step-visible .story-word{
+  opacity:1;transform:none;transition-delay:calc(var(--word-order,0) * 35ms);
  }
  @media(min-width:790px){
   .is-scroll-story .story-stage{top:clamp(88px,14svh,148px)}
