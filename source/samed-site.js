@@ -259,6 +259,113 @@
     });
   }
 
+  function enableReadingScroll() {
+    if (!stories.length) return;
+
+    const pixelsPerSecond = 220;
+    const maxQueuedPixels = pixelsPerSecond * 1.25;
+    const nativeInput = '.samed-chat, input, textarea, select, video, [contenteditable]';
+    let frame = 0;
+    let position = 0;
+    let target = 0;
+    let previousTime;
+
+    function stop() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      previousTime = undefined;
+    }
+
+    function advance(time) {
+      if (Math.abs(window.scrollY - position) > 2) {
+        stop();
+        return;
+      }
+      const elapsed = Math.min(50, time - (previousTime ?? time));
+      previousTime = time;
+      const remaining = target - position;
+      const distance = Math.min(Math.abs(remaining), pixelsPerSecond * elapsed / 1000);
+      position += Math.sign(remaining) * distance;
+      window.scrollTo({ top: position, behavior: 'instant' });
+      if (distance < Math.abs(remaining)) frame = requestAnimationFrame(advance);
+      else stop();
+    }
+
+    function pace(delta) {
+      if (!delta || reducedMotion.matches) return false;
+      const y = window.scrollY;
+      const direction = Math.sign(delta);
+      const readingLine = Math.round(window.innerHeight * .55);
+      const candidates = direction > 0 ? stories : [...stories].reverse();
+      for (const { section } of candidates) {
+        const bounds = section.getBoundingClientRect();
+        const start = Math.round(y + bounds.top - readingLine);
+        const end = Math.round(y + bounds.bottom - readingLine);
+        if (direction > 0 ? y >= end || y + delta <= start : y <= start || y + delta >= end) continue;
+
+        const entry = Math.max(start, Math.min(end, y));
+        if (entry !== y) {
+          stop();
+          window.scrollTo({ top: entry, behavior: 'instant' });
+        } else if (frame && Math.abs(y - position) > 2) stop();
+
+        const queued = frame ? Math.max(0, direction * (target - position)) : 0;
+        const distance = Math.min(maxQueuedPixels, Math.abs(delta) - Math.abs(entry - y) + queued);
+        target = Math.max(start, Math.min(end, entry + direction * distance));
+        if (!frame) {
+          position = entry;
+          frame = requestAnimationFrame(advance);
+        }
+        return true;
+      }
+      return false;
+    }
+
+    window.addEventListener('wheel', event => {
+      if (event.defaultPrevented || !event.cancelable || event.ctrlKey || event.shiftKey || event.target.closest?.(nativeInput)) return;
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+      if (Math.abs(event.deltaY) > Math.abs(event.deltaX) && pace(event.deltaY * unit)) event.preventDefault();
+    }, { passive: false });
+
+    let touch;
+    window.addEventListener('touchstart', event => {
+      const point = event.touches[0];
+      touch = event.touches.length === 1 && !event.target.closest?.(nativeInput)
+        ? { x: point.clientX, y: point.clientY, captured: false } : undefined;
+    }, { passive: true });
+    window.addEventListener('touchmove', event => {
+      if (!touch || event.defaultPrevented || !event.cancelable || event.touches.length !== 1) return;
+      const point = event.touches[0];
+      const delta = touch.y - point.clientY;
+      const vertical = Math.abs(delta) > Math.abs(touch.x - point.clientX);
+      touch.x = point.clientX;
+      touch.y = point.clientY;
+      if ((touch.captured || vertical) && pace(delta)) {
+        touch.captured = true;
+        event.preventDefault();
+      } else if (touch.captured) {
+        // Keep the current swipe usable after it leaves the reading area.
+        stop();
+        window.scrollBy({ top: delta, behavior: 'instant' });
+        event.preventDefault();
+      }
+    }, { passive: false });
+
+    window.addEventListener('keydown', event => {
+      if (event.key === 'Escape') stop();
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.target.closest?.(nativeInput + ', button, a, summary')) return;
+      const page = window.innerHeight * .85;
+      const delta = {ArrowDown: 48, ArrowUp: -48, PageDown: page, PageUp: -page, ' ': event.shiftKey ? -page : page}[event.key];
+      if (pace(delta)) event.preventDefault();
+    });
+
+    reducedMotion.addEventListener('change',stop);
+    window.addEventListener('hashchange',stop);
+    window.addEventListener('resize',stop,{ passive: true });
+  }
+
+  enableReadingScroll();
+
   const hero = document.querySelector('.hero-image');
   const depths = new Set();
   let pending = false;
