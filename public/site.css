@@ -195,7 +195,7 @@ h3{font-size:1.15rem;line-height:1.22;letter-spacing:-.028em}
 @keyframes float{50%{translate:0 -5px}}
 @keyframes hero-enter{from{opacity:.65;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes section-enter{from{opacity:.7;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:no-preference){.hero-copy{animation:hero-enter .55s ease-out both}.entered{animation:section-enter .47s ease-out both}}
+@media(prefers-reduced-motion:no-preference){.hero-copy{animation:hero-enter .55s ease-out both}.entered{animation:section-enter calc(.47s * var(--reveal-timing,1)) ease-out both}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.hero-image{will-change:auto;transform:none}}
 
 @media(min-width:930px){.page-home .hero h1{font-size:clamp(3.1rem,5.75vw,4.75rem);letter-spacing:-.073em}}
@@ -229,26 +229,26 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
 }
 @media(prefers-reduced-motion:no-preference){
  .entered[data-story]{animation:none}
- .entered[data-story] .story-word{display:inline-block;animation:story-word .32s ease-out both;animation-delay:calc(var(--word-order) * 17ms)}
+ .entered[data-story] .story-word{display:inline-block;animation:story-word calc(.32s * var(--reveal-timing,1)) ease-out both;animation-delay:calc(var(--word-order) * 17ms * var(--reveal-timing,1))}
  .entered[data-story] em .story-word{animation-name:story-emphasis}
- .entered[data-story] .story-intro{animation:section-enter .4s ease-out .1s both}
- .entered[data-story] .story-photo img{animation:story-photo .55s ease-out both}
+ .entered[data-story] .story-intro{animation:section-enter calc(.4s * var(--reveal-timing,1)) ease-out calc(.1s * var(--reveal-timing,1)) both}
+ .entered[data-story] .story-photo img{animation:story-photo calc(.55s * var(--reveal-timing,1)) ease-out both}
  .is-scroll-story .story-stage{position:sticky;top:86px;z-index:2;align-self:start;background:var(--story-backdrop,#eaf2e7);padding-block:4px 10px}
  .is-scroll-story .story-stage-images{height:clamp(132px,23svh,215px);aspect-ratio:auto}
  .is-scroll-story .story-layer:not(:first-child){
   display:block;position:absolute;inset:0;clip-path:inset(0 100% 0 0);transform:scale(1.06);
-  transition:clip-path .52s ease-in-out,transform .52s ease-in-out;
+  transition:clip-path,transform;transition-duration:calc(.52s * var(--story-timing,1));transition-timing-function:ease-in-out;
  }
  .is-scroll-story .story-layer.is-story-photo-visible{clip-path:inset(0);transform:none}
  .is-scroll-story .story-meter{display:block}
- .is-scroll-story .story-meter span{transition:transform .52s ease-in-out}
+ .is-scroll-story .story-meter span{transition:transform calc(.52s * var(--story-timing,1)) ease-in-out}
  .is-scroll-story .story-step{display:grid;align-content:center;min-height:clamp(265px,49svh,450px)}
  .is-scroll-story .story-word{
   display:inline-block;opacity:.82;transform:translateY(.2em);
-  transition:opacity .36s ease-out,transform .36s ease-out;
+  transition:opacity,transform;transition-duration:calc(.36s * var(--story-timing,1));transition-timing-function:ease-out;
  }
  .is-scroll-story .is-story-step-visible .story-word{
-  opacity:1;transform:none;transition-delay:calc(var(--word-order,0) * 35ms);
+  opacity:1;transform:none;transition-delay:calc(var(--word-order,0) * 35ms * var(--story-stagger,1));
  }
  .is-mobile-scroll-story .story-mobile-panel{
   display:block;position:sticky;top:76px;z-index:2;

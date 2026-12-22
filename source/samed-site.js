@@ -195,21 +195,30 @@
     }
   }
 
+  const pendingReveals = new Set();
   if ('IntersectionObserver' in window) {
     const reveal = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
         reveal.unobserve(target);
-        if (reducedMotion.matches) continue;
-        if (target.hasAttribute('data-story')) {
-          for (const heading of target.querySelectorAll('[data-story-text]')) prepareStoryWords(heading);
-        }
-        target.classList.add('entered');
+        pendingReveals.add(target);
       }
+      if (pendingReveals.size) schedule();
     },{ threshold: .19 });
     for (const element of document.querySelectorAll('[data-reveal]')) reveal.observe(element);
   }
 
+  function paintReveals(timing) {
+    for (const target of pendingReveals) {
+      if (reducedMotion.matches) continue;
+      if (target.hasAttribute('data-story')) {
+        for (const heading of target.querySelectorAll('[data-story-text]')) prepareStoryWords(heading);
+      }
+      target.style.setProperty('--reveal-timing',timing);
+      target.classList.add('entered');
+    }
+    pendingReveals.clear();
+  }
 
   const stories = Array.from(document.querySelectorAll('[data-scroll-story]'),section => {
     const photos = section.querySelectorAll('.story-layer');
@@ -245,7 +254,7 @@
     schedule();
   }
 
-  function paintStory(story, viewport) {
+  function paintStory(story, viewport, timing, direction) {
     const { section, frame, panel, track, steps } = story;
     if (!section.classList.contains('is-scroll-story')) return;
     const bounds = section.getBoundingClientRect();
@@ -262,7 +271,10 @@
     }
     if (activeIndex === story.activeIndex) return;
 
-    // Scroll position selects the scene. CSS controls the timing of its transitions.
+    // Skip the word stagger on reverse navigation and when a frame crosses multiple scenes.
+    const stagger = direction >= 0 && activeIndex === story.activeIndex + 1 ? timing : 0;
+    section.style.setProperty('--story-timing',timing);
+    section.style.setProperty('--story-stagger',stagger);
     story.activeIndex = activeIndex;
     section.style.setProperty('--story-progress',(activeIndex + 1) / steps.length);
     steps.forEach(({ step, photo },index) => {
@@ -273,134 +285,40 @@
     });
   }
 
-  function enableReadingScroll() {
-    if (!stories.length) return;
-
-    const pixelsPerSecond = 520;
-    const maxQueuedPixels = 216;
-    const releaseDistance = 24;
-    const nativeInput = '.samed-chat, input, textarea, select, video, [contenteditable]';
-    let frame = 0;
-    let position = 0;
-    let target = 0;
-    let previousTime;
-
-    function stop() {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      previousTime = undefined;
-    }
-
-    function advance(time) {
-      if (Math.abs(window.scrollY - position) > 2) {
-        stop();
-        return;
-      }
-      const elapsed = Math.min(50, time - (previousTime ?? time));
-      previousTime = time;
-      const remaining = target - position;
-      const distance = Math.min(Math.abs(remaining), pixelsPerSecond * elapsed / 1000);
-      position += Math.sign(remaining) * distance;
-      window.scrollTo({ top: position, behavior: 'instant' });
-      if (distance < Math.abs(remaining)) frame = requestAnimationFrame(advance);
-      else stop();
-    }
-
-    function pace(delta) {
-      if (!Number.isFinite(delta) || !delta || reducedMotion.matches) return false;
-      const y = window.scrollY;
-      const direction = Math.sign(delta);
-      const readingLine = Math.round(window.innerHeight * .55);
-      const candidates = direction > 0 ? stories : [...stories].reverse();
-      for (const { section } of candidates) {
-        if (!section.classList.contains('is-scroll-story')) continue;
-        const bounds = section.getBoundingClientRect();
-        const start = Math.round(y + bounds.top - readingLine);
-        const end = Math.round(y + bounds.bottom - readingLine);
-        const remaining = direction > 0 ? end - y : y - start;
-        const reachesSection = direction > 0 ? y + delta > start : y + delta < end;
-        if (!reachesSection || remaining <= 2) continue;
-        // Release at the edge even when zoom rounds the final scroll position.
-        if (remaining <= releaseDistance && Math.abs(delta) >= remaining) continue;
-
-        const entry = Math.max(start, Math.min(end, y));
-        if (entry !== y) {
-          stop();
-          window.scrollTo({ top: entry, behavior: 'instant' });
-        } else if (frame && Math.abs(y - position) > 2) stop();
-
-        const queued = frame ? Math.max(0, direction * (target - position)) : 0;
-        const distance = Math.min(maxQueuedPixels, Math.abs(delta) - Math.abs(entry - y) + queued);
-        target = Math.max(start, Math.min(end, entry + direction * distance));
-        if (!frame) {
-          position = entry;
-          frame = requestAnimationFrame(advance);
-        }
-        return true;
-      }
-      stop();
-      return false;
-    }
-
-    window.addEventListener('wheel', event => {
-      if (event.defaultPrevented || !event.cancelable || event.ctrlKey || event.shiftKey || event.target.closest?.(nativeInput)) return;
-      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
-      if (Math.abs(event.deltaY) > Math.abs(event.deltaX) && pace(event.deltaY * unit)) event.preventDefault();
-    }, { passive: false });
-
-    let touch;
-    window.addEventListener('touchstart', event => {
-      const point = event.touches[0];
-      touch = event.touches.length === 1 && !event.target.closest?.(nativeInput)
-        ? { x: point.clientX, y: point.clientY, captured: false } : undefined;
-    }, { passive: true });
-    window.addEventListener('touchmove', event => {
-      if (!touch || event.defaultPrevented || !event.cancelable || event.touches.length !== 1) return;
-      const point = event.touches[0];
-      const delta = touch.y - point.clientY;
-      const vertical = Math.abs(delta) > Math.abs(touch.x - point.clientX);
-      touch.x = point.clientX;
-      touch.y = point.clientY;
-      if (!delta) return;
-      if ((touch.captured || vertical) && pace(delta)) {
-        touch.captured = true;
-        event.preventDefault();
-      } else if (touch.captured) {
-        // Keep the current swipe usable after it leaves the reading area.
-        stop();
-        window.scrollBy({ top: delta, behavior: 'instant' });
-        event.preventDefault();
-      }
-    }, { passive: false });
-
-    window.addEventListener('keydown', event => {
-      if (event.key === 'Escape') stop();
-      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.target.closest?.(nativeInput + ', button, a, summary')) return;
-      const page = window.innerHeight * .85;
-      const delta = {ArrowDown: 48, ArrowUp: -48, PageDown: page, PageUp: -page, ' ': event.shiftKey ? -page : page}[event.key];
-      if (pace(delta)) event.preventDefault();
-    });
-
-    reducedMotion.addEventListener('change',stop);
-    window.addEventListener('hashchange',stop);
-  }
-
-  enableReadingScroll();
-
   const hero = document.querySelector('.hero-image');
   const depths = new Set();
   let pending = false;
   let interacted = false;
-  function paint() {
+  let previousY = Math.max(0,window.scrollY);
+  let previousTime = performance.now();
+  let intensity = 0;
+
+  function paint(time) {
     pending = false;
     const y = Math.max(0,window.scrollY);
+    const elapsed = Math.max(1,time - previousTime);
+    const delta = y - previousY;
+    const direction = Math.sign(delta);
+    const speed = Math.abs(delta) * 1000 / Math.min(40,Math.max(8,elapsed));
+    const targetIntensity = Math.min(1,Math.max(0,(speed - 160) / 2100));
+    // Discard stale momentum after a pause and respond faster to acceleration than braking.
+    intensity *= Math.exp(-Math.max(0,elapsed - 40) / 130);
+    const response = targetIntensity > intensity ? 18 : 130;
+    intensity += (targetIntensity - intensity) * (1 - Math.exp(-Math.min(elapsed,40) / response));
+    previousY = y;
+    previousTime = time;
+
+    const viewport = window.innerHeight;
+    const jumped = Math.abs(delta) >= viewport * .65;
+    if (jumped) intensity = 1;
+    const timing = jumped ? .05 : 1 - .92 * intensity;
     const root = document.documentElement;
-    if (hero && wide.matches && !reducedMotion.matches && y < 800) {
+    paintReveals(timing);
+    if (hero && wide.matches && !reducedMotion.matches) {
       hero.style.setProperty('--parallax', Math.min(15,y * .035) + 'px');
     } else if (hero) hero.style.removeProperty('--parallax');
 
-    const viewport = window.innerHeight;
-    if (!reducedMotion.matches) for (const story of stories) paintStory(story,viewport);
+    if (!reducedMotion.matches) for (const story of stories) paintStory(story,viewport,timing,direction);
     if (y > 0) interacted = true;
     const scrollable = root.scrollHeight - viewport;
     if (!interacted || scrollable <= 0) return;
