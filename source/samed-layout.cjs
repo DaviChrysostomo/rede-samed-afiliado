@@ -1,0 +1,70 @@
+const { specialty } = require('./samed-content.cjs');
+
+const subscribe = 'https://start.redesamed.com.br/parceirodc?utm_source=chatgpt.com';
+const affiliate = 'https://afiliados.redesamed.com.br/parceirodc?utm_source=chatgpt.com';
+const destinations = { assinatura: subscribe, afiliado: affiliate };
+const arrow = '<span aria-hidden="true">↗</span>';
+const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+
+function cta(label, position, { action = 'assinatura', style = 'primary', plan = '' } = {}) {
+  return '<a class="button button--'+style+'" href="'+destinations[action]+'" data-action="'+action+'" data-position="'+position+'"'+(plan?' data-plan="'+plan+'"':'')+'>'+label+arrow+'</a>';
+}
+function img(path, alt = '', attributes = '') {
+  return '<img src="./media/'+path+'" alt="'+esc(alt)+'" decoding="async" '+attributes+'>';
+}
+function iconCards(group, items) {
+  return '<div class="icon-grid">'+items.map(([icon,title,copy]) => '<article class="icon-card" data-reveal>'+img(group+'/'+icon+'.svg','','width="52" height="52" loading="lazy"')+'<h3>'+title+'</h3><p>'+copy+'</p></article>').join('')+'</div>';
+}
+function heading(title, copy = '', label = '') {
+  return '<div class="section-heading" data-reveal>'+(label?'<p class="eyebrow">'+label+'</p>':'')+'<h2>'+title+'</h2>'+(copy?'<p class="intro">'+copy+'</p>':'')+'</div>';
+}
+function portrait(page, alt) {
+  return '<picture class="hero-image"><source media="(max-width: 630px)" srcset="./media/'+page+'/hero-mobile.webp">'+img(page+'/hero.webp',alt,'fetchpriority="high"')+'</picture>';
+}
+function video(page, title, copy) {
+  const labels = { home: 'Planos e benefícios', internacional: 'Rede Samed Internacional' };
+  const base = './media/'+page+'/';
+  return '<section class="section video-section" id="video"><div class="wrap video-layout">'+heading(title,copy,'Vídeo institucional')+
+    '<figure class="video-shell" data-player data-video="'+page+'"><picture class="video-cover"><source media="(max-width: 630px)" srcset="'+base+'capa-mobile.webp">'+img(page+'/capa-desktop.webp','','loading="lazy"')+'</picture>'+
+    '<button type="button" class="play" aria-label="Reproduzir vídeo: '+labels[page]+'" hidden><span aria-hidden="true">▶</span></button><video controls playsinline preload="none" hidden aria-label="'+labels[page]+'" data-desktop="'+base+'video-desktop.mp4" data-mobile="'+base+'video-mobile.mp4"></video><p class="video-error" role="status" hidden>O vídeo não carregou. <button type="button" class="quiet" data-retry>Tentar novamente</button></p><noscript><a class="video-fallback" href="'+base+'video-desktop.mp4">Abrir vídeo institucional</a></noscript></figure></div></section>';
+}
+function faq(items) {
+  return '<section class="section faq-section" id="perguntas"><div class="wrap faq-layout">'+heading('Perguntas frequentes','Confira as condições antes de contratar.')+'<div class="accordion">'+items.map(([question,answer]) => '<details><summary>'+question+'<span aria-hidden="true"></span></summary><p>'+answer+'</p></details>').join('')+'</div></div></section>';
+}
+function specialties() {
+  return '<ul class="chips" aria-label="Exemplos de especialidades">'+specialty.map(label => '<li>'+label+'</li>').join('')+'</ul>';
+}
+function close(title, copy, label='Assinar agora') {
+  return '<section class="section closing"><div class="wrap closing-panel"><div>'+heading(title,copy)+'</div>'+cta(label,'fechamento')+'</div></section>';
+}
+function navLink(key, page, href, label) {
+  return '<a data-route href="'+href+'"'+(key===page?' aria-current="page"':'')+'>'+label+'</a>';
+}
+function logo() {
+  return img('home/favicon.png','','width="33" height="33"')+'<span>Rede <strong>Samed</strong></span>';
+}
+function header(page) {
+  return '<header class="header"><div class="wrap topbar"><a class="brand" href="./" data-route aria-label="Rede Samed – Início">'+logo()+'</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true">☰</span> Menu</button><nav id="main-nav" aria-label="Navegação principal">'+
+    navLink('home',page,'./','Início')+'<a href="'+affiliate+'" data-action="afiliado" data-position="menu">Seja afiliado</a>'+navLink('internacional',page,'./internacional','Internacional')+navLink('',page,'./#telemedicina','Telemedicina')+cta('Assinar agora','menu')+'</nav></div></header>';
+}
+function footer() {
+  return '<footer class="footer"><div class="wrap footer-main"><div><a href="./" class="brand" data-route>'+logo()+'</a><p>Site de parceiro independente da Rede Samed. A Rede Samed oferece um plano de benefícios para a saúde, distinto de um plano de saúde convencional. A contratação é feita diretamente com a Rede Samed.</p></div><nav aria-label="Links do rodapé"><a href="./" data-route>Início</a><a href="./internacional" data-route>Internacional</a><a href="./#telemedicina" data-route>Telemedicina</a></nav><div class="footer-actions">'+cta('Assinar agora','rodape')+'<a href="'+affiliate+'" data-action="afiliado" data-position="rodape">Seja afiliado '+arrow+'</a></div></div>'+
+    '<div class="wrap footer-legal"><details id="termos"><summary>Termos de uso</summary><p>Este site divulga ofertas da Rede Samed por meio de links de parceiro. Preços, serviços, limites e elegibilidade aplicáveis são os informados no ambiente de contratação. A Rede Samed oferece um plano de benefícios para a saúde, distinto de um plano de saúde convencional.</p></details><details id="privacidade"><summary>Privacidade e rastreamento</summary><p>Este site guarda a preferência de rastreamento no navegador. Com sua autorização, o Google Tag Manager pode enviar informações de navegação e interação às ferramentas configuradas no contêiner. Os parâmetros de campanha acompanham os links de parceiro para atribuição. Os sites de destino têm suas próprias condições de privacidade.</p></details><button class="quiet" type="button" data-preferences hidden>Preferências de rastreamento</button></div></footer>'+
+    '<dialog id="consent" aria-labelledby="consent-title" aria-describedby="consent-copy"><h2 id="consent-title">Preferências de rastreamento</h2><p id="consent-copy">Você pode permitir a medição de visitas e interações para avaliar as campanhas deste site.</p><div class="consent-actions"><button type="button" class="button button--outline" data-choice="denied">Recusar</button><button type="button" class="button button--primary" data-choice="granted">Permitir</button></div></dialog>';
+}
+function documentFor({page, title, description, body}) {
+  const og = './media/'+page+'/social.jpg';
+  const heroPreload = '<link rel="preload" as="image" media="(max-width: 630px)" href="./media/'+page+'/hero-mobile.webp" fetchpriority="high">' +
+    '<link rel="preload" as="image" media="(min-width: 631px)" href="./media/'+page+'/hero.webp" fetchpriority="high">';
+  const schema = JSON.stringify({'@context':'https://schema.org','@type':'WebPage',inLanguage:'pt-BR',name:title,description,isPartOf:{'@type':'WebSite',name:'Rede Samed | Parceiro independente'}});
+  return '<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'+
+   '<title>'+esc(title)+'</title>\n<meta name="description" content="'+esc(description)+'">\n<meta name="theme-color" content="#0D1210">\n'+
+   '<meta property="og:type" content="website">\n<meta property="og:locale" content="pt_BR">\n<meta property="og:site_name" content="Rede Samed | Parceiro independente">\n<meta property="og:title" content="'+esc(title)+'">\n<meta property="og:description" content="'+esc(description)+'">\n'+
+   '<script>document.documentElement.classList.add("js");</script>'+heroPreload+'<meta name="twitter:card" content="summary_large_image">\n<!-- seo:start -->\n<meta name="robots" content="noindex, follow">\n<meta property="og:image" content="'+og+'">\n<!-- seo:end -->\n'+
+   '<link rel="icon" href="./media/'+page+'/favicon.png" media="(prefers-color-scheme: light)">\n<link rel="icon" href="./media/'+page+'/favicon-dark.png" media="(prefers-color-scheme: dark)">\n<link rel="apple-touch-icon" href="./media/'+page+'/touch.png">\n'+
+   '<link rel="preload" href="./media/inter-latin.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="./site.css">\n'+
+   '<script type="application/ld+json">'+schema+'</script>\n'+
+   '<script>window.samedPage="'+page+'";</script>\n<script src="./tag-manager.js" defer></script>\n<script src="./site.js" defer></script>\n</head>\n<body class="page-'+page+'">\n<noscript><iframe src="./gtm-noscript.php" title="Google Tag Manager" width="0" height="0" hidden></iframe></noscript>\n'+
+   '<a class="skip" href="#conteudo">Ir para o conteúdo</a>'+header(page)+'<main id="conteudo">'+body+'</main>'+footer()+'\n</body>\n</html>\n';
+}
+module.exports = { cta, img, iconCards, heading, portrait, video, faq, specialties, close, documentFor };
