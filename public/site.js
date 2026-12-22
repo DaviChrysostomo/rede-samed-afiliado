@@ -95,7 +95,7 @@
     for (const choice of cookieChoices) {
       choice.setAttribute('aria-pressed',String(choice.dataset.choice === consentValue));
     }
-    cookieStatus.textContent = consentValue === 'granted' ? 'Medição ativada.' : 'Medição desativada.';
+    cookieStatus.textContent = consentValue === 'granted' ? 'Cookies de medição permitidos.' : 'Cookies de medição desativados.';
   }
 
   cookieControls.hidden = false;
@@ -107,7 +107,6 @@
       if (consentValue === previous) return;
       window.samedConsent.save(consentValue);
       showCookieChoice();
-      if (previous === 'granted' && consentValue === 'denied') location.reload();
     });
   }
 

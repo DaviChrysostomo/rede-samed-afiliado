@@ -15,26 +15,16 @@
     ad_user_data: value,
     ad_personalization: value
   });
-  let loaded = false;
-  function load() {
-    if (loaded) return;
-    loaded = true;
-    for (let index = dataLayer.length - 1; index >= 0; index--) {
-      if (dataLayer[index]?.samed_interaction) dataLayer.splice(index,1);
-    }
-    dataLayer.push({page: window.samedPage,'gtm.start':Date.now(),event:'gtm.js'});
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtm.js?id=' + container;
-    document.head.append(script);
-  }
-  const initial = read() || 'denied';
-  gtag('consent','default',state(initial));
-  if (initial === 'granted') load();
+  gtag('consent','default',state(read() || 'denied'));
+  dataLayer.push({page: window.samedPage,'gtm.start':Date.now(),event:'gtm.js'});
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtm.js?id=' + container;
+  document.head.append(script);
+
   function save(value) {
     document.cookie = key + '=' + value + '; Max-Age=15552000; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
     gtag('consent','update',state(value));
-    if (value === 'granted') load();
   }
   window.samedConsent = { read, save };
 })();

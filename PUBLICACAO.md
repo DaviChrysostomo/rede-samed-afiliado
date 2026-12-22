@@ -10,7 +10,7 @@ No PowerShell, dentro de `site`, execute `node preview.cjs`. Abra http://127.0.0
 
 Conecte o repositório ao projeto no Netlify e use a branch `main` para produção. O arquivo `netlify.toml` na raiz define o comando `node build.cjs --netlify`, publica `public/` e direciona a rota `/internacional` para a página correspondente. A pasta base do projeto é a raiz do repositório.
 
-O build de produção usa o domínio principal do projeto no Netlify no sitemap e nas URLs canônicas. As prévias usam `noindex`. A versão estática usa o GTM via JavaScript conforme a preferência de cookies.
+O build de produção usa o domínio principal do projeto no Netlify no sitemap e nas URLs canônicas. As prévias usam `noindex`. A versão estática carrega o GTM via JavaScript em todas as visitas e aplica a preferência antes de carregar o contêiner.
 
 ## Hostinger
 
@@ -23,7 +23,7 @@ O build de produção usa o domínio principal do projeto no Netlify no sitemap 
 
 ## Google Tag Manager
 
-O site usa o contêiner GTM-TGX4H8ZM. A escolha de cookies fica em Gerenciar cookies, no rodapé. O contêiner de JavaScript carrega após permissão. Para navegação com JavaScript desligado, `gtm-noscript.php` só abre o fallback do GTM quando a preferência de permissão já existe no navegador.
+O site usa o contêiner GTM-TGX4H8ZM. A escolha de cookies fica em Gerenciar cookies, no rodapé. O contêiner JavaScript carrega em todas as visitas, com o Modo de Consentimento avançado do Google. A preferência controla o uso de cookies de medição. Tags do Google compatíveis podem enviar sinais sem cookies quando o armazenamento está negado. Tags de terceiros precisam de verificações de consentimento configuradas no GTM. Para navegação com JavaScript desligado, `gtm-noscript.php` só abre o fallback do GTM quando a preferência de permissão já existe no navegador.
 
 Os eventos no dataLayer são `click_assinatura`, `select_plan`, `click_afiliado`, `video_start`, `video_progress`, `video_complete`, `scroll_depth` e `faq_open`. Configure e teste os gatilhos e as variáveis no Tag Assistant com acesso ao contêiner. Os cliques de assinatura podem ser testados com parâmetros de campanha na URL de entrada. A confirmação de compra depende do checkout.
 
@@ -35,7 +35,7 @@ As respostas e as variações de pergunta estão em source/samed-chat-knowledge.
 
 Rode node build.cjs para atualizar os arquivos públicos. Em produção, mantenha a configuração de domínio indicada neste guia. O valor do Plus no assistente usa o mesmo argumento --plus do site.
 
-A conversa funciona no navegador. O histórico da sessão guarda apenas identificadores de assunto e plano. O GTM recebe eventos categorizados do assistente conforme as preferências de rastreamento.
+A conversa funciona no navegador. O histórico da sessão guarda apenas identificadores de assunto e plano. O assistente coloca eventos categorizados na camada de dados. As tags do contêiner aplicam a preferência de cookies.
 
 ## Referências comerciais
 
