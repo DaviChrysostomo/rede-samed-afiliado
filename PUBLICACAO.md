@@ -1,4 +1,4 @@
-# Publicação na Hostinger
+# Publicação do site
 
 O projeto está em `site/`. A pasta `public/` contém os arquivos de produção. As pastas originais de materiais permanecem na raiz de SAMED. O código-fonte está em `source/`.
 
@@ -6,7 +6,13 @@ O projeto está em `site/`. A pasta `public/` contém os arquivos de produção.
 
 No PowerShell, dentro de `site`, execute `node preview.cjs`. Abra http://127.0.0.1:4173. As rotas são `/` e `/internacional`.
 
-## Preparar a versão pública
+## Netlify pelo GitHub
+
+Conecte o repositório ao projeto no Netlify e use a branch `main` para produção. O arquivo `netlify.toml` na raiz define o comando `node build.cjs --netlify`, publica `public/` e direciona a rota `/internacional` para a página correspondente. A pasta base do projeto é a raiz do repositório.
+
+O build de produção usa o domínio principal do projeto no Netlify no sitemap e nas URLs canônicas. As prévias usam `noindex`. A versão estática usa o GTM via JavaScript conforme a preferência de cookies.
+
+## Hostinger
 
 1. O checkout do parceiro apresentou R$ 29,90 no Essencial e R$ 69,90 no Plus na verificação de 21/12/2026. Confirme a vigência das ofertas antes de iniciar campanhas. Para ajustar a mensalidade do Plus, use o argumento `--plus=XX,XX`.
 2. Configure o domínio definitivo com `node build.cjs --domain=https://SEU-DOMINIO --plus=69,90`, usando o valor confirmado. Esse comando grava as URLs canônicas, os metadados sociais, o sitemap e o robots de produção. Enquanto estiver sem domínio, o build local gera uma prévia com noindex.

@@ -79,7 +79,9 @@ export function createChat(root,{track,campaignUrl,links}) {
       const link = document.createElement('a');
       link.className = action.action ? 'button button--primary samed-chat-link' : 'samed-chat-text-link';
       link.textContent = action.label;
-      link.href = action.campaign || action.action ? campaignUrl(action.href) : action.href;
+      link.href = action.campaign || action.action
+        ? campaignUrl(new URL(action.href,import.meta.url))
+        : action.href;
       if (action.action) {
         link.dataset.chatAction = action.action;
         link.addEventListener('click',() => {

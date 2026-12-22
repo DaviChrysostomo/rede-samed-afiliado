@@ -1,0 +1,9 @@
+[build]
+  base = "."
+  command = "node build.cjs --netlify"
+  publish = "public"
+
+[[redirects]]
+  from = "/internacional"
+  to = "/internacional.html"
+  status = 200
