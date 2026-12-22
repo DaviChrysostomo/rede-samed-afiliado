@@ -58,7 +58,7 @@ function home(plusPrice) {
         <p class="hero-promise">Seu orçamento merece inteligência.</p>
         <p class="hero-intro">Conte com plantão médico online 24h e tenha mais opções de consultas e exames para cuidar de você e de quem você ama.</p>
         <p class="hero-price">A partir de <strong>R$ 29,90</strong> <span>/ mês por pessoa</span></p>
-        <div class="hero-actions">${cta('Quero ser Samed','hero')}<a class="text-link" href="#historia" data-route>Ver como funciona <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-actions">${cta('Quero ser Samed','hero')}<a class="text-link" href="#historia" data-route>Role para ver como funciona <span aria-hidden="true">↓</span></a></div>
       </div>
       <div class="hero-visual home-visual"><div class="photo-field" aria-hidden="true"></div>${portrait('home','Médico da Rede Samed')}<div class="visual-label"><span class="live-dot" aria-hidden="true"></span><div><strong>Telemedicina 24h</strong><small>Plantão médico online</small></div></div></div>
     </div>
@@ -100,7 +100,7 @@ function home(plusPrice) {
     <div class="wrap">
       <div class="section-heading" data-reveal data-story>
         <h2 id="benefits-title" data-story-text>Do plantão online ao <em>exame presencial.</em></h2>
-        <p class="intro story-intro">Saiba com quais serviços você pode contar no dia a dia e quais benefícios fazem parte de cada plano.</p>
+        <p class="intro story-intro">Continue rolando para ver os benefícios de cada plano.</p>
       </div>
       <div class="story-frame">
         <div class="story-mobile-panel">
