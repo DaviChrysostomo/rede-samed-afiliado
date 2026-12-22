@@ -2,8 +2,8 @@ const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { specialty } = require('./samed-content.cjs');
 
-const subscribe = 'https://start.redesamed.com.br/parceirodc?utm_source=chatgpt.com';
-const affiliate = 'https://afiliados.redesamed.com.br/parceirodc?utm_source=chatgpt.com';
+const subscribe = 'https://start.redesamed.com.br/parceirodc';
+const affiliate = 'https://afiliados.redesamed.com.br/parceirodc';
 const destinations = { assinatura: subscribe, afiliado: affiliate };
 const arrow = '<span aria-hidden="true">↗</span>';
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
