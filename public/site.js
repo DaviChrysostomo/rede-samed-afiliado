@@ -276,7 +276,7 @@
   function enableReadingScroll() {
     if (!stories.length) return;
 
-    const pixelsPerSecond = 520;
+    const pixelsPerSecond = 600;
     const maxQueuedPixels = 216;
     const releaseDistance = 24;
     const nativeInput = '.samed-chat, input, textarea, select, video, [contenteditable]';
