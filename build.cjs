@@ -38,8 +38,10 @@ for (const [file,route,group,markup] of pages) {
 write('robots.txt', origin ? 'User-agent: *\nAllow: /\nSitemap: ' + origin + '/sitemap.xml\n' : 'User-agent: *\nDisallow: /\n');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   (origin ? pages.map(([,route]) => '  <url><loc>' + origin + route + '</loc></url>').join('\n') + '\n' : '') + '</urlset>\n');
-write('site.css',['samed-site.css','samed-consent.css'].map(name=>fs.readFileSync(path.join(source,name),'utf8')).join('\n'));
-for (const [from,to] of [['samed-site.js','site.js'],['samed-tag-manager.js','tag-manager.js'],['samed-htaccess.txt','.htaccess'],['samed-gtm.php','gtm-noscript.php']]) {
+write('site.css',['samed-site.css','samed-consent.css','samed-chat.css'].map(name=>fs.readFileSync(path.join(source,name),'utf8')).join('\n'));
+for (const [from,to] of [['samed-site.js','site.js'],['samed-chat.mjs','chat.js'],['samed-chat-engine.mjs','chat-engine.js'],['samed-tag-manager.js','tag-manager.js'],['samed-htaccess.txt','.htaccess'],['samed-gtm.php','gtm-noscript.php']]) {
   fs.copyFileSync(path.join(source,from),path.join(output,to));
 }
+const chat = JSON.parse(fs.readFileSync(path.join(source,'samed-chat-knowledge.json'),'utf8'));
+write('chat-knowledge.json',JSON.stringify(chat,null,2).replaceAll('{{plus}}',plusPrice)+'\n');
 console.log(origin ? 'Versão de publicação preparada em public/ para ' + origin : 'Prévia local preparada em public/.');

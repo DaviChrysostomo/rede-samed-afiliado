@@ -17,11 +17,19 @@ No PowerShell, dentro de `site`, execute `node preview.cjs`. Abra http://127.0.0
 
 ## Google Tag Manager
 
-O site usa o contêiner GTM-TGX4H8ZM. A primeira visita solicita a preferência de rastreamento. O contêiner de JavaScript carrega após permissão. Para navegação com JavaScript desligado, `gtm-noscript.php` só abre o fallback do GTM quando a preferência de permissão já existe no navegador.
+O site usa o contêiner GTM-TGX4H8ZM. A escolha de cookies fica em Gerenciar cookies, no rodapé. O contêiner de JavaScript carrega após permissão. Para navegação com JavaScript desligado, `gtm-noscript.php` só abre o fallback do GTM quando a preferência de permissão já existe no navegador.
 
 Os eventos no dataLayer são `click_assinatura`, `select_plan`, `click_afiliado`, `video_start`, `video_progress`, `video_complete`, `scroll_depth` e `faq_open`. Configure e teste os gatilhos e as variáveis no Tag Assistant com acesso ao contêiner. Os cliques de assinatura podem ser testados com parâmetros de campanha na URL de entrada. A confirmação de compra depende do checkout.
 
 As políticas e os destinos de tags implantados dentro do contêiner devem corresponder ao uso autorizado no site.
+
+## Samed Assistente
+
+As respostas e as variações de pergunta estão em source/samed-chat-knowledge.json. Para editar um assunto, mantenha seu id e atualize keywords, response e suggestions. Para acrescentar um assunto, crie um id único e inclua respostas e sugestões com ids cadastrados.
+
+Rode node build.cjs para atualizar os arquivos públicos. Em produção, mantenha a configuração de domínio indicada neste guia. O valor do Plus no assistente usa o mesmo argumento --plus do site.
+
+A conversa funciona no navegador. O histórico da sessão guarda apenas identificadores de assunto e plano. O GTM recebe eventos categorizados do assistente conforme as preferências de rastreamento.
 
 ## Referências comerciais
 

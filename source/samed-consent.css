@@ -1,5 +1,4 @@
-.consent-prompt[open]{position:fixed;z-index:6;inset:auto 12px 12px auto;margin:0;max-width:min(370px,100% - 24px);padding:13px 14px}
-.consent-prompt h2{font-size:1.07rem;letter-spacing:-.035em}
-.consent-prompt p{font-size:.8rem}
-.consent-prompt .button{min-height:37px;padding:7px 12px;font-size:.8rem}
-@media(max-width:630px){.consent-prompt[open]{bottom:10px;right:10px}}
+.footer-legal .footer-cookies>p{margin:0 0 4px}
+.cookie-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.cookie-actions button{min-height:35px;border:1px solid #73967d;border-radius:6px;padding:4px 8px;background:transparent}
+.cookie-actions button[aria-pressed="true"]{background:#23432f;color:white}

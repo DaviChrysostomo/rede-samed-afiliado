@@ -1,0 +1,545 @@
+{
+  "greeting": "Olá! Sou o assistente virtual da Rede Samed. Posso ajudar você a conhecer nossos planos, benefícios e formas de contratação. Qual é a sua dúvida?",
+  "fallback": "Não consegui identificar exatamente sua dúvida, mas posso ajudar você a conhecer melhor a Rede Samed. Sobre qual assunto deseja saber mais?",
+  "partial": "Posso ter entendido só parte da sua dúvida. Qual destes assuntos você quer consultar?",
+  "starter": [
+    "precos",
+    "carencia",
+    "telemedicina",
+    "contratar"
+  ],
+  "common": [
+    "precos",
+    "carencia",
+    "hospitais",
+    "consultas",
+    "telemedicina",
+    "odontologia",
+    "internacional",
+    "contratar",
+    "afiliados"
+  ],
+  "topics": [
+    {
+      "id": "precos",
+      "label": "Preços e planos",
+      "keywords": [
+        "preco",
+        "precos",
+        "valor",
+        "valores",
+        "quanto custa",
+        "custa",
+        "mensalidade",
+        "barato",
+        "quanto pago",
+        "quanto e",
+        "quanto fica",
+        "preco mensal"
+      ],
+      "response": "O Essencial custa R$ 29,90 por mês e o Plus custa R$ {{plus}} por mês, por pessoa. Confirme os valores e as condições vigentes antes de contratar.",
+      "suggestions": [
+        "planos",
+        "carencia",
+        "contratar"
+      ],
+      "actions": [
+        "planos"
+      ],
+      "planResponses": {
+        "essencial": "O Essencial custa R$ 29,90 por mês por pessoa. Confira as condições e o valor vigente no ambiente de contratação.",
+        "plus": "O Plus custa R$ {{plus}} por mês por pessoa. Confira as condições e o valor vigente no ambiente de contratação."
+      }
+    },
+    {
+      "id": "planos",
+      "label": "Diferença entre os planos",
+      "keywords": [
+        "essencial",
+        "plus",
+        "diferenca",
+        "completo",
+        "qual plano",
+        "quais planos",
+        "comparar planos",
+        "comparar os planos",
+        "plano individual",
+        "conhecer os planos"
+      ],
+      "response": "O Essencial inclui plantão médico online 24h, especialidades agendadas e benefícios para consultas e exames presenciais. O Plus acrescenta check-up anual, reembolso de internação, seguro de vida e assistência funeral, conforme a oferta contratada.",
+      "suggestions": [
+        "precos",
+        "checkup",
+        "contratar"
+      ],
+      "actions": [
+        "planos"
+      ]
+    },
+    {
+      "id": "carencia",
+      "label": "Carência",
+      "keywords": [
+        "carencia",
+        "espera",
+        "demora",
+        "usar hoje",
+        "uso imediato",
+        "ativacao",
+        "ativar",
+        "quando posso usar",
+        "quando consigo usar"
+      ],
+      "response": "A oferta tem carência zero. Você pode usar os benefícios após a ativação da assinatura, conforme as condições de cada serviço e a disponibilidade de agendamento.",
+      "suggestions": [
+        "idade",
+        "telemedicina",
+        "contratar"
+      ],
+      "actions": [
+        "faq"
+      ]
+    },
+    {
+      "id": "hospitais",
+      "label": "Hospitais e rede credenciada",
+      "keywords": [
+        "hospital",
+        "hospitais",
+        "hospitalar",
+        "sirio libanes",
+        "sirio",
+        "rede d or",
+        "pronto socorro",
+        "unidade hospitalar"
+      ],
+      "response": "O atendimento depende da unidade, do procedimento e das condições contratadas. Consulte o diretório oficial para confirmar se o prestador oferece o serviço desejado. A assinatura é um plano de benefícios para a saúde e não garante cobertura hospitalar integral.",
+      "suggestions": [
+        "cobertura",
+        "internacao",
+        "consultas"
+      ],
+      "actions": [
+        "diretorio"
+      ],
+      "related": [
+        "atendimento"
+      ]
+    },
+    {
+      "id": "consultas",
+      "label": "Consultas e exames",
+      "keywords": [
+        "consulta",
+        "consultas",
+        "medico",
+        "medicos",
+        "presencial",
+        "especialista",
+        "especialidades",
+        "agendar",
+        "marcar consulta",
+        "clinica",
+        "clinicas",
+        "psicologia",
+        "psicologo",
+        "psiquiatria",
+        "nutricao",
+        "nutricionista"
+      ],
+      "response": "A Samed oferece opções de consultas e exames presenciais com condições conforme o plano e o prestador. Consultas presenciais podem ter coparticipação. Especialidades online e atendimentos de psicologia, psiquiatria e nutrição dependem de agendamento e das condições da assinatura.",
+      "suggestions": [
+        "exames",
+        "telemedicina",
+        "cobertura"
+      ],
+      "actions": [
+        "diretorio"
+      ]
+    },
+    {
+      "id": "exames",
+      "label": "Exames e laboratórios",
+      "keywords": [
+        "exame",
+        "exames",
+        "laboratorio",
+        "laboratorios",
+        "sangue",
+        "imagem",
+        "raio x",
+        "ultrassom",
+        "exame de sangue"
+      ],
+      "response": "Você pode consultar laboratórios e serviços de exames pela ferramenta oficial. Confirme o procedimento, o valor e eventual coparticipação com a unidade antes de agendar.",
+      "suggestions": [
+        "consultas",
+        "cobertura",
+        "checkup"
+      ],
+      "actions": [
+        "diretorio"
+      ],
+      "related": [
+        "desconto"
+      ]
+    },
+    {
+      "id": "telemedicina",
+      "label": "Telemedicina",
+      "keywords": [
+        "telemedicina",
+        "teleconsulta",
+        "teleconsultas",
+        "medico online",
+        "consulta online",
+        "consulta por video",
+        "video",
+        "24h",
+        "24 horas",
+        "plantao",
+        "plantao online"
+      ],
+      "response": "Há plantão médico online 24 horas. As especialidades e os atendimentos de psicologia, psiquiatria e nutrição seguem as condições de agendamento e disponibilidade da assinatura.",
+      "suggestions": [
+        "consultas",
+        "carencia",
+        "planos"
+      ],
+      "actions": [
+        "telemedicina"
+      ]
+    },
+    {
+      "id": "odontologia",
+      "label": "Benefícios odontológicos",
+      "keywords": [
+        "dentista",
+        "dentes",
+        "dente",
+        "odonto",
+        "odontologia",
+        "odontologico",
+        "odontologica",
+        "limpeza",
+        "restauracao"
+      ],
+      "response": "Há benefícios odontológicos conforme o plano e o prestador. Confira quais procedimentos estão disponíveis, as unidades participantes e os valores antes do atendimento.",
+      "suggestions": [
+        "cobertura",
+        "planos",
+        "exames"
+      ],
+      "actions": [
+        "diretorio",
+        "beneficios"
+      ]
+    },
+    {
+      "id": "medicamentos",
+      "label": "Medicamentos e farmácias",
+      "keywords": [
+        "remedio",
+        "remedios",
+        "farmacia",
+        "farmacias",
+        "medicamento",
+        "medicamentos",
+        "desconto na farmacia",
+        "desconto em medicamentos"
+      ],
+      "response": "Há descontos em medicamentos elegíveis em estabelecimentos participantes. O desconto depende da farmácia, do medicamento e das condições aplicáveis. Confirme o valor com o estabelecimento.",
+      "suggestions": [
+        "bem_estar",
+        "planos",
+        "cobertura"
+      ],
+      "actions": [
+        "beneficios"
+      ]
+    },
+    {
+      "id": "internacional",
+      "label": "Cobertura internacional",
+      "keywords": [
+        "viagem",
+        "viajar",
+        "viajo",
+        "exterior",
+        "outro pais",
+        "outros paises",
+        "internacional",
+        "fora do brasil",
+        "destino",
+        "paises"
+      ],
+      "response": "A oferta internacional anuncia atendimento em mais de 12 países, com serviços como clínica online, atendimento psicológico e reembolso conforme as condições do plano. Confirme seu destino, a disponibilidade e as regras antes de viajar.",
+      "suggestions": [
+        "telemedicina",
+        "internacao",
+        "planos"
+      ],
+      "actions": [
+        "internacional"
+      ]
+    },
+    {
+      "id": "cobertura",
+      "label": "Cobertura por cidade",
+      "keywords": [
+        "cidade",
+        "cidades",
+        "estado",
+        "regiao",
+        "cep",
+        "rede credenciada",
+        "rede de atendimento",
+        "prestador",
+        "prestadores",
+        "perto de mim",
+        "minha cidade",
+        "minha regiao",
+        "abrangencia",
+        "cobertura",
+        "rede nacional"
+      ],
+      "response": "A rede de benefícios tem alcance nacional. Eu não consigo consultar unidades em tempo real aqui. Abra a consulta oficial para verificar os prestadores e serviços disponíveis na sua região.",
+      "suggestions": [
+        "hospitais",
+        "consultas",
+        "exames"
+      ],
+      "actions": [
+        "diretorio"
+      ]
+    },
+    {
+      "id": "internacao",
+      "label": "Internação e reembolso",
+      "keywords": [
+        "internacao",
+        "internar",
+        "internada",
+        "internado",
+        "acidente",
+        "reembolso",
+        "reembolsar",
+        "diaria hospitalar"
+      ],
+      "response": "O Plus oferece reembolso de internação conforme os critérios e limites da contratação. Confira os eventos elegíveis e a documentação necessária. Reembolso não equivale a cobertura hospitalar integral.",
+      "suggestions": [
+        "planos",
+        "hospitais",
+        "seguro"
+      ],
+      "actions": [
+        "planos"
+      ]
+    },
+    {
+      "id": "seguro",
+      "label": "Seguro de vida e assistência funeral",
+      "keywords": [
+        "seguro",
+        "seguro de vida",
+        "funeral",
+        "assistencia funeral",
+        "auxilio funeral",
+        "obito",
+        "sinistro"
+      ],
+      "response": "O Plus oferece seguro de vida e assistência funeral conforme a oferta contratada. Consulte as regras, os limites e a elegibilidade no ambiente de contratação.",
+      "suggestions": [
+        "planos",
+        "internacao",
+        "contratar"
+      ],
+      "actions": [
+        "planos"
+      ],
+      "related": [
+        "assistencia"
+      ]
+    },
+    {
+      "id": "idade",
+      "label": "Idade e elegibilidade",
+      "keywords": [
+        "idade",
+        "crianca",
+        "criancas",
+        "idoso",
+        "idosa",
+        "bebe",
+        "limite de idade",
+        "todas as idades",
+        "maior de idade",
+        "menor de idade",
+        "dependente",
+        "dependentes"
+      ],
+      "response": "A oferta atende todas as idades. Confira as condições de cadastro, contratação e elegibilidade para cada pessoa no ambiente oficial.",
+      "suggestions": [
+        "carencia",
+        "precos",
+        "contratar"
+      ],
+      "actions": [
+        "faq"
+      ]
+    },
+    {
+      "id": "contratar",
+      "label": "Como contratar",
+      "keywords": [
+        "contratar",
+        "contratacao",
+        "assinar",
+        "assinatura",
+        "quero assinar",
+        "comprar",
+        "quero plano",
+        "quero um plano",
+        "quero contratar",
+        "aderir",
+        "adesao",
+        "como pago",
+        "pagamento",
+        "checkout"
+      ],
+      "response": "Que tal começar a cuidar da sua saúde com mais economia? Conheça os planos da Rede Samed a partir de R$ 29,90 por mês por pessoa. Confira a oferta e finalize a assinatura no ambiente oficial.",
+      "suggestions": [
+        "precos",
+        "planos",
+        "carencia"
+      ],
+      "actions": [
+        "assinar"
+      ]
+    },
+    {
+      "id": "afiliados",
+      "label": "Seja afiliado",
+      "keywords": [
+        "afiliado",
+        "afiliada",
+        "afiliados",
+        "parceiro",
+        "parceira",
+        "revender",
+        "comissao",
+        "comissoes",
+        "indicar",
+        "programa de afiliados",
+        "cadastro de afiliado"
+      ],
+      "response": "Você pode conhecer o programa e se cadastrar pelo link oficial de afiliados. Percentuais de comissão, requisitos e regras devem ser confirmados no ambiente do programa.",
+      "suggestions": [
+        "planos",
+        "precos"
+      ],
+      "actions": [
+        "afiliar"
+      ]
+    },
+    {
+      "id": "bem_estar",
+      "label": "Bem-estar e vacinas",
+      "keywords": [
+        "vacina",
+        "vacinas",
+        "vacinacao",
+        "bem estar",
+        "prevencao"
+      ],
+      "response": "As opções de bem-estar, prevenção e vacinação dependem do plano e dos prestadores disponíveis. Consulte os benefícios da assinatura e confirme o serviço e o valor com a unidade.",
+      "suggestions": [
+        "cobertura",
+        "medicamentos",
+        "checkup"
+      ],
+      "actions": [
+        "beneficios"
+      ]
+    },
+    {
+      "id": "checkup",
+      "label": "Check-up anual",
+      "keywords": [
+        "check up",
+        "checkup",
+        "check up anual",
+        "checkup anual",
+        "exame anual",
+        "check ap"
+      ],
+      "response": "O Plus inclui check-up anual. A relação de exames, as regras de utilização e o agendamento seguem as condições da assinatura.",
+      "suggestions": [
+        "planos",
+        "exames",
+        "bem_estar"
+      ],
+      "actions": [
+        "planos"
+      ]
+    },
+    {
+      "id": "tipo_plano",
+      "label": "Plano de benefícios ou plano de saúde",
+      "keywords": [
+        "plano de saude",
+        "convenio",
+        "convenio medico",
+        "plano convencional",
+        "plano de beneficios",
+        "operadora",
+        "ans",
+        "tipo de plano"
+      ],
+      "response": "A Samed é uma assinatura de benefícios para a saúde, distinta de um plano de saúde convencional. Consultas, exames e outros serviços seguem as condições da oferta. Confira o que cada plano inclui antes de assinar.",
+      "suggestions": [
+        "planos",
+        "carencia",
+        "internacao"
+      ],
+      "actions": [
+        "faq"
+      ]
+    },
+    {
+      "id": "orientacao_medica",
+      "label": "Orientação médica individual",
+      "keywords": [
+        "diagnostico",
+        "diagnosticar",
+        "prescrever",
+        "prescricao",
+        "dosagem",
+        "dose do remedio",
+        "que remedio",
+        "qual remedio",
+        "posso tomar",
+        "devo tomar",
+        "o que tomar",
+        "estou com febre",
+        "estou com dor",
+        "to com febre",
+        "to com dor",
+        "qual tratamento",
+        "meus sintomas",
+        "meu resultado",
+        "meu exame deu",
+        "dor no peito",
+        "dificuldade para respirar",
+        "falta de ar"
+      ],
+      "response": "Este assistente responde apenas dúvidas comerciais. Para avaliar sintomas, interpretar exames ou orientar o uso de medicamentos, procure um profissional de saúde. Em uma emergência, procure o serviço de emergência local.",
+      "suggestions": [
+        "telemedicina",
+        "consultas"
+      ],
+      "actions": [],
+      "exclusive": true
+    }
+  ]
+}

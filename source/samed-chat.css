@@ -1,0 +1,48 @@
+.samed-chat{--chat-bottom:calc(16px + env(safe-area-inset-bottom,0px));position:fixed;z-index:5;right:calc(16px + env(safe-area-inset-right,0px));bottom:var(--chat-bottom);display:grid;justify-items:end;gap:8px}
+.samed-chat-launcher{display:flex;align-items:center;justify-content:center;gap:8px;min-width:54px;height:54px;padding:0 14px;border:1px solid #205d37;border-radius:28px;background:#123e29;color:#fff;box-shadow:0 7px 21px #0d211839;font:inherit;font-size:.82rem;font-weight:700}
+.samed-chat-launcher:hover{background:#1b5639}
+.samed-chat-launcher span{display:none}
+.samed-chat[data-chat-minimized] .samed-chat-launcher span{display:inline}
+.samed-chat-launcher[aria-expanded="true"]{display:none}
+.samed-chat-boot-status{padding:7px 10px;background:white;border:1px solid var(--line);border-radius:8px;font-size:.81rem}
+.samed-chat-boot-status:empty,.samed-chat-status:empty,.samed-chat-suggestions:empty{display:none}
+.samed-chat-window{width:min(385px,calc(100vw - 32px));height:min(540px,calc(100vh - 36px));height:min(540px,calc(100dvh - var(--chat-bottom) - 14px));min-height:0;display:flex;flex-direction:column;overflow:hidden;background:#f5f8f3;border:1px solid #466b51;border-radius:17px;box-shadow:0 14px 48px #142a2059;color:var(--ink)}
+.samed-chat-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;padding:12px 13px 11px 16px;background:#133d2b;color:white}
+.samed-chat-header h2{font-size:1.1rem;letter-spacing:-.02em;line-height:1.13}
+.samed-chat-header h2:focus-visible{outline-color:#a5efaa}
+.samed-chat-header p{font-size:.74rem;color:#cce7cf;margin-top:2px}
+.samed-chat-window-buttons{display:flex;gap:4px}
+.samed-chat-window-buttons button{width:37px;height:37px;border:1px solid #779e84;background:transparent;color:inherit;border-radius:8px;font:inherit;font-size:1.3rem;line-height:1}
+.samed-chat-window-buttons button:hover{background:#316349}
+.samed-chat-window-buttons button:focus-visible{outline-color:#a5efaa}
+.samed-chat-log{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:13px 12px 6px;display:block}
+.samed-chat-message{width:fit-content;max-width:95%;margin:0 0 7px;padding:8px 10px;border:1px solid var(--line);border-radius:11px 11px 11px 3px;background:#fff;font-size:.86rem;line-height:1.49;overflow-wrap:anywhere}
+.samed-chat-message--question{margin-left:auto;border-radius:11px 11px 3px 11px;background:#dcefe0;color:#123e29}
+.samed-chat-turn{margin-top:10px}
+.samed-chat-link,.samed-chat-text-link{width:fit-content;margin:0 6px 7px 0}
+.samed-chat-link{min-height:39px;padding:7px 10px;font-size:.8rem}
+.samed-chat-text-link{display:inline-block;color:#19522f;text-decoration:underline;text-underline-offset:3px;font-size:.81rem;font-weight:700;padding:3px 0}
+.samed-chat-suggestions{display:flex;flex-wrap:wrap;align-content:flex-start;gap:5px;flex:none;max-height:min(96px,17dvh);overflow:auto;overscroll-behavior:contain;padding:6px 11px}
+.samed-chat-suggestions button{border:1px solid #b2c9b6;border-radius:16px;background:#fff;color:#15452a;min-height:32px;padding:4px 8px;font:inherit;font-size:.75rem;font-weight:650;text-align:left}
+.samed-chat-suggestions button:hover{background:#dff0de}
+.samed-chat-suggestions button:disabled,.samed-chat-compose button:disabled{opacity:.65;cursor:default}
+.samed-chat-status{font-size:.78rem;color:#365840;flex:none;padding:3px 12px}
+.samed-chat-form{flex:none;padding:10px 11px 8px;border-top:1px solid var(--line);background:white}
+.samed-chat-compose{display:flex;gap:6px;align-items:stretch}
+.samed-chat-compose input{width:100%;min-width:0;border:1px solid #8eaa93;border-radius:8px;padding:7px;color:var(--ink);background:white;font:inherit;font-size:1rem}
+.samed-chat-compose button{min-height:39px;padding-inline:10px;font-size:.8rem}
+.samed-chat-form p{margin-top:5px;color:#4b5d50;font-size:.72rem}
+.samed-chat-label{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:390px){
+ .samed-chat{right:9px;--chat-bottom:calc(9px + env(safe-area-inset-bottom,0px))}
+ .samed-chat-window{width:calc(100vw - 18px)}
+}
+@media(max-height:475px){
+ .samed-chat:has(.samed-chat-window:not([hidden])){z-index:7}
+ .samed-chat-suggestions{max-height:57px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .samed-chat-window:not([hidden]){animation:samed-chat-in .17s ease-out}
+ .samed-chat-launcher{transition:background .17s}
+ @keyframes samed-chat-in{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:none}}
+}

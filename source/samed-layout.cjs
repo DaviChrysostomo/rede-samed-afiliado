@@ -1,3 +1,5 @@
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
 const { specialty } = require('./samed-content.cjs');
 
 const subscribe = 'https://start.redesamed.com.br/parceirodc?utm_source=chatgpt.com';
@@ -49,9 +51,10 @@ function header(page) {
 }
 function footer() {
   return '<footer class="footer"><div class="wrap footer-main"><div><a href="./" class="brand" data-route>'+logo()+'</a><p>Site de parceiro independente da Rede Samed. A Rede Samed oferece um plano de benefícios para a saúde, distinto de um plano de saúde convencional. A contratação é feita diretamente com a Rede Samed.</p></div><nav aria-label="Links do rodapé"><a href="./" data-route>Início</a><a href="./internacional" data-route>Internacional</a><a href="./#telemedicina" data-route>Telemedicina</a></nav><div class="footer-actions">'+cta('Assinar agora','rodape')+'<a href="'+affiliate+'" data-action="afiliado" data-position="rodape">Seja afiliado '+arrow+'</a></div></div>'+
-    '<div class="wrap footer-legal"><details id="termos"><summary>Termos de uso</summary><p>Este site divulga ofertas da Rede Samed por meio de links de parceiro. Preços, serviços, limites e elegibilidade aplicáveis são os informados no ambiente de contratação. A Rede Samed oferece um plano de benefícios para a saúde, distinto de um plano de saúde convencional.</p></details><details id="privacidade"><summary>Privacidade e rastreamento</summary><p>Este site guarda a preferência de rastreamento no navegador. Com sua autorização, o Google Tag Manager pode enviar informações de navegação e interação às ferramentas configuradas no contêiner. Os parâmetros de campanha acompanham os links de parceiro para atribuição. Os sites de destino têm suas próprias condições de privacidade.</p></details><button class="quiet" type="button" data-preferences hidden>Preferências de rastreamento</button></div></footer>'+
-    '<dialog id="consent" aria-labelledby="consent-title" aria-describedby="consent-copy"><h2 id="consent-title">Preferências de rastreamento</h2><p id="consent-copy">Você pode permitir a medição de visitas e interações para avaliar as campanhas deste site.</p><div class="consent-actions"><button type="button" class="button button--outline" data-choice="denied">Recusar</button><button type="button" class="button button--primary" data-choice="granted">Permitir</button></div></dialog>';
+    '<div class="wrap footer-legal"><details id="termos"><summary>Termos de uso</summary><p>Este site divulga ofertas da Rede Samed por meio de links de parceiro. Preços, serviços, limites e elegibilidade aplicáveis são os informados no ambiente de contratação. A Rede Samed oferece um plano de benefícios para a saúde, distinto de um plano de saúde convencional.</p></details><details id="privacidade"><summary>Privacidade</summary><p>Este site guarda a preferência de rastreamento no navegador. Com sua autorização, o Google Tag Manager pode enviar informações de navegação e interação às ferramentas configuradas no contêiner. Os parâmetros de campanha acompanham os links de parceiro para atribuição. O assistente processa as perguntas no navegador e guarda os assuntos consultados durante a sessão. Os sites de destino têm suas próprias condições de privacidade.</p></details><div class="footer-cookies" id="cookies"><p>Cookies de medição são opcionais.</p><details data-cookie-controls hidden><summary>Gerenciar cookies</summary><p>Com sua autorização, usamos cookies para medir visitas e interações e avaliar nossas campanhas. Você pode mudar sua escolha aqui.</p><div class="cookie-actions"><button type="button" data-choice="denied" aria-pressed="false">Recusar</button><button type="button" data-choice="granted" aria-pressed="false">Permitir</button></div><p data-cookie-status role="status"></p></details></div></div></footer>';
 }
+const chatWidget = readFileSync(join(__dirname,'samed-chat-view.html'),'utf8').trim();
+
 function documentFor({page, title, description, body}) {
   const og = './media/'+page+'/social.jpg';
   const heroPreload = '<link rel="preload" as="image" media="(max-width: 630px)" href="./media/'+page+'/hero-mobile.webp" fetchpriority="high">' +
@@ -65,6 +68,6 @@ function documentFor({page, title, description, body}) {
    '<link rel="preload" href="./media/inter-latin.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="./site.css">\n'+
    '<script type="application/ld+json">'+schema+'</script>\n'+
    '<script>window.samedPage="'+page+'";</script>\n<script src="./tag-manager.js" defer></script>\n<script src="./site.js" defer></script>\n</head>\n<body class="page-'+page+'">\n<noscript><iframe src="./gtm-noscript.php" title="Google Tag Manager" width="0" height="0" hidden></iframe></noscript>\n'+
-   '<a class="skip" href="#conteudo">Ir para o conteúdo</a>'+header(page)+'<main id="conteudo">'+body+'</main>'+footer()+'\n</body>\n</html>\n';
+   '<a class="skip" href="#conteudo">Ir para o conteúdo</a>'+header(page)+'<main id="conteudo">'+body+'</main>'+footer()+chatWidget+'\n</body>\n</html>\n';
 }
 module.exports = { cta, img, iconCards, heading, portrait, video, faq, specialties, close, documentFor };

@@ -1,0 +1,27 @@
+<section class="samed-chat" data-samed-chat aria-label="Assistente virtual">
+  <button class="samed-chat-launcher" type="button" data-chat-launcher aria-label="Abrir Samed Assistente" aria-expanded="false" aria-controls="samed-chat-window" hidden>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v11H11l-5 3v-3H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+    <span>Retomar conversa</span>
+  </button>
+  <p class="samed-chat-boot-status" data-chat-boot-status role="status"></p>
+  <section class="samed-chat-window" id="samed-chat-window" aria-labelledby="samed-chat-title" hidden>
+    <header class="samed-chat-header">
+      <div><h2 id="samed-chat-title" tabindex="-1">Samed Assistente</h2><p>Atendimento automatizado</p></div>
+      <div class="samed-chat-window-buttons">
+        <button type="button" aria-label="Minimizar assistente" data-chat-minimize><span aria-hidden="true">−</span></button>
+        <button type="button" aria-label="Fechar assistente" data-chat-close><span aria-hidden="true">×</span></button>
+      </div>
+    </header>
+    <div class="samed-chat-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversa" data-chat-log></div>
+    <div class="samed-chat-suggestions" data-chat-suggestions aria-label="Perguntas sugeridas" role="group"></div>
+    <p class="samed-chat-status" data-chat-status role="status"></p>
+    <form class="samed-chat-form">
+      <label class="samed-chat-label" for="samed-chat-question">Sua pergunta</label>
+      <div class="samed-chat-compose">
+        <input id="samed-chat-question" autocomplete="off" maxlength="220" aria-describedby="samed-chat-privacy" placeholder="Digite sua dúvida" disabled>
+        <button type="submit" class="button button--primary" disabled>Enviar</button>
+      </div>
+      <p id="samed-chat-privacy">Evite enviar dados pessoais ou informações de saúde.</p>
+    </form>
+  </section>
+</section>

@@ -9,12 +9,17 @@
     layer.push({event, page: window.samedPage, samed_interaction: true, ...params});
   };
 
-  for (const link of document.querySelectorAll('a[data-action], a[data-route]')) {
-    const destination = new URL(link.href);
+  function campaignUrl(href) {
+    const destination = new URL(href,location.href);
     for (const key of keys) {
-      if (campaign.has(key)) destination.searchParams.set(key, campaign.get(key));
+      if (campaign.has(key)) destination.searchParams.set(key,campaign.get(key));
     }
-    if (destination.href !== link.href) link.href = destination.href;
+    return destination.href;
+  }
+
+  for (const link of document.querySelectorAll('a[data-action], a[data-route]')) {
+    const destination = campaignUrl(link.href);
+    if (destination !== link.href) link.href = destination;
   }
   document.addEventListener('click', event => {
     const link = event.target.closest('a[data-action]');
@@ -26,6 +31,35 @@
     };
     if (data.plan) track('select_plan', data);
     track('click_' + link.dataset.action, data);
+  });
+
+
+  const chatRoot = document.querySelector('[data-samed-chat]');
+  const chatLauncher = chatRoot.querySelector('[data-chat-launcher]');
+  const chatStatus = chatRoot.querySelector('[data-chat-boot-status]');
+  const chatLinks = {
+    assinatura: document.querySelector('a[data-action="assinatura"]').href,
+    afiliado: document.querySelector('a[data-action="afiliado"]').href
+  };
+  let chat;
+  chatLauncher.hidden = false;
+  chatLauncher.addEventListener('click',async () => {
+    if (chat) {
+      chat.open();
+      return;
+    }
+    chatLauncher.disabled = true;
+    chatStatus.textContent = 'Abrindo assistente…';
+    try {
+      const {createChat} = await import('./chat.js');
+      chat = createChat(chatRoot,{track,campaignUrl,links:chatLinks});
+      chatStatus.textContent = '';
+      chat.open();
+    } catch {
+      chatStatus.textContent = 'O assistente não abriu. Tente novamente.';
+    } finally {
+      chatLauncher.disabled = false;
+    }
   });
 
   const menu = document.querySelector('.nav-toggle');
@@ -52,30 +86,28 @@
   wide.addEventListener('change', () => { expanded = false; updateMenu(); });
   updateMenu();
 
-  const preferences = document.querySelector('[data-preferences]');
-  const consent = document.querySelector('#consent');
-  const consentButtons = consent.querySelectorAll('[data-choice]');
+  const cookieControls = document.querySelector('[data-cookie-controls]');
+  const cookieChoices = cookieControls.querySelectorAll('[data-choice]');
+  const cookieStatus = cookieControls.querySelector('[data-cookie-status]');
   let consentValue = window.samedConsent.read();
-  preferences.hidden = false;
-  function openPreferences() {
-    if (consent.open) consent.close();
-    consent.classList.remove('consent-prompt');
-    if (typeof consent.showModal === 'function') consent.showModal();
-    else consent.setAttribute('open','');
+
+  function showCookieChoice() {
+    for (const choice of cookieChoices) {
+      choice.setAttribute('aria-pressed',String(choice.dataset.choice === consentValue));
+    }
+    cookieStatus.textContent = consentValue === 'granted' ? 'Medição ativada.' : 'Medição desativada.';
   }
-  preferences.addEventListener('click', openPreferences);
-  if (!consentValue) {
-    consent.classList.add('consent-prompt');
-    consent.setAttribute('open','');
-  }
-  for (const button of consentButtons) {
-    button.addEventListener('click', () => {
+
+  cookieControls.hidden = false;
+  showCookieChoice();
+  for (const choice of cookieChoices) {
+    choice.addEventListener('click',() => {
       const previous = consentValue;
-      consentValue = button.dataset.choice;
+      consentValue = choice.dataset.choice;
+      if (consentValue === previous) return;
       window.samedConsent.save(consentValue);
-      if (typeof consent.close === 'function') consent.close();
-      else consent.removeAttribute('open');
-      if (consentValue === 'denied' && previous === 'granted') location.reload();
+      showCookieChoice();
+      if (previous === 'granted' && consentValue === 'denied') location.reload();
     });
   }
 
@@ -139,16 +171,89 @@
     });
   }
 
+
+  function prepareStoryWords(heading) {
+    const walker = document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+    let order = 0;
+    for (const node of textNodes) {
+      const words = document.createDocumentFragment();
+      for (const token of node.textContent.split(/(\s+)/u)) {
+        if (!token) continue;
+        if (/^\s+$/u.test(token)) {
+          words.append(token);
+          continue;
+        }
+        const word = document.createElement('span');
+        word.className = 'story-word';
+        word.style.setProperty('--word-order',String(Math.min(order++,12)));
+        word.textContent = token;
+        words.append(word);
+      }
+      node.replaceWith(words);
+    }
+  }
+
   if ('IntersectionObserver' in window) {
     const reveal = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
         reveal.unobserve(target);
         if (reducedMotion.matches) continue;
+        if (target.hasAttribute('data-story')) {
+          for (const heading of target.querySelectorAll('[data-story-text]')) prepareStoryWords(heading);
+        }
         target.classList.add('entered');
       }
     },{ threshold: .19 });
     for (const element of document.querySelectorAll('[data-reveal]')) reveal.observe(element);
+  }
+
+
+const stories = Array.from(document.querySelectorAll('[data-scroll-story]'),section => {
+    const photos = section.querySelectorAll('.story-layer');
+    return {
+      section,
+      stage: section.querySelector('.story-stage'),
+      steps: Array.from(section.querySelectorAll('.story-step'),(step,index) => ({
+        step,
+        heading: step.querySelector('[data-story-text]'),
+        photo: photos[index]
+      }))
+    };
+  });
+  const storyWide = matchMedia('(min-width: 790px)');
+  const clamp = value => Math.max(0,Math.min(1,value));
+
+  function updateStoryMode() {
+    const enabled = !reducedMotion.matches;
+    for (const { section, steps } of stories) {
+      section.classList.toggle('is-scroll-story',enabled);
+      if (enabled && !steps[0].heading.querySelector('.story-word')) {
+        for (const { heading } of steps) prepareStoryWords(heading);
+      }
+    }
+    schedule();
+  }
+
+  function paintStory({ section, stage, steps }, viewport) {
+    const bounds = section.getBoundingClientRect();
+    if (bounds.bottom <= 0 || bounds.top >= viewport) return;
+
+    const readingLine = storyWide.matches
+      ? viewport * .68
+      : Math.min(viewport - 18,Math.max(viewport * .77,stage.getBoundingClientRect().bottom + 22));
+    const positions = steps.map(({ heading }) => heading.getBoundingClientRect().top);
+    const progress = clamp((readingLine - positions[0]) / (positions.at(-1) - positions[0] + 140));
+    section.style.setProperty('--story-progress',progress);
+
+    steps.forEach(({ step, photo },index) => {
+      const distance = readingLine - positions[index];
+      step.style.setProperty('--step-progress',clamp(distance / 140));
+      if (index > 0) photo.style.setProperty('--photo-progress',clamp((distance + 22) / 118));
+    });
   }
 
   const hero = document.querySelector('.hero-image');
@@ -163,8 +268,10 @@
       hero.style.setProperty('--parallax', Math.min(15,y * .035) + 'px');
     } else if (hero) hero.style.removeProperty('--parallax');
 
+    const viewport = window.innerHeight;
+    if (!reducedMotion.matches) for (const story of stories) paintStory(story,viewport);
     if (y > 0) interacted = true;
-    const scrollable = root.scrollHeight - window.innerHeight;
+    const scrollable = root.scrollHeight - viewport;
     if (!interacted || scrollable <= 0) return;
     const percent = 100 * y / scrollable;
     for (const milestone of [25,50,75,90,100]) {
@@ -180,5 +287,7 @@
   }
   window.addEventListener('scroll',schedule,{passive:true});
   wide.addEventListener('change',schedule);
-  reducedMotion.addEventListener('change',schedule);
+  window.addEventListener('resize',schedule,{passive:true});
+  reducedMotion.addEventListener('change',updateStoryMode);
+  updateStoryMode();
 })();
