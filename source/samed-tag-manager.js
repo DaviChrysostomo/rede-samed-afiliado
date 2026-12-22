@@ -6,7 +6,9 @@
     const value = document.cookie.split('; ').find(pair => pair.startsWith(key + '='))?.slice(key.length + 1);
     return value === 'granted' || value === 'denied' ? value : '';
   };
-  function gtag() { dataLayer.push(arguments); }
+  const gtag = window.gtag = window.gtag || function gtag() {
+    dataLayer.push(arguments);
+  };
   const state = value => ({
     analytics_storage: value,
     ad_storage: value,

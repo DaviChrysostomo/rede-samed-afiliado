@@ -61,13 +61,13 @@ function documentFor({page, title, description, body}) {
     '<link rel="preload" as="image" media="(min-width: 631px)" href="./media/'+page+'/hero.webp" fetchpriority="high">';
   const schema = JSON.stringify({'@context':'https://schema.org','@type':'WebPage',inLanguage:'pt-BR',name:title,description,isPartOf:{'@type':'WebSite',name:'Rede Samed | Parceiro independente'}});
   return '<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'+
-   '<title>'+esc(title)+'</title>\n<meta name="description" content="'+esc(description)+'">\n<meta name="theme-color" content="#0D1210">\n'+
+   '<title>'+esc(title)+'</title>\n<meta name="description" content="'+esc(description)+'">\n<meta name="theme-color" content="#0D1210">\n<script>window.samedPage="'+page+'";</script>\n<script src="./tag-manager.js"></script>\n'+
    '<meta property="og:type" content="website">\n<meta property="og:locale" content="pt_BR">\n<meta property="og:site_name" content="Rede Samed | Parceiro independente">\n<meta property="og:title" content="'+esc(title)+'">\n<meta property="og:description" content="'+esc(description)+'">\n'+
    '<script>document.documentElement.classList.add("js");</script>'+heroPreload+'<meta name="twitter:card" content="summary_large_image">\n<!-- seo:start -->\n<meta name="robots" content="noindex, follow">\n<meta property="og:image" content="'+og+'">\n<!-- seo:end -->\n'+
    '<link rel="icon" href="./media/'+page+'/favicon.png" media="(prefers-color-scheme: light)">\n<link rel="icon" href="./media/'+page+'/favicon-dark.png" media="(prefers-color-scheme: dark)">\n<link rel="apple-touch-icon" href="./media/'+page+'/touch.png">\n'+
    '<link rel="preload" href="./media/inter-latin.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="./site.css">\n'+
    '<script type="application/ld+json">'+schema+'</script>\n'+
-   '<script>window.samedPage="'+page+'";</script>\n<script src="./tag-manager.js" defer></script>\n<script src="./site.js" defer></script>\n</head>\n<body class="page-'+page+'">\n<noscript><iframe src="./gtm-noscript.php" title="Google Tag Manager" width="0" height="0" hidden></iframe></noscript>\n'+
+   '<script src="./site.js" defer></script>\n</head>\n<body class="page-'+page+'">\n<noscript><iframe src="./gtm-noscript.php" title="Google Tag Manager" width="0" height="0" hidden></iframe></noscript>\n'+
    '<a class="skip" href="#conteudo">Ir para o conteúdo</a>'+header(page)+'<main id="conteudo">'+body+'</main>'+footer()+chatWidget+'\n</body>\n</html>\n';
 }
 module.exports = { cta, img, iconCards, heading, portrait, video, faq, specialties, close, documentFor };
