@@ -199,10 +199,6 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
 .hero-kind{margin-top:13px;max-width:47ch}
 
 .network-section,.mental-health{background:#f4f8f2}
-.network-actions{display:flex;flex-wrap:wrap;gap:10px}
-.network-actions .button{white-space:normal}
-.partner-marquee{margin-bottom:20px}
-.partner-marquee h3{font-size:1rem;margin-bottom:10px}
 .partner-viewport{overflow:hidden;container-type:inline-size}
 .partner-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0;padding:0;list-style:none}
 .partner-list li{display:grid;place-items:center;min-height:105px;padding:12px;background:white;border:1px solid var(--line);border-radius:14px}
@@ -236,11 +232,9 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
 .benefit-card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px}
 .benefit-card h3{font-size:1.07rem;line-height:1.24}
 .benefit-card p,.solution-card p{margin-top:5px;color:var(--body);font-size:.92rem}
-.network-note{margin:-5px 0 13px}
 .page-home .video-layout .button{margin:4px 0 16px}
 @media(min-width:660px){.plan-offers,.benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.benefit-card{grid-template-columns:105px minmax(0,1fr)}.page-home .video-layout .button{margin:12px 0 0}}
-@media(max-width:550px){.network-actions .button{width:100%;justify-content:space-between}
-.mobile-contract .button{padding-inline:12px}}
+@media(max-width:550px){.mobile-contract .button{padding-inline:12px}}
 .care-focus-grid,.credibility-grid,.decision-grid{display:grid;gap:14px}
 .care-focus-card,.credibility-detail,.decision-grid li{
   min-width:0;padding:clamp(20px,4vw,35px);border:1px solid var(--line);border-radius:18px;background:#fff
