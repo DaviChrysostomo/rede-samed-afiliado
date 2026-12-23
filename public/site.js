@@ -194,17 +194,24 @@
   }
 
 
-  const partnerViewport = document.querySelector('.partner-viewport');
-  if (partnerViewport) {
+  for (const marquee of document.querySelectorAll('[data-marquee]')) {
     const toggleMarquee = () => {
-      if (!reducedMotion.matches) partnerViewport.classList.toggle('is-paused');
+      if (!reducedMotion.matches) marquee.classList.toggle('is-paused');
     };
-    partnerViewport.addEventListener('click',toggleMarquee);
-    partnerViewport.addEventListener('keydown',event => {
+    marquee.addEventListener('click',toggleMarquee);
+    marquee.addEventListener('keydown',event => {
       if (reducedMotion.matches || event.repeat || !['Enter',' '].includes(event.key)) return;
       event.preventDefault();
       toggleMarquee();
     });
+  }
+
+  const benefitRun = document.querySelector('.benefit-strip-run');
+  if (benefitRun && 'ResizeObserver' in window) {
+    const resize = new ResizeObserver(([entry]) => {
+      benefitRun.closest('.benefit-strip').style.setProperty('--benefit-strip-duration',entry.contentRect.width / 42 + 's');
+    });
+    resize.observe(benefitRun);
   }
 
   const depths = new Set();

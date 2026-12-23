@@ -164,6 +164,30 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
 .home-hero h1{max-width:19ch}
 .hero-kind{margin-top:13px;max-width:47ch}
 
+.benefit-strip{
+  background:var(--green);color:var(--ink);overflow:hidden;container-type:inline-size;
+  font-size:.9rem;font-weight:760
+}
+.benefit-strip:focus-visible{outline-offset:-4px;outline-color:var(--ink)}
+.benefit-strip-list{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 14px;list-style:none;margin:0;padding:10px 14px}
+.benefit-strip-run[aria-hidden="true"],.benefit-strip-repeat{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .benefit-strip{cursor:pointer}
+ .benefit-strip-track{display:flex;width:max-content;animation:partner-loop var(--benefit-strip-duration,28s) linear infinite}
+ .benefit-strip-run,.benefit-strip-run[aria-hidden="true"]{display:flex;flex:none;min-width:100vw;min-width:100cqw}
+ .benefit-strip-list{flex:1 0 auto;flex-wrap:nowrap;justify-content:space-around;gap:0;padding:0}
+ .benefit-strip-repeat{display:none}
+ .benefit-strip-list li{display:flex;align-items:center;gap:clamp(14px,2vw,28px);min-height:46px;padding-inline:clamp(9px,1.3vw,18px);white-space:nowrap}
+ .benefit-strip-list li::after{content:"";width:4px;height:4px;margin-left:auto;border-radius:50%;background:currentColor;opacity:.57}
+ .benefit-strip.is-paused .benefit-strip-track{animation-play-state:paused}
+}
+@media(min-width:1120px) and (prefers-reduced-motion:no-preference){
+ .benefit-strip-track{animation-duration:var(--benefit-strip-duration,50s)}
+ .benefit-strip-repeat{display:flex}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .benefit-strip:hover .benefit-strip-track{animation-play-state:paused}
+}
 .network-section,.mental-health{background:#f4f8f2}
 .partner-viewport{overflow:hidden;container-type:inline-size}
 .partner-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0;padding:0;list-style:none}

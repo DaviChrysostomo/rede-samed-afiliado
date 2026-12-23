@@ -54,11 +54,31 @@ function partnerMarquee() {
   ];
   const logos = hospitals.map(([file,name]) => '<li>'+img('parceiros/'+file+'.svg',name,'width="152" height="60" loading="lazy"')+'</li>').join('');
   return `<div class="partner-marquee">
-    <div class="partner-viewport" role="region" aria-labelledby="network-title" aria-description="Pressione Enter ou Espaço para pausar ou retomar o movimento." tabindex="0">
+    <div class="partner-viewport" data-marquee role="region" aria-labelledby="network-title" aria-description="Pressione Enter ou Espaço para pausar ou retomar o movimento." tabindex="0">
       <div class="partner-track">
         <ul class="partner-list" role="list">${logos}</ul>
         <ul class="partner-list partner-list-copy" aria-hidden="true">${logos}</ul>
       </div>
+    </div>
+  </div>`;
+}
+
+function benefitStrip() {
+  const labels = [
+    'Médico online 24h',
+    'Carência zero após ativação',
+    'Dentista',
+    'Descontos em remédios',
+    'Cobertura nacional',
+    'Check-up anual no Plus'
+  ];
+  const items = labels.map(label=>'<li>'+label+'</li>').join('');
+  const list = '<ul class="benefit-strip-list" role="list">'+items+'</ul>';
+  const repeat = '<ul class="benefit-strip-list benefit-strip-repeat" aria-hidden="true">'+items+'</ul>';
+  return `<div class="benefit-strip" data-marquee role="region" aria-label="Destaques da assinatura" aria-description="Pressione Enter ou Espaço para pausar ou retomar o movimento." tabindex="0">
+    <div class="benefit-strip-track">
+      <div class="benefit-strip-run">${list}${repeat}</div>
+      <div class="benefit-strip-run" aria-hidden="true">${list}${repeat}</div>
     </div>
   </div>`;
 }
@@ -102,6 +122,8 @@ function home(plusPrice) {
       <div class="hero-visual home-visual"><div class="photo-field" aria-hidden="true"></div>${portrait('home','')}</div>
     </div>
   </section>
+
+  ${benefitStrip()}
 
   <section class="section network-section" id="rede" aria-labelledby="network-title"><div class="wrap">
     <div class="section-heading">
