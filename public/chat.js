@@ -86,7 +86,10 @@ export function createChat(root,{track,campaignUrl,links}) {
       link.href = action.campaign || action.action
         ? campaignUrl(new URL(selectedPlan || action.href,import.meta.url))
         : action.href;
-      if (action.action) {
+      if (id === 'assinar' && window.samedPage === 'home' && !selectedPlan) {
+        link.dataset.ctaNavigation = 'assistente';
+        link.addEventListener('click',()=>close(true));
+      } else if (action.action) {
         link.dataset.chatAction = action.action;
         link.addEventListener('click',() => {
           track(action.event,turn.plan && action.action==='assinatura' ? {plan:turn.plan} : {});

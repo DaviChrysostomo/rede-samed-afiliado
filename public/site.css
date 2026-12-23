@@ -155,13 +155,11 @@ h3{font-size:1.15rem;line-height:1.22;letter-spacing:-.028em}
 @media(prefers-reduced-motion:no-preference){.page-internacional .hero-copy{animation:hero-enter .55s ease-out both}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.hero-image{will-change:auto;transform:none}}
 
-@media(min-width:930px){.page-home .hero h1{font-size:clamp(3.1rem,5.75vw,4.75rem);letter-spacing:-.073em}}
 html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:not(.is-expanded){display:none}}
 
 /* Narrativa comercial da Home */
-.page-home .hero h1{font-size:clamp(2.05rem,6.5vw,3.85rem);letter-spacing:-.055em;line-height:1.08;margin-bottom:12px}
+.page-home .hero h1{max-width:22ch;font-size:clamp(2.05rem,5.25vw,3.55rem);letter-spacing:-.055em;line-height:1.08;margin-bottom:12px}
 .home-story{background:#eaf2e7}
-.home-hero h1{max-width:19ch}
 .hero-kind{margin-top:13px;max-width:47ch}
 
 .benefit-strip{
@@ -188,7 +186,7 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .benefit-strip:hover .benefit-strip-track{animation-play-state:paused}
 }
-.network-section,.mental-health{background:#f4f8f2}
+.network-section{background:#f4f8f2}
 .partner-viewport{overflow:hidden;container-type:inline-size}
 .partner-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0;padding:0;list-style:none}
 .partner-list li{display:grid;place-items:center;min-height:105px;padding:12px;background:white;border:1px solid var(--line);border-radius:14px}
@@ -204,8 +202,6 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
  .partner-viewport:hover .partner-track{animation-play-state:paused}
 }
 @keyframes partner-loop{to{transform:translateX(-50%)}}
-.mental-health .section-heading{margin-bottom:0}
-.mental-health .text-link{margin-top:12px}
 .plan-offers{display:grid;gap:18px}
 .plan-offer{
   min-width:0;display:flex;flex-direction:column;padding:clamp(18px,3.5vw,38px);
@@ -221,7 +217,8 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
 .plan-pricing{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:9px;margin-top:9px}
 .plan-pricing strong{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:840;letter-spacing:-.068em;line-height:1.13}
 .plan-offer--plus .plan-pricing strong{color:#63e66a}
-.plan-pricing span,.plan-feature-detail{color:var(--plan-muted);font-size:.83rem}
+.plan-pricing span,.plan-feature-detail{color:var(--plan-muted);font-size:.87rem}
+.plan-offer-intro{margin-top:10px;color:var(--plan-muted);font-size:.92rem;line-height:1.45}
 .plan-features{list-style:none;display:grid;gap:9px;margin:18px 0 22px;padding:0}
 .plan-feature{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:8px;font-size:.91rem;line-height:1.4}
 .plan-status{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--green);color:#08240c;font-size:.76rem;font-weight:800}
@@ -237,34 +234,34 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
 .plan-network dd{order:-1;color:var(--deep);font-size:clamp(1.2rem,2.8vw,1.7rem);font-weight:820}
 @media(min-width:660px){.plan-offers{grid-template-columns:repeat(2,minmax(0,1fr))}.plan-network{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .benefit-grid{display:grid;gap:12px}
-.benefit-card,.solution-card{border:1px solid var(--line);border-radius:16px;background:#fff}
-.solution-card{padding:clamp(17px,3vw,27px)}
+.benefit-card{border:1px solid var(--line);border-radius:16px;background:#fff}
 .benefit-group + .benefit-group{margin-top:24px}
 .benefit-group h3{margin-bottom:10px}
 .benefit-card{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:12px;padding:12px}
 .benefit-card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px}
 .benefit-card img[src$=".svg"]{background:#edf4eb;padding:23%;object-fit:contain;color:var(--deep)}
 .benefit-card h4{margin:0;font-size:1.07rem;line-height:1.24}
-.benefit-card p,.solution-card p{margin-top:5px;color:var(--body);font-size:.92rem}
+.benefit-card p{margin-top:5px;color:var(--body);font-size:.92rem}
 .page-home .video-layout .button{margin:4px 0 16px}
 @media(min-width:660px){.benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.benefit-card{grid-template-columns:105px minmax(0,1fr)}.page-home .video-layout .button{margin:12px 0 0}}
-@media(max-width:550px){.mobile-contract .button{padding-inline:12px}}
+@media(max-width:550px){.mobile-contract .button{padding-inline:12px}.home-hero .hero-actions .button{width:100%}}
 .care-focus-grid,.decision-grid{display:grid;gap:14px}
 .care-focus-card,.decision-grid li{
   min-width:0;padding:clamp(20px,4vw,35px);border:1px solid var(--line);border-radius:18px;background:#fff
 }
 .care-focus-card{display:grid;align-content:start;gap:12px}
-.care-focus-card img{width:50px;height:50px;object-fit:contain}
 .care-focus-card h3{font-size:clamp(1.15rem,3vw,1.55rem)}
 .care-focus-emotional{background:#e3f2df;border-color:#c1ddbe}
 .decision{background:#edf4eb}
+.decision-cta{margin-top:18px}
+.main-benefits p,.decision-grid p{color:var(--body)}
 .decision-grid p{margin-top:7px}
 .decision-grid{margin:0;padding:0;list-style:none;counter-reset:decision}
 .decision-grid li{counter-increment:decision}
 .decision-grid li::before{content:counter(decision);display:grid;place-items:center;width:31px;height:31px;margin-bottom:11px;border-radius:50%;background:#ddf0d9;color:var(--deep);font-weight:750}
 .mobile-contract{display:none}
 @media(min-width:660px){
- .care-focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .main-benefits{grid-template-columns:repeat(3,minmax(0,1fr))}
  .decision-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:789px){

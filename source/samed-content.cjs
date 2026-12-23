@@ -16,16 +16,17 @@ const planBenefits = [
   { label:'Assistência funeral até R$ 3.000', plusOnly:true }
 ];
 const homeFaq = [
-  ["Psicologia, psiquiatria e nutrição estão nos dois planos?","Sim. No Essencial e no Plus, esses atendimentos são agendados. A Rede Samed informa os horários, o formato, a frequência e eventual cobrança por sessão."],
-  ["Quais especialidades médicas posso agendar?","A oferta anuncia 27 especialidades agendadas, como cardiologia, dermatologia e pediatria. O plantão médico online funciona 24h."],
-  ["Quanto custa cada modalidade?","O Essencial custa R$ 29,90 e o Plus, R$ {{plus}}, por mês e por pessoa. Consultas e exames presenciais têm coparticipação conforme o procedimento e o prestador."],
-  ["Como encontro hospitais, clínicas e laboratórios?","<a class=\"text-link\" href=\""+networkDirectory+"\" target=\"_blank\" rel=\"noopener\">Busque hospitais e clínicas</a> ou <a class=\"text-link\" href=\""+examDirectory+"\" target=\"_blank\" rel=\"noopener\">pesquise laboratórios e exames</a>. Informe a cidade e o procedimento. A unidade confirma as opções disponíveis pela sua modalidade."],
-  ["O que o Plus acrescenta?","O Plus reúne os benefícios do Essencial, mais check-up anual, reembolso de internação, seguro de vida e assistência funeral, conforme as condições do contrato."],
-  ["Quando posso usar? Tem carência?","A oferta anuncia carência zero após a ativação. Os atendimentos agendados seguem os horários disponíveis de cada serviço."],
-  ["Posso contratar para alguém da família?","O preço do plano individual é por pessoa. O cadastro informa como contratar para cada familiar, quais dados são exigidos e o valor total."],
-  ["Como faço para contratar?","Escolha o Essencial ou o Plus e preencha o cadastro no checkout da Rede Samed. Você pode revisar os valores e as condições antes de pagar."],
-  ["Como funciona o cancelamento?","O contrato informa os prazos, eventuais cobranças e como solicitar o cancelamento. Se já assinou, consulte sua modalidade na área do cliente da Rede Samed."],
-  ["A Rede Samed é um plano de saúde convencional?","A Rede Samed vende uma assinatura de benefícios de saúde com regras próprias de uso, rede e coparticipação. Internação e pronto-socorro seguem condições específicas. O Plus prevê reembolso de internação conforme o contrato."]
+  ["O que está incluído na assinatura?","Essencial e Plus oferecem plantão médico online 24h, 27 especialidades por agendamento, psicologia, psiquiatria, nutrição, atendimento odontológico, descontos em medicamentos e acesso à rede presencial. O Plus acrescenta check-up anual, reembolso de internação, seguro de vida e assistência funeral, conforme o contrato."],
+  ["Como funciona o atendimento médico?","Use o plantão médico online 24h pela área do cliente. Para especialidades como cardiologia, dermatologia, ginecologia e pediatria, agende o atendimento."],
+  ["Como usar o atendimento psicológico?","No Essencial e no Plus, psicologia e psiquiatria funcionam por agendamento. Consulte na área do cliente o formato, os horários, a frequência e eventual cobrança por sessão."],
+  ["Posso fazer consultas e exames presenciais?","Sim, conforme a disponibilidade na rede da sua cidade. A unidade informa se realiza a consulta ou o exame pela sua modalidade e qual é o valor da coparticipação."],
+  ["Como encontro hospitais, clínicas e laboratórios?","Informe a cidade e o procedimento ao consultar a Rede Samed. A unidade confirma quais serviços oferece pela sua modalidade. <a class=\"text-link\" href=\""+networkDirectory+"\" target=\"_blank\" rel=\"noopener\">Consulte a rede de consultas</a> ou <a class=\"text-link\" href=\""+examDirectory+"\" target=\"_blank\" rel=\"noopener\">a rede de exames</a>."],
+  ["Existem valores além da mensalidade?","O Essencial custa R$ 29,90 e o Plus, R$ {{plus}}, por mês e por pessoa. Consultas e exames presenciais têm coparticipação, que varia conforme o serviço e o prestador. Confira o valor na unidade antes de agendar."],
+  ["Há carência?","A oferta anuncia carência zero após a ativação. Atendimentos agendados dependem dos horários disponíveis de cada serviço."],
+  ["Como faço para contratar?","Escolha o Essencial ou o Plus, preencha o cadastro no ambiente da Rede Samed e revise o valor e as condições antes de pagar."],
+  ["Como funciona o cancelamento?","O contrato informa como solicitar o cancelamento, os prazos e eventuais cobranças. Se já assinou, consulte sua modalidade na área do cliente da Rede Samed."],
+  ["Posso contratar para alguém da minha família?","O valor é por pessoa. No cadastro, a Rede Samed informa os dados necessários para cada familiar e o valor total."],
+  ["A Rede Samed é um plano de saúde convencional?","A Rede Samed oferece uma assinatura de benefícios de saúde com regras próprias de uso, rede e coparticipação. Internação e pronto-socorro seguem condições específicas. O reembolso de internação do Plus segue o contrato."]
 ];
 const internationalBenefits = [
   ['Atendimento_Internacional','Atendimento em mais de 12 países','Confira se seu destino é atendido e quais serviços estão disponíveis antes de viajar.'],

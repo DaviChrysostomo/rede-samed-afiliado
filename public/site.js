@@ -23,8 +23,12 @@
     if (destination !== link.href) link.href = destination;
   }
   document.addEventListener('click', event => {
-    const link = event.target.closest('a[data-action]');
+    const link = event.target.closest('a[data-action], a[data-cta-navigation]');
     if (!link) return;
+    if (link.hasAttribute('data-cta-navigation')) {
+      track('click_cta_navigation',{button_position:link.dataset.ctaNavigation,target_section:link.hash.slice(1)});
+      return;
+    }
     const data = {
       button_position: link.dataset.position,
       destination: link.href,
@@ -39,7 +43,7 @@
   const chatLauncher = chatRoot.querySelector('[data-chat-launcher]');
   const chatStatus = chatRoot.querySelector('[data-chat-boot-status]');
   const chatLinks = {
-    assinatura: document.querySelector('a[data-action="assinatura"]').href,
+    assinatura: (document.querySelector('[data-hero-primary]') ?? document.querySelector('a[data-action="assinatura"]')).href,
     afiliado: document.querySelector('a[data-action="afiliado"]').href,
     planos: Object.fromEntries(Array.from(document.querySelectorAll('a[data-action="assinatura"][data-plan]'),
       link=>[link.dataset.plan,link.href]))
@@ -89,11 +93,21 @@
   wide.addEventListener('change', () => { expanded = false; updateMenu(); });
   updateMenu();
 
+  const plansTitle = document.getElementById('plans-title');
+  if (plansTitle && 'IntersectionObserver' in window) {
+    const plansObserver = new IntersectionObserver(entries => {
+      if (!entries.some(entry=>entry.isIntersecting && entry.intersectionRatio >= .5)) return;
+      plansObserver.disconnect();
+      track('view_plans');
+    },{threshold:.5});
+    plansObserver.observe(plansTitle);
+  }
+
   const mobileContract = document.querySelector('[data-mobile-contract]');
   if (mobileContract && 'IntersectionObserver' in window) {
     const contractViewport = matchMedia('(max-width: 789px)');
-    const heroContract = document.querySelector('[data-position="hero"][data-action="assinatura"]');
-    const finalContract = document.querySelector('[data-position="fechamento"][data-action="assinatura"]');
+    const heroContract = document.querySelector('[data-hero-primary]');
+    const finalContract = document.querySelector('[data-cta-navigation="fechamento"]');
     const updateContract = () => {
       const heroPassed = heroContract.getBoundingClientRect().bottom <= 69;
       const end = finalContract.getBoundingClientRect();
