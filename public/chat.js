@@ -20,6 +20,7 @@ export function createChat(root,{track,campaignUrl,links}) {
     diretorio:{label:'Abrir consulta oficial de prestadores',href:'https://clientes.redesamed.com.br/telemedicina/consultas/publico'},
     internacional:{label:'Ver cobertura internacional',href:'./internacional',campaign:true},
     planos:{label:'Comparar os planos',href:'./#planos',campaign:true},
+    psicologia:{label:'Ver como funciona o atendimento psicológico',href:'./#psicologia',campaign:true},
     telemedicina:{label:'Conhecer a telemedicina',href:'./#telemedicina',campaign:true},
     beneficios:{label:'Ver os benefícios',href:'./#beneficios',campaign:true},
     faq:{label:'Ver perguntas frequentes',href:'./#perguntas',campaign:true}
@@ -76,11 +77,12 @@ export function createChat(root,{track,campaignUrl,links}) {
     for (const id of linksOffered) {
       if (!Object.hasOwn(actions,id)) continue;
       const action = actions[id];
+      const selectedPlan = id === 'assinar' && window.samedPage === 'home' ? links.planos?.[turn.plan] : '';
       const link = document.createElement('a');
       link.className = action.action ? 'button button--primary samed-chat-link' : 'samed-chat-text-link';
-      link.textContent = action.label;
+      link.textContent = selectedPlan ? 'Contratar '+(turn.plan === 'plus' ? 'o Plus' : 'o Essencial') : action.label;
       link.href = action.campaign || action.action
-        ? campaignUrl(new URL(action.href,import.meta.url))
+        ? campaignUrl(new URL(selectedPlan || action.href,import.meta.url))
         : action.href;
       if (action.action) {
         link.dataset.chatAction = action.action;
@@ -103,7 +105,7 @@ export function createChat(root,{track,campaignUrl,links}) {
     suggestionsBox.replaceChildren();
     for (const id of ids) {
       const topic = topics.get(id);
-      if (!topic || topic.exclusive) continue;
+      if (!topic || topic.exclusive || topic.directOnly) continue;
       const button = document.createElement('button');
       button.type = 'button';
       button.dataset.chatSuggestion = id;

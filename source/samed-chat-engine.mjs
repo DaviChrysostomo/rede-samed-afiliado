@@ -28,14 +28,14 @@ function closeSpelling(word, target) {
   return previous[length] <= limit;
 }
 
-function matchTerms(words, terms, intent) {
+function matchTerms(words, terms, intent, allowTypos=true) {
   const results = [];
   for (const term of terms) {
     for (let start=0;start<=words.length-term.length;start++) {
       let typos = 0;
       for (let index=0;index<term.length;index++) {
         if (words[start+index] === term[index]) continue;
-        typos += closeSpelling(words[start+index],term[index]) ? 1 : 2;
+        typos += allowTypos && closeSpelling(words[start+index],term[index]) ? 1 : 2;
         if (typos > 1) break;
       }
       if (typos <= 1) {
@@ -58,7 +58,7 @@ export function createMatcher(knowledge) {
     const words = text.split(' ');
     const plans = knownPlans.filter(plan=>words.some(word=>closeSpelling(word,plan) &&
       (word === plan || (plan === 'plus' && /^plu[a-z]$/.test(word)) || (plan==='essencial' && /^es[se][a-z]+l$/.test(word)))));
-    const matches = entries.flatMap(({id,terms})=>matchTerms(words,terms,id));
+    const matches = entries.flatMap(({id,terms,directOnly})=>matchTerms(words,terms,id,!directOnly));
     matches.sort((a,b)=>b.score-a.score || a.start-b.start);
     const safetyTopic = entries.find(topic=>topic.exclusive && matches.some(match=>match.intent===topic.id));
     if (safetyTopic) return {intents:[safetyTopic.id],plans:[],plan:null,related:[]};
@@ -72,15 +72,16 @@ export function createMatcher(knowledge) {
     let intents = selected.sort((a,b)=>a.start-b.start).map(hit=>hit.intent);
     const chosenPlan = plans.length === 1 ? plans[0] : null;
     const planOnly = selected.find(hit=>hit.intent==='planos' && knownPlans.includes(hit.term));
-    if (planOnly && intents.some(id=>id==='precos' || id==='checkup' || id==='contratar')) {
+    if (planOnly && intents.length > 1) {
       intents = intents.filter(id=>id!=='planos');
     }
-    if (chosenPlan && intents.length===1 && intents[0]==='planos' &&
-        context.intents?.includes('precos') && /^(?:(?:e|o|a|do|da|no|na|sobre|plano) )*(?:plus|pluz|essencial)$/.test(text)) {
-      intents = ['precos'];
+    const followUp = context.intents?.find(id=>['precos','psicologia','especialidades','consultas'].includes(id));
+    if (chosenPlan && intents.length===1 && intents[0]==='planos' && followUp &&
+        /^(?:(?:e|o|a|do|da|no|na|sobre|plano) )*(?:plus|pluz|essencial)$/.test(text)) {
+      intents = [followUp];
     }
 
-    const related = intents.length ? [] : entries.filter(topic=>!topic.exclusive && (
+    const related = intents.length ? [] : entries.filter(topic=>!topic.exclusive && !topic.directOnly && (
       matchTerms(words,topic.hints,topic.id).length ||
       words.some(word=>word.length>=4 && topic.terms.some(term=>term.some(part=>part.startsWith(word))))))
       .slice(0,3).map(topic=>topic.id);

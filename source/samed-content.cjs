@@ -1,9 +1,11 @@
 const care = [
   ['Carencia_Zero_Relogio', 'Carência zero', 'Use os benefícios após a ativação da assinatura.'],
   ['Cobertura_Nacional_Localizacao', 'Cobertura nacional', 'Consulte os prestadores disponíveis na sua região.'],
-  ['Todas_as_Idades_Familia', 'Para todas as idades', 'Conheça as opções de assinatura para cada pessoa da família.'],
+  ['Todas_as_Idades_Familia', 'Assinatura por pessoa', 'Confira as opções e as regras de cadastro para cada integrante da família.'],
   ['Marcacao_Facil_Telefone', 'Agendamento simples', 'Encontre uma unidade ou consulte as opções de atendimento online.']
 ];
+
+const networkDirectory = 'https://clientes.redesamed.com.br/telemedicina/consultas/publico';
 
 const benefits = [
   ['Cobertura_Nacional_e_Carencia_Zero', 'Cobertura nacional e carência zero', 'Consulte a rede na sua cidade e use os serviços disponíveis após a ativação.'],
@@ -32,16 +34,17 @@ const planRows = [
   ['Assistência funeral','—','Conforme contrato']
 ];
 const homeFaq = [
-  ['Existe carência?','A Rede Samed anuncia carência zero. O uso começa após a ativação, conforme as regras de cada benefício.'],
-  ['Posso usar em outras cidades?','Sim. A rede tem atuação nacional. Consulte a ferramenta pública antes de se deslocar para conferir os prestadores disponíveis.'],
-  ['Existe limite de idade?','A oferta atende todas as idades. Confira no checkout as condições de cadastro e de contratação para cada pessoa.'],
-  ['Quanto custa a assinatura?','O Essencial parte de R$ 29,90 por mês. O checkout do parceiro apresenta os preços e condições vigentes antes do pagamento.'],
-  ['Como funcionam as consultas?','O plantão online funciona 24 horas. Especialidades podem exigir agendamento e atendimentos presenciais podem ter coparticipação.'],
-  ['Os exames presenciais têm custo adicional?','Exames presenciais podem ter coparticipação. Consulte a rede e confirme com o prestador o procedimento e o valor.'],
-  ['Como funciona o atendimento odontológico?','Consulte os prestadores disponíveis e as condições dos procedimentos odontológicos antes de agendar.'],
-  ['Qual é a diferença entre Essencial e Plus?','O Plus acrescenta check-up anual, reembolso de internação, seguro de vida e assistência funeral, observadas as condições contratuais.'],
-  ['Como faço para assinar?','Escolha um plano no checkout da Rede Samed pelo link de parceiro. Revise a oferta e conclua a contratação diretamente no ambiente da Rede Samed.'],
-  ['Qual a diferença para um plano de saúde?','A Rede Samed oferece uma assinatura de benefícios para a saúde, com serviços e condições próprios. A assinatura não substitui um plano de saúde convencional.']
+  ['Como funciona o atendimento com psicólogo?','O atendimento psicológico é agendado e depende da modalidade e da disponibilidade. Confirme o formato, os horários, os limites e se há cobrança por sessão antes de contratar. O plantão médico 24h é um serviço separado.'],
+  ['Quais especialidades médicas posso consultar?','O plantão online é para atendimento médico. Consultas agendadas com especialistas, como cardiologia, dermatologia ou pediatria, dependem da modalidade e da disponibilidade. Consulte as especialidades e as regras de agendamento.'],
+  ['Posso fazer consultas e exames presencialmente?','Você pode consultar os prestadores da rede que oferecem o serviço desejado. Consultas e exames presenciais têm coparticipação conforme o procedimento e as condições aplicáveis. Confirme o valor com a unidade antes de marcar.'],
+  ['Quanto custa e o que posso pagar à parte?','O Essencial parte de R$ 29,90 por mês, por pessoa. A mensalidade dá acesso aos benefícios da modalidade. A coparticipação é um valor separado, cobrado quando aplicável. Confira o preço vigente e o que está incluído antes de concluir a assinatura.'],
+  ['Como encontro hospitais, clínicas e laboratórios?','<a class="text-link" href="'+networkDirectory+'" target="_blank" rel="noopener">Consulte a rede pública</a> e confirme com a unidade se ela atende o procedimento desejado, na sua cidade, nas condições da sua modalidade. A presença na rede não garante cobertura hospitalar.'],
+  ['Quando posso começar a usar? Existe carência?','A oferta anuncia carência zero. O uso começa após a ativação da assinatura, conforme as regras de cada benefício e a disponibilidade de atendimento.'],
+  ['Posso incluir filhos, cônjuge ou outros dependentes?','O valor anunciado é por pessoa. Para contratar para familiares ou dependentes, confirme no cadastro como adicionar cada pessoa, quais dados são exigidos e o total da mensalidade.'],
+  ['Posso usar em outra cidade?','A rede tem atuação nacional. As unidades e os serviços variam de cidade para cidade. Consulte a rede antes de agendar ou se deslocar.'],
+  ['O que muda do Essencial para o Plus?','O Plus acrescenta check-up anual, reembolso de internação, seguro de vida e assistência funeral, conforme as condições contratuais. Compare o que você pretende usar e confirme a oferta vigente.'],
+  ['A assinatura é um plano de saúde convencional?','A Rede Samed oferece benefícios por assinatura. A contratação segue suas próprias regras de utilização e não equivale à cobertura de um plano de saúde convencional.'],
+  ['Como faço para contratar?','Use o botão de contratação para escolher a modalidade, conferir o valor por pessoa e revisar as condições no checkout da Rede Samed. Você conclui a assinatura e o pagamento nesse mesmo ambiente.']
 ];
 const internationalBenefits = [
   ['Atendimento_Internacional','Atendimento em mais de 12 países','Confira se seu destino é atendido e quais serviços estão disponíveis antes de viajar.'],
@@ -57,4 +60,4 @@ const internationalFaq = [
   ['Como funciona o reembolso por internação?','O reembolso depende do contrato, do evento e da documentação. Confira os critérios e limites antes de contratar.'],
   ['Posso contar com os mesmos benefícios em todos os destinos?','A disponibilidade pode variar conforme o local, o plano e o serviço. Revise a oferta internacional e as condições aplicáveis ao destino.']
 ];
-module.exports = { care, benefits, specialty, planRows, homeFaq, internationalBenefits, internationalFaq };
+module.exports = { care, benefits, specialty, planRows, homeFaq, internationalBenefits, internationalFaq, networkDirectory };

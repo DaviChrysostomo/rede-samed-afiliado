@@ -14,7 +14,7 @@ O build de produção usa o domínio principal do projeto no Netlify no sitemap 
 
 ## Hostinger
 
-1. O checkout do parceiro apresentou R$ 29,90 no Essencial e R$ 69,90 no Plus na verificação de 21/12/2026. Confirme a vigência das ofertas antes de iniciar campanhas. Para ajustar a mensalidade do Plus, use o argumento `--plus=XX,XX`.
+1. O checkout apresentou R$ 29,90 no Essencial e R$ 69,90 no Plus, por mês e por pessoa, na verificação de 23/12/2026. Confirme a vigência das ofertas antes de iniciar campanhas. Para ajustar a mensalidade do Plus, use o argumento `--plus=XX,XX`.
 2. Configure o domínio definitivo com `node build.cjs --domain=https://SEU-DOMINIO --plus=69,90`, usando o valor confirmado. Esse comando grava as URLs canônicas, os metadados sociais, o sitemap e o robots de produção. Enquanto estiver sem domínio, o build local gera uma prévia com noindex.
 3. No hPanel, abra o Gerenciador de Arquivos do domínio. Envie **o conteúdo** de `public/` à raiz `public_html`, incluindo o arquivo oculto `.htaccess`. Não é necessário executar Node na hospedagem.
 4. Acesse as duas rotas por HTTPS. Confira `/robots.txt`, `/sitemap.xml`, as imagens, um vídeo em cada dispositivo e os destinos de conversão. Envie o sitemap ao Google Search Console quando o domínio estiver publicado.
@@ -25,7 +25,9 @@ O build de produção usa o domínio principal do projeto no Netlify no sitemap 
 
 O site usa o contêiner GTM-TGX4H8ZM. A escolha de cookies fica em Gerenciar cookies, no rodapé. O contêiner JavaScript carrega em todas as visitas, com o Modo de Consentimento avançado do Google. A preferência controla o uso de cookies de medição. Tags do Google compatíveis podem enviar sinais sem cookies quando o armazenamento está negado. Tags de terceiros precisam de verificações de consentimento configuradas no GTM. Para navegação com JavaScript desligado, `gtm-noscript.php` só abre o fallback do GTM quando a preferência de permissão já existe no navegador.
 
-Os eventos no dataLayer são `click_assinatura`, `select_plan`, `click_afiliado`, `video_start`, `video_progress`, `video_complete`, `scroll_depth` e `faq_open`. Configure e teste os gatilhos e as variáveis no Tag Assistant com acesso ao contêiner. Os cliques de assinatura podem ser testados com parâmetros de campanha na URL de entrada. A confirmação de compra depende do checkout.
+Os eventos no dataLayer são `click_assinatura`, `select_plan`, `click_afiliado`, `video_start`, `video_progress`, `video_complete`, `scroll_depth` e `faq_open`. A barra de contratação mobile usa `button_position=mobile_fixo`. A comparação envia `select_plan` e `click_assinatura` antes de abrir a etapa de cadastro do plano selecionado com os parâmetros de campanha. Os demais botões levam à seleção de planos. Confira o recebimento no Tag Assistant com acesso ao contêiner.
+
+O clique na Home indica saída para contratação. O `begin_checkout` pertence à etapa de cadastro no domínio externo e o `purchase`, à confirmação do pagamento. Verifique a atribuição e a compra na integração do checkout. Não dispare esses dois eventos a partir de cliques da Home.
 
 As políticas e os destinos de tags implantados dentro do contêiner devem corresponder ao uso autorizado no site.
 

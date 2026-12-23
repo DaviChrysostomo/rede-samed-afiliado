@@ -1,25 +1,178 @@
 {
-  "greeting": "Olá! Sou o assistente virtual da Rede Samed. Posso ajudar você a conhecer nossos planos, benefícios e formas de contratação. Qual é a sua dúvida?",
-  "fallback": "Não consegui identificar exatamente sua dúvida, mas posso ajudar você a conhecer melhor a Rede Samed. Sobre qual assunto deseja saber mais?",
-  "partial": "Posso ter entendido só parte da sua dúvida. Qual destes assuntos você quer consultar?",
+  "greeting": "Olá! Posso explicar como funcionam a psicologia, as consultas, os planos e a contratação da Rede Samed. Por onde quer começar?",
+  "fallback": "Posso explicar os benefícios, valores e condições de uso. Escolha um assunto ou reformule sua dúvida.",
+  "partial": "Encontrei assuntos próximos da sua pergunta. Qual deles você quer consultar?",
   "starter": [
+    "psicologia",
     "precos",
-    "carencia",
-    "telemedicina",
+    "consultas",
     "contratar"
   ],
   "common": [
+    "psicologia",
+    "especialidades",
+    "consultas",
+    "exames",
+    "hospitais",
+    "cobertura",
     "precos",
     "carencia",
-    "hospitais",
-    "consultas",
-    "telemedicina",
-    "odontologia",
-    "internacional",
-    "contratar",
-    "afiliados"
+    "dependentes",
+    "contratar"
   ],
   "topics": [
+    {
+      "id": "psicologia",
+      "label": "Psicologia e psiquiatria",
+      "keywords": [
+        "psicologia",
+        "psicologo",
+        "psicologos",
+        "psicologa",
+        "psicologas",
+        "psiquiatria",
+        "psiquiatra",
+        "psiquiatras",
+        "terapia",
+        "psicoterapia",
+        "apoio emocional",
+        "atendimento psicologico",
+        "saude mental",
+        "sessao de terapia",
+        "sessao com psicologo",
+        "como agendar psicologo"
+      ],
+      "response": "Psicologia e psiquiatria constam na oferta do Essencial e do Plus. Os atendimentos exigem agendamento. Confirme o formato, os horários, os limites e eventual cobrança por sessão antes de contratar. O plantão médico online 24h é um serviço separado.",
+      "suggestions": [
+        "especialidades",
+        "precos",
+        "custos_uso"
+      ],
+      "actions": [
+        "psicologia",
+        "planos"
+      ]
+    },
+    {
+      "id": "especialidades",
+      "label": "Especialidades e agendamento",
+      "keywords": [
+        "especialidade",
+        "especialidades",
+        "especialista",
+        "especialistas",
+        "cardiologia",
+        "cardiologista",
+        "pediatria",
+        "pediatra",
+        "dermatologia",
+        "dermatologista",
+        "ginecologia",
+        "ginecologista",
+        "nutricao",
+        "nutricionista",
+        "especialidade medica",
+        "agendar especialista",
+        "marcar especialista"
+      ],
+      "response": "A oferta prevê consultas agendadas com especialistas. Exemplos incluem cardiologia, dermatologia, ginecologia e pediatria. Confirme sua especialidade, se o atendimento é virtual ou presencial e a disponibilidade na modalidade escolhida.",
+      "suggestions": [
+        "consultas",
+        "psicologia",
+        "cobertura"
+      ],
+      "actions": [
+        "beneficios",
+        "diretorio"
+      ]
+    },
+    {
+      "id": "consultas",
+      "label": "Atendimento presencial e virtual",
+      "keywords": [
+        "consulta",
+        "consultas",
+        "medico",
+        "medicos",
+        "presencial",
+        "consulta presencial",
+        "atendimento presencial",
+        "atendimento virtual",
+        "online ou presencial",
+        "marcar consulta",
+        "clinica",
+        "clinicas",
+        "agendar consulta",
+        "consulta particular"
+      ],
+      "response": "O plantão médico online funciona 24h. Especialidades seguem agendamento. Para atendimento presencial, confirme na consulta de rede o prestador e o procedimento, e pergunte quanto será a coparticipação antes de marcar.",
+      "suggestions": [
+        "especialidades",
+        "psicologia",
+        "exames",
+        "custos_uso"
+      ],
+      "actions": [
+        "diretorio",
+        "beneficios"
+      ]
+    },
+    {
+      "id": "exames",
+      "label": "Exames e laboratórios",
+      "keywords": [
+        "exame",
+        "exames",
+        "laboratorio",
+        "laboratorios",
+        "laboratorial",
+        "raio x",
+        "ultrassom",
+        "exame de sangue",
+        "exame de imagem",
+        "marcar exame"
+      ],
+      "response": "Consulte os laboratórios pela rede pública. Confirme com a unidade se o exame desejado está disponível e qual é a coparticipação antes do agendamento.",
+      "suggestions": [
+        "cobertura",
+        "consultas",
+        "custos_uso",
+        "checkup"
+      ],
+      "actions": [
+        "diretorio"
+      ],
+      "related": [
+        "desconto"
+      ]
+    },
+    {
+      "id": "hospitais",
+      "label": "Hospitais e rede credenciada",
+      "keywords": [
+        "hospital",
+        "hospitais",
+        "hospitalar",
+        "rede hospitalar",
+        "sirio libanes",
+        "sirio",
+        "rede d or",
+        "pronto socorro",
+        "unidade hospitalar"
+      ],
+      "response": "Para verificar um hospital, use a consulta de prestadores. Depois confirme com a unidade se ela atende o procedimento e aceita as condições da sua modalidade. A presença na rede não significa que a assinatura cobre toda a internação ou o pronto-socorro.",
+      "suggestions": [
+        "cobertura",
+        "exames",
+        "internacao"
+      ],
+      "actions": [
+        "diretorio"
+      ],
+      "related": [
+        "atendimento"
+      ]
+    },
     {
       "id": "precos",
       "label": "Preços e planos",
@@ -29,18 +182,20 @@
         "valor",
         "valores",
         "quanto custa",
-        "custa",
+        "qual o preco",
+        "qual o valor",
         "mensalidade",
-        "barato",
         "quanto pago",
-        "quanto e",
         "quanto fica",
-        "preco mensal"
+        "preco mensal",
+        "valor por pessoa",
+        "quanto por mes"
       ],
-      "response": "O Essencial custa R$ 29,90 por mês e o Plus custa R$ 69,90 por mês, por pessoa. Confirme os valores e as condições vigentes antes de contratar.",
+      "response": "O Essencial custa R$ 29,90 por mês e o Plus custa R$ 69,90 por mês. Os valores são por pessoa. Confira o preço vigente no checkout e confirme eventuais cobranças por utilização antes de assinar.",
       "suggestions": [
         "planos",
-        "carencia",
+        "custos_uso",
+        "dependentes",
         "contratar"
       ],
       "actions": [
@@ -50,6 +205,35 @@
         "essencial": "O Essencial custa R$ 29,90 por mês por pessoa. Confira as condições e o valor vigente no ambiente de contratação.",
         "plus": "O Plus custa R$ 69,90 por mês por pessoa. Confira as condições e o valor vigente no ambiente de contratação."
       }
+    },
+    {
+      "id": "custos_uso",
+      "label": "Coparticipação e custos de uso",
+      "keywords": [
+        "coparticipacao",
+        "custo adicional",
+        "valor adicional",
+        "pago a parte",
+        "pagar a parte",
+        "taxa de consulta",
+        "taxa por consulta",
+        "consulta gratuita",
+        "exame gratis",
+        "sem custo",
+        "quanto custa consulta",
+        "quanto custa o exame",
+        "quanto custa psicologo"
+      ],
+      "response": "A mensalidade é o valor da assinatura. Consultas e exames presenciais têm coparticipação conforme as condições do serviço. Para psicologia ou outros atendimentos, confirme com a Rede Samed o que a modalidade inclui e se há cobrança por utilização.",
+      "suggestions": [
+        "precos",
+        "consultas",
+        "psicologia"
+      ],
+      "actions": [
+        "planos",
+        "diretorio"
+      ]
     },
     {
       "id": "planos",
@@ -66,10 +250,11 @@
         "plano individual",
         "conhecer os planos"
       ],
-      "response": "O Essencial inclui plantão médico online 24h, especialidades agendadas e benefícios para consultas e exames presenciais. O Plus acrescenta check-up anual, reembolso de internação, seguro de vida e assistência funeral, conforme a oferta contratada.",
+      "response": "A oferta de Essencial e Plus inclui opções de psicologia, psiquiatria, atendimento médico e rede para consultas e exames, conforme as regras de utilização. O Plus acrescenta check-up anual, reembolso de internação, seguro de vida e assistência funeral.",
       "suggestions": [
+        "psicologia",
         "precos",
-        "checkup",
+        "custos_uso",
         "contratar"
       ],
       "actions": [
@@ -81,19 +266,19 @@
       "label": "Carência",
       "keywords": [
         "carencia",
-        "espera",
-        "demora",
-        "usar hoje",
-        "uso imediato",
+        "sem carencia",
         "ativacao",
         "ativar",
+        "posso usar hoje",
         "quando posso usar",
-        "quando consigo usar"
+        "quando consigo usar",
+        "tempo de espera",
+        "uso imediato"
       ],
       "response": "A oferta tem carência zero. Você pode usar os benefícios após a ativação da assinatura, conforme as condições de cada serviço e a disponibilidade de agendamento.",
       "suggestions": [
-        "idade",
-        "telemedicina",
+        "psicologia",
+        "consultas",
         "contratar"
       ],
       "actions": [
@@ -101,87 +286,94 @@
       ]
     },
     {
-      "id": "hospitais",
-      "label": "Hospitais e rede credenciada",
+      "id": "dependentes",
+      "label": "Família e dependentes",
       "keywords": [
-        "hospital",
-        "hospitais",
-        "hospitalar",
-        "sirio libanes",
-        "sirio",
-        "rede d or",
-        "pronto socorro",
-        "unidade hospitalar"
+        "dependente",
+        "dependentes",
+        "incluir dependente",
+        "adicionar dependente",
+        "incluir minha familia",
+        "minha familia",
+        "plano familiar",
+        "esposa",
+        "esposo",
+        "conjuge",
+        "meu filho",
+        "meus filhos",
+        "minha filha",
+        "duas pessoas",
+        "toda familia"
       ],
-      "response": "O atendimento depende da unidade, do procedimento e das condições contratadas. Consulte o diretório oficial para confirmar se o prestador oferece o serviço desejado. A assinatura é um plano de benefícios para a saúde e não garante cobertura hospitalar integral.",
+      "response": "O valor do plano individual é por pessoa. Se for contratar para filhos, cônjuge ou outros familiares, confira como cadastrar cada pessoa, quais requisitos se aplicam e o total mensal antes de pagar.",
       "suggestions": [
-        "cobertura",
-        "internacao",
+        "precos",
+        "idade",
+        "contratar"
+      ],
+      "actions": [
+        "planos",
+        "assinar"
+      ]
+    },
+    {
+      "id": "contratar",
+      "label": "Como contratar",
+      "keywords": [
+        "contratar",
+        "contratacao",
+        "assinar",
+        "assinatura",
+        "quero assinar",
+        "comprar",
+        "quero contratar",
+        "quero plano",
+        "aderir",
+        "adesao",
+        "como pago",
+        "pagamento",
+        "checkout",
+        "cadastro"
+      ],
+      "response": "Escolha a modalidade, informe os dados no ambiente de contratação da Rede Samed e revise o resumo com valor e condições antes do pagamento. O contrato é concluído nesse ambiente.",
+      "suggestions": [
+        "precos",
+        "planos",
+        "dependentes",
+        "carencia"
+      ],
+      "actions": [
+        "assinar"
+      ]
+    },
+    {
+      "id": "cobertura",
+      "label": "Cobertura por cidade",
+      "keywords": [
+        "cidade",
+        "cidades",
+        "estado",
+        "regiao",
+        "cep",
+        "rede credenciada",
+        "rede de atendimento",
+        "rede nacional",
+        "prestador",
+        "prestadores",
+        "perto de mim",
+        "minha cidade",
+        "minha regiao",
+        "abrangencia",
+        "cobertura"
+      ],
+      "response": "A rede tem atuação nacional. Use o diretório para verificar consultas, exames e prestadores da sua cidade. A disponibilidade varia por unidade e procedimento e precisa ser confirmada antes de se deslocar.",
+      "suggestions": [
+        "hospitais",
+        "exames",
         "consultas"
       ],
       "actions": [
         "diretorio"
-      ],
-      "related": [
-        "atendimento"
-      ]
-    },
-    {
-      "id": "consultas",
-      "label": "Consultas e exames",
-      "keywords": [
-        "consulta",
-        "consultas",
-        "medico",
-        "medicos",
-        "presencial",
-        "especialista",
-        "especialidades",
-        "agendar",
-        "marcar consulta",
-        "clinica",
-        "clinicas",
-        "psicologia",
-        "psicologo",
-        "psiquiatria",
-        "nutricao",
-        "nutricionista"
-      ],
-      "response": "A Samed oferece opções de consultas e exames presenciais com condições conforme o plano e o prestador. Consultas presenciais podem ter coparticipação. Especialidades online e atendimentos de psicologia, psiquiatria e nutrição dependem de agendamento e das condições da assinatura.",
-      "suggestions": [
-        "exames",
-        "telemedicina",
-        "cobertura"
-      ],
-      "actions": [
-        "diretorio"
-      ]
-    },
-    {
-      "id": "exames",
-      "label": "Exames e laboratórios",
-      "keywords": [
-        "exame",
-        "exames",
-        "laboratorio",
-        "laboratorios",
-        "sangue",
-        "imagem",
-        "raio x",
-        "ultrassom",
-        "exame de sangue"
-      ],
-      "response": "Você pode consultar laboratórios e serviços de exames pela ferramenta oficial. Confirme o procedimento, o valor e eventual coparticipação com a unidade antes de agendar.",
-      "suggestions": [
-        "consultas",
-        "cobertura",
-        "checkup"
-      ],
-      "actions": [
-        "diretorio"
-      ],
-      "related": [
-        "desconto"
       ]
     },
     {
@@ -200,11 +392,11 @@
         "plantao",
         "plantao online"
       ],
-      "response": "Há plantão médico online 24 horas. As especialidades e os atendimentos de psicologia, psiquiatria e nutrição seguem as condições de agendamento e disponibilidade da assinatura.",
+      "response": "O plantão médico online funciona 24h e pode ser acessado pelo celular. Consultas agendadas com especialistas e sessões de psicologia seguem disponibilidade e condições próprias.",
       "suggestions": [
-        "consultas",
-        "carencia",
-        "planos"
+        "especialidades",
+        "psicologia",
+        "consultas"
       ],
       "actions": [
         "telemedicina"
@@ -284,36 +476,6 @@
       ]
     },
     {
-      "id": "cobertura",
-      "label": "Cobertura por cidade",
-      "keywords": [
-        "cidade",
-        "cidades",
-        "estado",
-        "regiao",
-        "cep",
-        "rede credenciada",
-        "rede de atendimento",
-        "prestador",
-        "prestadores",
-        "perto de mim",
-        "minha cidade",
-        "minha regiao",
-        "abrangencia",
-        "cobertura",
-        "rede nacional"
-      ],
-      "response": "A rede de benefícios tem alcance nacional. Eu não consigo consultar unidades em tempo real aqui. Abra a consulta oficial para verificar os prestadores e serviços disponíveis na sua região.",
-      "suggestions": [
-        "hospitais",
-        "consultas",
-        "exames"
-      ],
-      "actions": [
-        "diretorio"
-      ]
-    },
-    {
       "id": "internacao",
       "label": "Internação e reembolso",
       "keywords": [
@@ -374,73 +536,41 @@
         "limite de idade",
         "todas as idades",
         "maior de idade",
-        "menor de idade",
-        "dependente",
-        "dependentes"
+        "menor de idade"
       ],
-      "response": "A oferta atende todas as idades. Confira as condições de cadastro, contratação e elegibilidade para cada pessoa no ambiente oficial.",
+      "response": "Confira no cadastro as regras de idade, elegibilidade e os dados necessários para cada pessoa. O plano individual é cobrado por pessoa.",
       "suggestions": [
+        "dependentes",
         "carencia",
-        "precos",
-        "contratar"
+        "precos"
       ],
       "actions": [
         "faq"
       ]
     },
     {
-      "id": "contratar",
-      "label": "Como contratar",
-      "keywords": [
-        "contratar",
-        "contratacao",
-        "assinar",
-        "assinatura",
-        "quero assinar",
-        "comprar",
-        "quero plano",
-        "quero um plano",
-        "quero contratar",
-        "aderir",
-        "adesao",
-        "como pago",
-        "pagamento",
-        "checkout"
-      ],
-      "response": "Que tal começar a cuidar da sua saúde com mais economia? Conheça os planos da Rede Samed a partir de R$ 29,90 por mês por pessoa. Confira a oferta e finalize a assinatura no ambiente oficial.",
-      "suggestions": [
-        "precos",
-        "planos",
-        "carencia"
-      ],
-      "actions": [
-        "assinar"
-      ]
-    },
-    {
       "id": "afiliados",
-      "label": "Seja afiliado",
+      "label": "Programa de afiliados",
       "keywords": [
-        "afiliado",
-        "afiliada",
-        "afiliados",
-        "parceiro",
-        "parceira",
-        "revender",
-        "comissao",
-        "comissoes",
-        "indicar",
+        "como ser afiliado",
+        "quero ser afiliado",
+        "quero ser afiliada",
+        "seja afiliado",
         "programa de afiliados",
-        "cadastro de afiliado"
+        "cadastro de afiliado",
+        "como revender",
+        "comissao de afiliado",
+        "como ganhar comissao",
+        "link de afiliado"
       ],
-      "response": "Você pode conhecer o programa e se cadastrar pelo link oficial de afiliados. Percentuais de comissão, requisitos e regras devem ser confirmados no ambiente do programa.",
+      "response": "O programa de afiliados é separado da contratação de benefícios. Consulte o cadastro e as regras atuais no ambiente da Rede Samed.",
       "suggestions": [
-        "planos",
-        "precos"
+        "planos"
       ],
       "actions": [
         "afiliar"
-      ]
+      ],
+      "directOnly": true
     },
     {
       "id": "bem_estar",
@@ -496,10 +626,10 @@
         "ans",
         "tipo de plano"
       ],
-      "response": "A Samed é uma assinatura de benefícios para a saúde, distinta de um plano de saúde convencional. Consultas, exames e outros serviços seguem as condições da oferta. Confira o que cada plano inclui antes de assinar.",
+      "response": "A Rede Samed oferece benefícios por assinatura, com regras próprias de acesso e utilização. A oferta não equivale a um plano de saúde convencional nem a uma cobertura hospitalar integral.",
       "suggestions": [
         "planos",
-        "carencia",
+        "custos_uso",
         "internacao"
       ],
       "actions": [
@@ -540,6 +670,36 @@
       ],
       "actions": [],
       "exclusive": true
+    },
+    {
+      "id": "vinculo_comercial",
+      "label": "Vínculo comercial deste site",
+      "directOnly": true,
+      "keywords": [
+        "esse site e oficial",
+        "este site e oficial",
+        "site oficial da samed",
+        "site oficial",
+        "voces sao afiliados",
+        "voce e afiliado",
+        "voces sao afiliado",
+        "e site de afiliado",
+        "site de afiliados",
+        "vinculo comercial",
+        "essa pagina e oficial",
+        "voces sao a rede samed",
+        "e um canal oficial",
+        "voces recebem comissao",
+        "recebem comissao"
+      ],
+      "response": "Esta página é de um parceiro independente da Rede Samed e pode receber comissão pela indicação. A contratação e o pagamento são feitos no ambiente da Rede Samed, onde você pode confirmar preços, benefícios e condições.",
+      "suggestions": [
+        "contratar",
+        "planos"
+      ],
+      "actions": [
+        "assinar"
+      ]
     }
   ]
 }

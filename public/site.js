@@ -2,7 +2,8 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const wide = matchMedia('(min-width: 930px)');
   const mobile = matchMedia('(max-width: 630px)');
-  const keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'];
+  const keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id',
+    'utm_source_platform','utm_creative_format','utm_marketing_tactic','fbclid','gclid','gbraid','wbraid','msclkid'];
   const campaign = new URLSearchParams(location.search);
   const layer = window.dataLayer;
   const track = (event, params = {}) => {
@@ -39,7 +40,9 @@
   const chatStatus = chatRoot.querySelector('[data-chat-boot-status]');
   const chatLinks = {
     assinatura: document.querySelector('a[data-action="assinatura"]').href,
-    afiliado: document.querySelector('a[data-action="afiliado"]').href
+    afiliado: document.querySelector('a[data-action="afiliado"]').href,
+    planos: Object.fromEntries(Array.from(document.querySelectorAll('a[data-action="assinatura"][data-plan]'),
+      link=>[link.dataset.plan,link.href]))
   };
   let chat;
   chatLauncher.hidden = false;
@@ -85,6 +88,26 @@
   });
   wide.addEventListener('change', () => { expanded = false; updateMenu(); });
   updateMenu();
+
+  const mobileContract = document.querySelector('[data-mobile-contract]');
+  if (mobileContract && 'IntersectionObserver' in window) {
+    const contractViewport = matchMedia('(max-width: 789px)');
+    const heroContract = document.querySelector('[data-position="hero"][data-action="assinatura"]');
+    const finalContract = document.querySelector('[data-position="fechamento"][data-action="assinatura"]');
+    const updateContract = () => {
+      const heroPassed = heroContract.getBoundingClientRect().bottom <= 69;
+      const end = finalContract.getBoundingClientRect();
+      const finalVisible = end.top < window.innerHeight - 75 && end.bottom > 69;
+      const show = contractViewport.matches && heroPassed && !finalVisible;
+      mobileContract.hidden = !show;
+      document.body.classList.toggle('has-mobile-contract',show);
+    };
+    const contractObserver = new IntersectionObserver(updateContract,{rootMargin:'-69px 0px -75px'});
+    contractObserver.observe(heroContract);
+    contractObserver.observe(finalContract);
+    contractViewport.addEventListener('change',updateContract);
+    updateContract();
+  }
 
   const cookieControls = document.querySelector('[data-cookie-controls]');
   const cookieChoices = cookieControls.querySelectorAll('[data-choice]');
