@@ -221,16 +221,24 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
 .page-home [data-story-text] em{color:var(--deep);font-style:normal}
 @media(prefers-reduced-motion:no-preference){
  .entered[data-story]{animation:none}
- .entered[data-story] .story-word{display:inline-block;animation:story-word .32s ease-out both;animation-delay:calc(var(--word-order) * 17ms)}
+ .entered[data-story] .story-word{display:inline-block;animation:story-word calc(.32s * var(--reveal-pace,1)) ease-out both;animation-delay:calc(var(--word-order) * 17ms * var(--reveal-pace,1))}
  .entered[data-story] em .story-word{animation-name:story-emphasis}
- .entered[data-story] .story-intro{animation:section-enter .4s ease-out .1s both}
+ .entered[data-story] .story-intro{animation:section-enter calc(.4s * var(--reveal-pace,1)) ease-out .08s both}
 }
-@keyframes story-word{from{opacity:.72;transform:translateY(.16em)}to{opacity:1;transform:none}}
+@keyframes story-word{from{opacity:.9;transform:translateY(.16em)}to{opacity:1;transform:none}}
 @keyframes story-emphasis{from{opacity:.72;transform:translateY(.16em);color:#456451}to{opacity:1;transform:none}}
 
 .home-hero h1{max-width:14ch;font-size:clamp(2.35rem,8.5vw,5.1rem)}
 .hero-kind{margin-top:13px;max-width:47ch}
-.benefits-jump,.network-link{margin-top:18px}
+.benefits-jump{margin-top:18px}
+.network-section,.mental-health{background:#f4f8f2}
+.network-actions{display:flex;flex-wrap:wrap;gap:10px}
+.network-actions .button{white-space:normal}
+.mental-health .section-heading{margin-bottom:0}
+.mental-health .text-link{margin-top:12px}
+.compare-summary{display:block;margin:8px 0;color:var(--body);font-size:.85rem;line-height:1.35;font-weight:500}
+@media(max-width:550px){.network-actions .button{width:100%;justify-content:space-between}
+.mobile-contract .button{padding-inline:12px}}
 .care-focus-grid,.value-grid,.credibility-grid,.decision-grid{display:grid;gap:14px}
 .care-focus-card,.value-card,.credibility-detail,.decision-grid li{
   min-width:0;padding:clamp(20px,4vw,35px);border:1px solid var(--line);border-radius:18px;background:#fff

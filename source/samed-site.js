@@ -218,6 +218,9 @@
     }
   }
 
+  let previousY = window.scrollY;
+  let previousFrame = performance.now();
+  let revealPace = 1;
   if ('IntersectionObserver' in window) {
     const reveal = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) {
@@ -225,6 +228,7 @@
         reveal.unobserve(target);
         if (reducedMotion.matches) continue;
         if (target.hasAttribute('data-story')) {
+          if (performance.now() - previousFrame < 120) target.style.setProperty('--reveal-pace',String(revealPace));
           for (const heading of target.querySelectorAll('[data-story-text]')) prepareStoryWords(heading);
         }
         target.classList.add('entered');
@@ -266,6 +270,11 @@
   function paint() {
     pending = false;
     const y = Math.max(0,window.scrollY);
+    const now = performance.now();
+    const speed = Math.abs(y - previousY) / Math.max(16,now - previousFrame);
+    revealPace = Math.max(.55,1 - speed * .18);
+    previousY = y;
+    previousFrame = now;
     const root = document.documentElement;
     if (hero && wide.matches && !reducedMotion.matches && y < 800) {
       hero.style.setProperty('--parallax', Math.min(15,y * .035) + 'px');

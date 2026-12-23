@@ -10,6 +10,7 @@ const types = {
   '.mp4':'video/mp4','.woff2':'font/woff2','.json':'application/json; charset=utf-8','.xml':'application/xml','.txt':'text/plain; charset=utf-8'
 };
 const routes = {'/':'/index.html','/internacional':'/internacional.html'};
+const aliases = {'/redes':'/#rede','/redes/':'/#rede','/parceirodc':'https://start.redesamed.com.br/parceirodc','/parceirodc/':'https://start.redesamed.com.br/parceirodc'};
 const redirects = {'/index.html':'/','/internacional/':'/internacional','/internacional.html':'/internacional'};
 http.createServer((request,response) => {
   let url;
@@ -19,6 +20,13 @@ http.createServer((request,response) => {
     relative = decodeURIComponent(url.pathname);
   } catch {
     response.writeHead(400).end();
+    return;
+  }
+  if (aliases[relative]) {
+    const destination = new URL(aliases[relative],url.origin);
+    destination.search = url.search;
+    const location = destination.origin === url.origin ? destination.pathname + destination.search + destination.hash : destination.href;
+    response.writeHead(302,{Location:location}).end();
     return;
   }
   if (redirects[relative]) {

@@ -1,23 +1,20 @@
 {
-  "greeting": "Olá! Posso explicar como funcionam a psicologia, as consultas, os planos e a contratação da Rede Samed. Por onde quer começar?",
-  "fallback": "Posso explicar os benefícios, valores e condições de uso. Escolha um assunto ou reformule sua dúvida.",
-  "partial": "Encontrei assuntos próximos da sua pergunta. Qual deles você quer consultar?",
+  "greeting": "Olá! Posso ajudar a comparar Essencial e Plus, encontrar atendimento e entender o que você paga antes de contratar.",
+  "fallback": "Ainda não tenho uma resposta para essa pergunta. Tente termos como psicólogo, cancelamento, laboratório ou mensalidade, ou escolha uma das perguntas abaixo.",
+  "partial": "Encontrei alguns assuntos relacionados. Escolha o que mais se aproxima da sua dúvida.",
   "starter": [
     "psicologia",
+    "hospitais",
     "precos",
-    "consultas",
-    "contratar"
+    "planos"
   ],
   "common": [
     "psicologia",
-    "especialidades",
-    "consultas",
-    "exames",
     "hospitais",
-    "cobertura",
+    "exames",
+    "planos",
     "precos",
-    "carencia",
-    "dependentes",
+    "cancelamento",
     "contratar"
   ],
   "topics": [
@@ -40,13 +37,18 @@
         "saude mental",
         "sessao de terapia",
         "sessao com psicologo",
-        "como agendar psicologo"
+        "como agendar psicologo",
+        "quantas sessoes",
+        "frequencia de terapia",
+        "sessao psicologica",
+        "terapia online",
+        "acompanhamento psicologico"
       ],
-      "response": "Psicologia e psiquiatria constam na oferta do Essencial e do Plus. Os atendimentos exigem agendamento. Confirme o formato, os horários, os limites e eventual cobrança por sessão antes de contratar. O plantão médico online 24h é um serviço separado.",
+      "response": "O Essencial e o Plus oferecem atendimento agendado em psicologia e psiquiatria. Antes de contratar, confirme com a Rede Samed o formato, a frequência permitida, a disponibilidade e se há valor por sessão. O plantão médico 24h segue regras próprias.",
       "suggestions": [
+        "custos_uso",
         "especialidades",
-        "precos",
-        "custos_uso"
+        "planos"
       ],
       "actions": [
         "psicologia",
@@ -130,17 +132,24 @@
         "ultrassom",
         "exame de sangue",
         "exame de imagem",
-        "marcar exame"
+        "marcar exame",
+        "fleury",
+        "grupo fleury",
+        "dasa",
+        "lavoisier",
+        "bronstein",
+        "labs a",
+        "labs a plus",
+        "laboratorio a mais"
       ],
-      "response": "Consulte os laboratórios pela rede pública. Confirme com a unidade se o exame desejado está disponível e qual é a coparticipação antes do agendamento.",
+      "response": "Use o diretório de exames para procurar laboratórios. Confirme com a unidade se ela realiza o exame pela sua modalidade e quanto você paga de coparticipação. A disponibilidade depende da cidade, da unidade e do procedimento.",
       "suggestions": [
-        "cobertura",
-        "consultas",
         "custos_uso",
+        "hospitais",
         "checkup"
       ],
       "actions": [
-        "diretorio"
+        "exames"
       ],
       "related": [
         "desconto"
@@ -158,12 +167,20 @@
         "sirio",
         "rede d or",
         "pronto socorro",
-        "unidade hospitalar"
+        "unidade hospitalar",
+        "samaritano",
+        "hospital samaritano",
+        "moinhos de vento",
+        "hospital moinhos de vento",
+        "hospital sirio libanes",
+        "rede dor",
+        "d or",
+        "rede d or sao luiz"
       ],
-      "response": "Para verificar um hospital, use a consulta de prestadores. Depois confirme com a unidade se ela atende o procedimento e aceita as condições da sua modalidade. A presença na rede não significa que a assinatura cobre toda a internação ou o pronto-socorro.",
+      "response": "Para confirmar um hospital específico, consulte a rede e fale com a unidade. Confirme a cidade, o procedimento, a modalidade aceita e quanto você pagaria. O reembolso de internação do Plus segue regras próprias de elegibilidade, limites e documentação.",
       "suggestions": [
-        "cobertura",
         "exames",
+        "cobertura",
         "internacao"
       ],
       "actions": [
@@ -196,7 +213,7 @@
         "planos",
         "custos_uso",
         "dependentes",
-        "contratar"
+        "cancelamento"
       ],
       "actions": [
         "planos"
@@ -250,11 +267,11 @@
         "plano individual",
         "conhecer os planos"
       ],
-      "response": "A oferta de Essencial e Plus inclui opções de psicologia, psiquiatria, atendimento médico e rede para consultas e exames, conforme as regras de utilização. O Plus acrescenta check-up anual, reembolso de internação, seguro de vida e assistência funeral.",
+      "response": "Os dois oferecem plantão médico online 24h, psicologia e psiquiatria agendadas e acesso à rede de consultas e exames com coparticipação. O Plus acrescenta check-up anual, reembolso de internação, seguro de vida e assistência funeral, conforme as regras da oferta.",
       "suggestions": [
-        "psicologia",
         "precos",
-        "custos_uso",
+        "psicologia",
+        "checkup",
         "contratar"
       ],
       "actions": [
@@ -337,13 +354,46 @@
       ],
       "response": "Escolha a modalidade, informe os dados no ambiente de contratação da Rede Samed e revise o resumo com valor e condições antes do pagamento. O contrato é concluído nesse ambiente.",
       "suggestions": [
-        "precos",
         "planos",
+        "precos",
         "dependentes",
-        "carencia"
+        "cancelamento"
       ],
       "actions": [
         "assinar"
+      ]
+    },
+    {
+      "id": "cancelamento",
+      "label": "Como cancelo a assinatura?",
+      "keywords": [
+        "cancelar",
+        "cancelamento",
+        "desistir",
+        "desistencia",
+        "rescisao",
+        "fidelidade",
+        "multa",
+        "prazo minimo",
+        "renovacao",
+        "como cancelo",
+        "encerrar assinatura",
+        "parar de pagar"
+      ],
+      "related": [
+        "cancel",
+        "contrato",
+        "fidel"
+      ],
+      "response": "Antes de pagar, confirme no contrato como pedir o cancelamento, se há prazo mínimo e se alguma cobrança se aplica. Se já assinou, consulte as regras da sua modalidade na área do cliente da Rede Samed.",
+      "actions": [
+        "cliente",
+        "faq"
+      ],
+      "suggestions": [
+        "precos",
+        "contratar",
+        "carencia"
       ]
     },
     {
@@ -373,7 +423,8 @@
         "consultas"
       ],
       "actions": [
-        "diretorio"
+        "diretorio",
+        "exames"
       ]
     },
     {
@@ -690,7 +741,12 @@
         "voces sao a rede samed",
         "e um canal oficial",
         "voces recebem comissao",
-        "recebem comissao"
+        "recebem comissao",
+        "quem e responsavel pela pagina",
+        "quem e o responsavel pela pagina",
+        "quem e o dono do site",
+        "quem e o dono da pagina",
+        "quem recebe comissao"
       ],
       "response": "Esta página é de um parceiro independente da Rede Samed e pode receber comissão pela indicação. A contratação e o pagamento são feitos no ambiente da Rede Samed, onde você pode confirmar preços, benefícios e condições.",
       "suggestions": [

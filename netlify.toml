@@ -7,3 +7,13 @@
   from = "/internacional"
   to = "/internacional.html"
   status = 200
+
+[[redirects]]
+  from = "/redes"
+  to = "/#rede"
+  status = 302
+
+[[redirects]]
+  from = "/parceirodc"
+  to = "https://start.redesamed.com.br/parceirodc"
+  status = 302

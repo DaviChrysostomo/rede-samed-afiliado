@@ -15,9 +15,11 @@ export function createChat(root,{track,campaignUrl,links}) {
   const status = panel.querySelector('[data-chat-status]');
   const suggestionsBox = panel.querySelector('[data-chat-suggestions]');
   const actions = {
-    assinar:{label:'Quero assinar agora',href:links.assinatura,action:'assinatura',event:'chat_signature_click'},
+    assinar:{label:'Escolher minha assinatura',href:links.assinatura,action:'assinatura',event:'chat_signature_click'},
     afiliar:{label:'Cadastrar como afiliado',href:links.afiliado,action:'afiliado',event:'chat_affiliate_click'},
-    diretorio:{label:'Abrir consulta oficial de prestadores',href:'https://clientes.redesamed.com.br/telemedicina/consultas/publico'},
+    diretorio:{label:'Buscar hospitais e clínicas',href:'https://clientes.redesamed.com.br/telemedicina/consultas/publico'},
+    exames:{label:'Buscar laboratórios e exames',href:'https://clientes.redesamed.com.br/telemedicina/exames/publico'},
+    cliente:{label:'Abrir a área do cliente',href:'https://clientes.redesamed.com.br/'},
     internacional:{label:'Ver cobertura internacional',href:'./internacional',campaign:true},
     planos:{label:'Comparar os planos',href:'./#planos',campaign:true},
     psicologia:{label:'Ver como funciona o atendimento psicológico',href:'./#psicologia',campaign:true},
