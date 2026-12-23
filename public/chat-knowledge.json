@@ -1,6 +1,6 @@
 {
-  "greeting": "Olá! Posso ajudar a comparar Essencial e Plus, encontrar atendimento e entender o que você paga antes de contratar.",
-  "fallback": "Ainda não tenho uma resposta para essa pergunta. Tente termos como psicólogo, cancelamento, laboratório ou mensalidade, ou escolha uma das perguntas abaixo.",
+  "greeting": "Posso ajudar a comparar o Essencial e o Plus, encontrar atendimento ou entender a contratação. Por onde quer começar?",
+  "fallback": "Não encontrei uma resposta para essa pergunta. Tente buscar por hospital, psicólogo, mensalidade, coparticipação ou cancelamento.",
   "partial": "Encontrei alguns assuntos relacionados. Escolha o que mais se aproxima da sua dúvida.",
   "starter": [
     "psicologia",
@@ -44,14 +44,38 @@
         "terapia online",
         "acompanhamento psicologico"
       ],
-      "response": "O Essencial e o Plus oferecem atendimento agendado em psicologia e psiquiatria. Antes de contratar, confirme com a Rede Samed o formato, a frequência permitida, a disponibilidade e se há valor por sessão. O plantão médico 24h segue regras próprias.",
+      "response": "O Essencial e o Plus oferecem psicologia e psiquiatria por agendamento. A Rede Samed informa formato, frequência e eventual cobrança por sessão. O plantão médico online 24h é separado.",
       "suggestions": [
-        "custos_uso",
-        "especialidades",
-        "planos"
+        "nutricao",
+        "precos",
+        "custos_uso"
       ],
       "actions": [
         "psicologia",
+        "planos"
+      ]
+    },
+    {
+      "id": "nutricao",
+      "label": "Nutrição e agendamento",
+      "keywords": [
+        "nutricao",
+        "nutricionista",
+        "consulta nutricional",
+        "acompanhamento nutricional",
+        "nutricionistas"
+      ],
+      "related": [
+        "nutri"
+      ],
+      "response": "Nutrição está no Essencial e no Plus, com agendamento. A Rede Samed informa horários, formato do atendimento e condições de uso.",
+      "suggestions": [
+        "especialidades",
+        "psicologia",
+        "planos"
+      ],
+      "actions": [
+        "beneficios",
         "planos"
       ]
     },
@@ -71,13 +95,11 @@
         "dermatologista",
         "ginecologia",
         "ginecologista",
-        "nutricao",
-        "nutricionista",
         "especialidade medica",
         "agendar especialista",
         "marcar especialista"
       ],
-      "response": "A oferta prevê consultas agendadas com especialistas. Exemplos incluem cardiologia, dermatologia, ginecologia e pediatria. Confirme sua especialidade, se o atendimento é virtual ou presencial e a disponibilidade na modalidade escolhida.",
+      "response": "A oferta anuncia 27 especialidades por agendamento, como cardiologia, dermatologia, ginecologia e pediatria. Para atendimento médico sem agendar uma especialidade, use o plantão online 24h.",
       "suggestions": [
         "consultas",
         "psicologia",
@@ -142,7 +164,7 @@
         "labs a plus",
         "laboratorio a mais"
       ],
-      "response": "Use o diretório de exames para procurar laboratórios. Confirme com a unidade se ela realiza o exame pela sua modalidade e quanto você paga de coparticipação. A disponibilidade depende da cidade, da unidade e do procedimento.",
+      "response": "Use o diretório de exames para buscar laboratórios por cidade. A unidade confirma se realiza o exame pela sua modalidade e quanto você paga de coparticipação.",
       "suggestions": [
         "custos_uso",
         "hospitais",
@@ -177,7 +199,7 @@
         "d or",
         "rede d or sao luiz"
       ],
-      "response": "Para confirmar um hospital específico, consulte a rede e fale com a unidade. Confirme a cidade, o procedimento, a modalidade aceita e quanto você pagaria. O reembolso de internação do Plus segue regras próprias de elegibilidade, limites e documentação.",
+      "response": "Para verificar Sírio-Libanês, Moinhos de Vento, Samaritano, Rede D’Or ou outro hospital, abra o diretório. A unidade informa se faz o procedimento pela sua modalidade e qual o valor. No Plus, o reembolso de internação segue o contrato.",
       "suggestions": [
         "exames",
         "cobertura",
@@ -267,7 +289,7 @@
         "plano individual",
         "conhecer os planos"
       ],
-      "response": "Os dois oferecem plantão médico online 24h, psicologia e psiquiatria agendadas e acesso à rede de consultas e exames com coparticipação. O Plus acrescenta check-up anual, reembolso de internação, seguro de vida e assistência funeral, conforme as regras da oferta.",
+      "response": "O Essencial oferece plantão médico online 24h, 27 especialidades agendadas, psicologia, psiquiatria, nutrição e rede para consultas e exames com coparticipação. O Plus acrescenta check-up anual, reembolso de internação, seguro de vida e assistência funeral.",
       "suggestions": [
         "precos",
         "psicologia",
@@ -292,7 +314,7 @@
         "tempo de espera",
         "uso imediato"
       ],
-      "response": "A oferta tem carência zero. Você pode usar os benefícios após a ativação da assinatura, conforme as condições de cada serviço e a disponibilidade de agendamento.",
+      "response": "A oferta anuncia carência zero após a ativação. Atendimentos agendados seguem os horários disponíveis de cada serviço.",
       "suggestions": [
         "psicologia",
         "consultas",
@@ -352,7 +374,7 @@
         "checkout",
         "cadastro"
       ],
-      "response": "Escolha a modalidade, informe os dados no ambiente de contratação da Rede Samed e revise o resumo com valor e condições antes do pagamento. O contrato é concluído nesse ambiente.",
+      "response": "Escolha o Essencial ou o Plus, informe os dados e revise o resumo da assinatura no checkout da Rede Samed. Você pode conferir valores e condições antes de pagar.",
       "suggestions": [
         "planos",
         "precos",
@@ -385,7 +407,7 @@
         "contrato",
         "fidel"
       ],
-      "response": "Antes de pagar, confirme no contrato como pedir o cancelamento, se há prazo mínimo e se alguma cobrança se aplica. Se já assinou, consulte as regras da sua modalidade na área do cliente da Rede Samed.",
+      "response": "O contrato informa como solicitar o cancelamento, prazos e eventuais cobranças. Se você já assinou, consulte a área do cliente da Rede Samed.",
       "actions": [
         "cliente",
         "faq"

@@ -194,75 +194,6 @@
   }
 
 
-  function prepareStoryWords(heading) {
-    const walker = document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);
-    const textNodes = [];
-    while (walker.nextNode()) textNodes.push(walker.currentNode);
-
-    let order = 0;
-    for (const node of textNodes) {
-      const words = document.createDocumentFragment();
-      for (const token of node.textContent.split(/(\s+)/u)) {
-        if (!token) continue;
-        if (/^\s+$/u.test(token)) {
-          words.append(token);
-          continue;
-        }
-        const word = document.createElement('span');
-        word.className = 'story-word';
-        word.style.setProperty('--word-order',String(Math.min(order++,12)));
-        word.textContent = token;
-        words.append(word);
-      }
-      node.replaceWith(words);
-    }
-  }
-
-  let previousY = window.scrollY;
-  let previousFrame = performance.now();
-  let revealPace = 1;
-  if ('IntersectionObserver' in window) {
-    const reveal = new IntersectionObserver(entries => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        reveal.unobserve(target);
-        if (reducedMotion.matches) continue;
-        if (target.hasAttribute('data-story')) {
-          if (performance.now() - previousFrame < 120) target.style.setProperty('--reveal-pace',String(revealPace));
-          for (const heading of target.querySelectorAll('[data-story-text]')) prepareStoryWords(heading);
-        }
-        target.classList.add('entered');
-      }
-    },{ threshold: .19 });
-    for (const element of document.querySelectorAll('[data-reveal]')) reveal.observe(element);
-  }
-
-  for (const carousel of document.querySelectorAll('[data-carousel]')) {
-    const track = carousel.querySelector('[data-carousel-track]');
-    const controls = carousel.querySelector('[data-carousel-controls]');
-    const previous = controls.querySelector('[data-carousel-previous]');
-    const next = controls.querySelector('[data-carousel-next]');
-
-    function updateControls() {
-      const end = track.scrollWidth - track.clientWidth;
-      controls.hidden = end <= 2;
-      previous.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft >= end - 2;
-    }
-
-    function move(direction) {
-      const [first,second] = track.children;
-      const step = second.offsetLeft - first.offsetLeft;
-      track.scrollBy({left:direction * step,behavior:reducedMotion.matches ? 'instant' : 'smooth'});
-    }
-
-    previous.addEventListener('click',()=>move(-1));
-    next.addEventListener('click',()=>move(1));
-    track.addEventListener('scroll',updateControls,{passive:true});
-    window.addEventListener('resize',updateControls,{passive:true});
-    updateControls();
-  }
-
   const partnerViewport = document.querySelector('.partner-viewport');
   if (partnerViewport) {
     const toggleMarquee = () => {
@@ -276,23 +207,13 @@
     });
   }
 
-  const hero = document.querySelector('.hero-image');
   const depths = new Set();
   let pending = false;
   let interacted = false;
   function paint() {
     pending = false;
     const y = Math.max(0,window.scrollY);
-    const now = performance.now();
-    const speed = Math.abs(y - previousY) / Math.max(16,now - previousFrame);
-    revealPace = Math.max(.55,1 - speed * .18);
-    previousY = y;
-    previousFrame = now;
     const root = document.documentElement;
-    if (hero && wide.matches && !reducedMotion.matches && y < 800) {
-      hero.style.setProperty('--parallax', Math.min(15,y * .035) + 'px');
-    } else if (hero) hero.style.removeProperty('--parallax');
-
     const viewport = window.innerHeight;
     if (y > 0) interacted = true;
     const scrollable = root.scrollHeight - viewport;
@@ -310,7 +231,5 @@
     requestAnimationFrame(paint);
   }
   window.addEventListener('scroll',schedule,{passive:true});
-  wide.addEventListener('change',schedule);
   window.addEventListener('resize',schedule,{passive:true});
-  reducedMotion.addEventListener('change',schedule);
 })();
