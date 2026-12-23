@@ -228,9 +228,12 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
 .plan-details{margin-top:18px}
 .plan-details summary{cursor:pointer;padding:10px 0;font-weight:680}
 .plan-details .table-frame{margin-top:8px}
+.benefit-group + .benefit-group{margin-top:24px}
+.benefit-group h3{margin-bottom:10px}
 .benefit-card{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:12px;padding:12px}
 .benefit-card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px}
-.benefit-card h3{font-size:1.07rem;line-height:1.24}
+.benefit-card img[src$=".svg"]{background:#edf4eb;padding:23%;object-fit:contain;color:var(--deep)}
+.benefit-card h4{margin:0;font-size:1.07rem;line-height:1.24}
 .benefit-card p,.solution-card p{margin-top:5px;color:var(--body);font-size:.92rem}
 .page-home .video-layout .button{margin:4px 0 16px}
 @media(min-width:660px){.plan-offers,.benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.benefit-card{grid-template-columns:105px minmax(0,1fr)}.page-home .video-layout .button{margin:12px 0 0}}

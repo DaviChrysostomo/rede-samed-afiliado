@@ -73,12 +73,30 @@ function partnerMarquee() {
 }
 
 function home(plusPrice) {
-  const benefitGroups = [
-    ['Consultas_e_Exames', 'Atendimento presencial', 'Marque consultas e exames laboratoriais pela rede nacional. A coparticipação é definida pelo procedimento e pelo prestador.'],
-    ['Bem_Estar_e_Vacinas', 'Prevenção e bem-estar', 'Acesse nutrição com agendamento e serviços de bem-estar e vacinação disponíveis na rede. O check-up anual faz parte do Plus.'],
-    ['Descontos_em_Farmacias', 'Economia no dia a dia', 'Aproveite descontos em medicamentos elegíveis nas farmácias participantes e consulte os procedimentos odontológicos disponíveis na rede.'],
-    ['Seguro_de_Vida_e_Funeral', 'Proteção e assistência no Plus', 'Além dos benefícios do Essencial, o Plus oferece reembolso de internação, seguro de vida e assistência funeral, conforme o contrato.']
+  const commonBenefits = [
+    ['home/Telemedicina_24h_e_Especialistas.webp', 'Médicos online 24h e 27 especialidades', 'Use o plantão médico online a qualquer hora. As consultas com especialistas, como cardiologia, dermatologia e pediatria, são agendadas.'],
+    ['internacional/Atendimento_Psicologico.svg', 'Psicologia e psiquiatria', 'Agende atendimento psicológico ou psiquiátrico. Horários, frequência e eventual cobrança por sessão seguem as regras do serviço.'],
+    ['home/Consultas_e_Exames.webp', 'Consultas e exames presenciais', 'Encontre clínicas e laboratórios da rede para consultas e exames. A coparticipação varia conforme o prestador e o procedimento.'],
+    ['home/Cobertura_Odontologica.webp', 'Atendimento odontológico', 'Consulte os dentistas e os procedimentos disponíveis na rede odontológica.'],
+    ['home/Descontos_em_Farmacias.webp', 'Descontos em farmácias', 'Economize em medicamentos elegíveis nas farmácias participantes.'],
+    ['home/Bem_Estar_e_Vacinas.webp', 'Nutrição, bem-estar e vacinas', 'Agende atendimento em nutrição e veja as opções de bem-estar e vacinação disponíveis na rede.'],
+    ['home/Cobertura_Nacional_e_Carencia_Zero.webp', 'Rede nacional de atendimento', 'Busque unidades na sua região ou em outra cidade do Brasil pelo tipo de atendimento de que você precisa.'],
+    ['home/Carencia_Zero_Relogio.svg', 'Carência zero', 'Os benefícios podem ser usados após a ativação da assinatura. Consultas agendadas seguem os horários disponíveis.']
   ];
+  const plusBenefits = [
+    ['home/Checkup_Anual_Completo.webp', 'Check-up anual', 'Inclui um check-up por ano, com a relação de exames e as regras de agendamento do Plus.'],
+    ['home/Reembolso_de_Internacao.webp', 'Reembolso de internação', 'O reembolso segue os critérios de elegibilidade, os limites e a documentação previstos no contrato.'],
+    ['home/Seguro_de_Vida_e_Funeral.webp', 'Seguro de vida e assistência funeral', 'Os benefícios de proteção e assistência seguem os limites e as condições do contrato.']
+  ];
+
+  function benefitGroup(title, id, items) {
+    return `<section class="benefit-group" aria-labelledby="${id}">
+      <h3 id="${id}">${title}</h3>
+      <div class="benefit-grid">
+        ${items.map(([file,name,copy]) => `<article class="benefit-card">${img(file,'','width="105" height="105" loading="lazy"')}<div><h4>${name}</h4><p>${copy}</p></div></article>`).join('')}
+      </div>
+    </section>`;
+  }
   const body = `
   <section class="hero home-hero">
     <div class="wrap hero-grid">
@@ -142,11 +160,10 @@ function home(plusPrice) {
   <section class="section benefits" id="beneficios" aria-labelledby="benefits-title"><div class="wrap">
     <div class="section-heading">
       <h2 id="benefits-title">Benefícios da assinatura</h2>
-      <p class="intro">Veja o que você pode usar além do plantão médico e dos atendimentos em saúde mental.</p>
+      <p class="intro">O Plus reúne todos os benefícios do Essencial e acrescenta check-up anual, reembolso de internação, seguro de vida e assistência funeral.</p>
     </div>
-    <div class="benefit-grid">
-      ${benefitGroups.map(([file,title,copy]) => `<article class="benefit-card">${img('home/'+file+'.webp','','width="750" height="750" loading="lazy"')}<div><h3>${title}</h3><p>${copy}</p></div></article>`).join('')}
-    </div>
+    ${benefitGroup('Essencial e Plus','benefits-common',commonBenefits)}
+    ${benefitGroup('Exclusivos do Plus','benefits-plus',plusBenefits)}
   </div></section>
 
 ${plans(plusPrice)}
