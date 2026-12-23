@@ -79,40 +79,6 @@ h3{font-size:1.15rem;line-height:1.22;letter-spacing:-.028em}
 .video-error,.video-fallback{position:absolute;bottom:10px;left:10px;right:10px;padding:8px 12px;background:#fff;color:var(--ink);border-radius:8px}
 .benefits{background:#edf4eb}
 .plans{background:#fff}
-.table-frame{margin-top:24px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.plan-compare{width:100%;border-spacing:0;table-layout:fixed;text-align:left;font-size:.9rem}
-.plan-compare th,.plan-compare td{text-align:left}
-.plan-compare thead{background:#f5f8f2}
-.compare-feature{width:38%;padding:18px 20px;vertical-align:bottom;font-weight:760}
-.compare-option{padding:18px 12px;vertical-align:top;border-left:1px solid var(--line)}
-.compare-plan-name,.compare-price,.compare-period{display:block;line-height:1.2}
-.compare-plan-name{font-size:1.02rem;font-weight:760}
-.compare-price{margin-top:5px;font-size:clamp(1.18rem,4.5vw,2rem);letter-spacing:-.038em}
-.compare-period{font-size:.72rem;font-weight:530;margin-top:4px}
-.compare-group th{padding:9px 14px;background:#e5f0e2;color:#17472d;font-weight:750;letter-spacing:.008em}
-.compare-row th,.compare-row td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
-.compare-row th{font-weight:640}
-.compare-row td{border-left:1px solid var(--line)}
-.compare-row:nth-child(odd){background:#f8faf6}
-.compare-cell--extra{background:#edf7e9;color:#18492c;font-weight:700}
-.compare-cell--absent{color:#515c55}
-.compare-mobile-label{display:none}
-@media(min-width:700px){
-  .compare-option{padding:19px 20px}
-  .compare-group th,.compare-row th,.compare-row td{padding-inline:20px}
-}
-@media(max-width:699px){
-  .plan-compare,.plan-compare thead,.plan-compare tbody{display:block}
-  .plan-compare tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .compare-feature{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
-  .compare-option:nth-child(2){border-left:0}
-  .compare-group th,.compare-row th{grid-column:1/-1}
-  .compare-row th{padding:9px 12px 3px;border-bottom:0}
-  .compare-row td{padding:4px 12px 9px;font-size:.8rem}
-  .compare-row td:first-of-type{border-left:0}
-  .compare-row .compare-cell--shared{grid-column:1/-1}
-  .compare-mobile-label{display:block;color:#455d4c;font-size:.69rem;font-weight:735;line-height:1.3}
-}
 .chips{list-style:none;display:flex;gap:7px;flex-wrap:wrap;padding:0;margin:0}
 .chips li{border:1px solid #c4d8c3;background:#fcfefa;border-radius:40px;padding:6px 11px;font-weight:620;font-size:.79rem;color:var(--deep)}
 .faq-section{background:white}
@@ -216,18 +182,39 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
 @keyframes partner-loop{to{transform:translateX(-50%)}}
 .mental-health .section-heading{margin-bottom:0}
 .mental-health .text-link{margin-top:12px}
-.compare-summary{display:block;margin:10px 0 16px;color:var(--body);font-size:.94rem;line-height:1.5;font-weight:500}
-.plan-offers,.benefit-grid{display:grid;gap:12px}
-.plan-offer,.benefit-card,.solution-card{border:1px solid var(--line);border-radius:16px;background:#fff}
-.plan-offer,.solution-card{padding:clamp(17px,3vw,27px)}
-.plan-offer{display:flex;flex-direction:column;align-items:flex-start}
-.plan-offer .button{margin-top:auto}
-.plan-offer--plus{background:#123521;color:#fff;border-color:#123521}
-.plan-offer--plus .compare-summary,.plan-offer--plus .compare-period{color:#e2f2e5}
+.plan-offers{display:grid;gap:18px}
+.plan-offer{
+  min-width:0;display:flex;flex-direction:column;padding:clamp(18px,3.5vw,38px);
+  border:1px solid var(--line);border-radius:22px;background:#fff;--plan-muted:#46564a;--plan-rule:#dbe4d9
+}
+.plan-offer--plus{
+  color:#f5faf4;background:radial-gradient(ellipse at 100% 0%,#1f5229,transparent 65%),#101b14;
+  border-color:#254d2b;--plan-muted:#c3dac7;--plan-rule:#44614c;box-shadow:0 14px 35px rgb(24 58 29 / .14)
+}
 .plan-offer--plus :focus-visible{outline-color:#bafb9e}
-.plan-details{margin-top:18px}
-.plan-details summary{cursor:pointer;padding:10px 0;font-weight:680}
-.plan-details .table-frame{margin-top:8px}
+.plan-offer-header{padding-bottom:18px;border-bottom:1px solid var(--plan-rule)}
+.plan-offer-header h3{font-size:clamp(1.3rem,2.3vw,1.65rem)}
+.plan-pricing{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:9px;margin-top:9px}
+.plan-pricing strong{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:840;letter-spacing:-.068em;line-height:1.13}
+.plan-offer--plus .plan-pricing strong{color:#63e66a}
+.plan-pricing span,.plan-feature-detail{color:var(--plan-muted);font-size:.83rem}
+.plan-features{list-style:none;display:grid;gap:9px;margin:18px 0 22px;padding:0}
+.plan-feature{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:8px;font-size:.91rem;line-height:1.4}
+.plan-status{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--green);color:#08240c;font-size:.76rem;font-weight:800}
+.plan-feature.is-unavailable{color:#57655b}
+.is-unavailable .plan-status{background:#e5ebe5;color:#46564a}
+.is-unavailable .plan-feature-name{text-decoration:line-through}
+.plan-unavailable-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.plan-offer .button{width:100%;min-height:49px;margin-top:auto;border-radius:100px}
+.plans-note{margin-top:14px}
+.plan-network{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:17px}
+.plan-network div{display:flex;flex-direction:column;gap:3px;padding:12px;border:1px solid var(--line);border-radius:12px;text-align:center}
+.plan-network dt{color:var(--body);font-size:.78rem;line-height:1.3}
+.plan-network dd{order:-1;color:var(--deep);font-size:clamp(1.2rem,2.8vw,1.7rem);font-weight:820}
+@media(min-width:660px){.plan-offers{grid-template-columns:repeat(2,minmax(0,1fr))}.plan-network{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.benefit-grid{display:grid;gap:12px}
+.benefit-card,.solution-card{border:1px solid var(--line);border-radius:16px;background:#fff}
+.solution-card{padding:clamp(17px,3vw,27px)}
 .benefit-group + .benefit-group{margin-top:24px}
 .benefit-group h3{margin-bottom:10px}
 .benefit-card{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:12px;padding:12px}
@@ -236,7 +223,7 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
 .benefit-card h4{margin:0;font-size:1.07rem;line-height:1.24}
 .benefit-card p,.solution-card p{margin-top:5px;color:var(--body);font-size:.92rem}
 .page-home .video-layout .button{margin:4px 0 16px}
-@media(min-width:660px){.plan-offers,.benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.benefit-card{grid-template-columns:105px minmax(0,1fr)}.page-home .video-layout .button{margin:12px 0 0}}
+@media(min-width:660px){.benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.benefit-card{grid-template-columns:105px minmax(0,1fr)}.page-home .video-layout .button{margin:12px 0 0}}
 @media(max-width:550px){.mobile-contract .button{padding-inline:12px}}
 .care-focus-grid,.decision-grid{display:grid;gap:14px}
 .care-focus-card,.decision-grid li{

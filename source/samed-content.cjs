@@ -2,18 +2,18 @@ const networkDirectory = 'https://clientes.redesamed.com.br/telemedicina/consult
 const examDirectory = 'https://clientes.redesamed.com.br/telemedicina/exames/publico';
 
 const specialty = ['Clínica geral','Cardiologia','Dermatologia','Ginecologia','Pediatria'];
-const planRows = [
-  ['Carência zero e rede nacional','Inclusas','Inclusas'],
-  ['Plantão online e 27 especialidades agendadas','Inclusos','Inclusos'],
-  ['Psicologia, psiquiatria e nutrição','Conforme agendamento','Conforme agendamento'],
-  ['Consultas e exames presenciais','Com coparticipação','Com coparticipação'],
-  ['Atendimento odontológico','Conforme condições','Conforme condições'],
-  ['Bem-estar e vacinas','Consulte disponibilidade','Consulte disponibilidade'],
-  ['Descontos em farmácias','Em estabelecimentos participantes','Em estabelecimentos participantes'],
-  ['Reembolso de internação','—','Conforme contrato'],
-  ['Check-up anual','—','Incluso'],
-  ['Seguro de vida','—','Conforme contrato'],
-  ['Assistência funeral','—','Conforme contrato']
+const planBenefits = [
+  { label:'Bem-estar e vacinas', detail:'conforme disponibilidade' },
+  { label:'Consultas e exames presenciais', detail:'com coparticipação' },
+  { label:'Plantão online 24h e 27 especialidades', detail:'especialidades por agendamento' },
+  { label:'Psicologia, psiquiatria e nutrição', detail:'por agendamento' },
+  { label:'Atendimento odontológico', detail:'conforme condições da rede' },
+  { label:'Descontos em medicamentos', detail:'em farmácias participantes' },
+  { label:'Carência zero e rede nacional', detail:'após ativação' },
+  { label:'Check-up anual', plusOnly:true },
+  { label:'Reembolso de internação', plusOnly:true },
+  { label:'Seguro de vida até R$ 5.000', plusOnly:true },
+  { label:'Assistência funeral até R$ 3.000', plusOnly:true }
 ];
 const homeFaq = [
   ["Psicologia, psiquiatria e nutrição estão nos dois planos?","Sim. No Essencial e no Plus, esses atendimentos são agendados. A Rede Samed informa os horários, o formato, a frequência e eventual cobrança por sessão."],
@@ -41,4 +41,4 @@ const internationalFaq = [
   ['Como funciona o reembolso por internação?','O reembolso depende do contrato, do evento e da documentação. Confira os critérios e limites antes de contratar.'],
   ['Posso contar com os mesmos benefícios em todos os destinos?','A disponibilidade pode variar conforme o local, o plano e o serviço. Revise a oferta internacional e as condições aplicáveis ao destino.']
 ];
-module.exports = { specialty, planRows, homeFaq, internationalBenefits, internationalFaq, networkDirectory, examDirectory };
+module.exports = { specialty, planBenefits, homeFaq, internationalBenefits, internationalFaq, networkDirectory, examDirectory };

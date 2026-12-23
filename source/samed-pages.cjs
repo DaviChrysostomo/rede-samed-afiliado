@@ -1,51 +1,42 @@
-const { planRows, homeFaq, internationalBenefits, internationalFaq } = require('./samed-content.cjs');
+const { planBenefits, homeFaq, internationalBenefits, internationalFaq } = require('./samed-content.cjs');
 const { cta, img, iconCards, heading, portrait, video, faq, specialties, close, documentFor } = require('./samed-layout.cjs');
 
 function plans(plusPrice) {
   const options = [
-    { id:'essencial', name:'Essencial', price:'29,90', style:'outline', summary:'Para cuidar da rotina com atendimento médico 24h, psicologia, consultas e exames na rede.' },
-    { id:'plus', name:'Plus', price:plusPrice, style:'primary', summary:'Tudo do Essencial, mais check-up anual, reembolso de internação, seguro de vida e assistência funeral.' }
+    { id:'essencial', name:'Essencial', price:'29,90' },
+    { id:'plus', name:'Plus', price:plusPrice }
   ];
-  const additional = planRows.filter(([,essencial,plus]) => essencial === '—' && plus !== '—');
-  const shared = planRows.filter(row => !additional.includes(row));
 
-  function group(title, rows, id) {
-    return '<tbody role="rowgroup"><tr class="compare-group" role="row"><th scope="rowgroup" colspan="3" role="rowheader">'+title+'</th></tr>'+
-      rows.map(([label,...values],index) => {
-        const rowId = 'compare-'+id+'-'+index;
-        const status = value => value === '—' ? 'Não incluso' : /^Inclus[oa]s?$/.test(value) ? 'Incluso' : value;
-        const cells = values[0] === values[1]
-          ? '<td role="cell" colspan="2" headers="'+rowId+' compare-essencial compare-plus" class="compare-cell compare-cell--shared">'+status(values[0])+'</td>'
-          : options.map(({id,name},column) => {
-          const value = values[column];
-          const state = value === '—' ? 'absent' : id === 'plus' && values[0] === '—' ? 'extra' : 'standard';
-          const text = status(value);
-          return '<td role="cell" headers="'+rowId+' compare-'+id+'" class="compare-cell compare-cell--'+state+'">'+
-            '<span class="compare-mobile-label" aria-hidden="true">'+name+'</span><span>'+text+'</span></td>';
-        }).join('');
-        return '<tr class="compare-row" role="row"><th id="'+rowId+'" scope="row" role="rowheader">'+label+'</th>'+cells+'</tr>';
-      }).join('')+'</tbody>';
-  }
-
-  function offer({id,name,price,style,summary}) {
-    return '<article class="plan-offer plan-offer--'+id+'" aria-labelledby="offer-'+id+'">'+
-      '<h3 id="offer-'+id+'" class="compare-plan-name">'+name+'</h3>'+(price ? '<strong class="compare-price">R$ '+price+'</strong><span class="compare-period">por mês, por pessoa</span>' : '<strong class="compare-price">Consulte o valor</strong>')+
-      '<span class="compare-summary">'+summary+'</span>'+cta('Contratar o '+name,'planos',{plan:id,style})+'</article>';
+  function offer({id,name,price}) {
+    return `<article class="plan-offer plan-offer--${id}" aria-labelledby="offer-${id}">
+      <header class="plan-offer-header">
+        <h3 id="offer-${id}">Plano ${name}</h3>
+        <p class="plan-pricing"><strong>R$ ${price}</strong> <span>por mês, por pessoa</span></p>
+      </header>
+      <ul class="plan-features" role="list">
+        ${planBenefits.map(({label,detail,plusOnly}) => {
+          const available = !plusOnly || id === 'plus';
+          return `<li class="${available ? 'plan-feature' : 'plan-feature is-unavailable'}">
+            <span class="plan-status" aria-hidden="true">${available ? '✓' : '–'}</span>
+            <span>${!available ? '<span class="plan-unavailable-text">Exclusivo do Plus. </span>' : ''}<span class="plan-feature-name">${label}</span>${detail ? ' <span class="plan-feature-detail">· '+detail+'</span>' : ''}</span>
+          </li>`;
+        }).join('')}
+      </ul>
+      ${cta('Assinar o '+name,'planos',{plan:id})}
+    </article>`;
   }
 
   return `
-    <section class="section plans" id="planos"><div class="wrap">
-      <div class="section-heading">
-        <h2>Essencial e Plus</h2>
-        <p class="intro">A partir de R$ 29,90 por mês, por pessoa, você já tem plantão médico online, psicologia e acesso à rede presencial. Escolha o Plus se também quiser colocar o check-up e a assistência no seu planejamento.</p>
-      </div>
+    <section class="section plans" id="planos" aria-labelledby="plans-title"><div class="wrap">
+      <div class="section-heading"><h2 id="plans-title">Essencial e Plus</h2></div>
       <div class="plan-offers">${options.map(offer).join('')}</div>
-      <details class="plan-details"><summary>Comparar todos os benefícios lado a lado</summary>
-      <div class="table-frame"><table class="plan-compare" aria-label="Benefícios por modalidade" role="table">
-        <thead role="rowgroup"><tr role="row"><th class="compare-feature" scope="col" role="columnheader">Benefício</th>${options.map(({id,name}) => '<th class="compare-option" scope="col" id="compare-'+id+'">'+name+'</th>').join('')}</tr></thead>
-        ${group('Benefícios nos dois planos',shared,'comum')}
-        ${group('Benefícios adicionais do Plus',additional,'plus')}
-      </table></div></details>
+      <p class="note plans-note">Os benefícios adicionais do Plus seguem as condições e os limites do contrato.</p>
+      <dl class="plan-network" aria-label="Rede Samed em números">
+        <div><dt>Plantão médico</dt><dd>24h</dd></div>
+        <div><dt>Especialidades agendadas</dt><dd>27</dd></div>
+        <div><dt>Clínicas na rede</dt><dd>+65 mil</dd></div>
+        <div><dt>Cidades atendidas</dt><dd>+4.500</dd></div>
+      </dl>
     </div></section>`;
 }
 
