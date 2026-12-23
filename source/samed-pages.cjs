@@ -48,7 +48,29 @@ function plans(plusPrice) {
     </div></section>`;
 }
 
+function cardsCarousel(cards,labelId) {
+  const trackId = labelId + "-cartoes";
+  return `<div class="cards-carousel" data-carousel>
+    <div class="carousel-controls" data-carousel-controls hidden>
+      <button type="button" data-carousel-previous aria-controls="${trackId}" aria-label="Cartão anterior"><span aria-hidden="true">←</span></button>
+      <button type="button" data-carousel-next aria-controls="${trackId}" aria-label="Próximo cartão"><span aria-hidden="true">→</span></button>
+    </div>
+    <div class="carousel-track" id="${trackId}" data-carousel-track role="region" aria-labelledby="${labelId}" tabindex="0">
+      ${cards.map(([file,title,copy,action]) => `<article class="carousel-card">
+        ${img("home/"+file+".webp","","class=\"carousel-photo\" loading=\"lazy\" width=\"750\" height=\"750\"")}
+        <div class="carousel-card-copy"><h3>${title}</h3><p>${copy}</p>${action || ""}</div>
+      </article>`).join("")}
+    </div>
+  </div>`;
+}
+
 function home(plusPrice) {
+  const stories = [
+    ['carteirinha', 'O custo de cuidar não precisa ser uma surpresa.', 'Entre o valor de uma consulta particular e a dificuldade de encontrar um profissional, é fácil deixar o cuidado para depois. Ter um próximo passo claro ajuda a se planejar.'],
+    ['Telemedicina_24h_e_Especialistas', 'Saúde física e emocional na mesma rotina.', 'Na Rede Samed, uma assinatura dá acesso a benefícios médicos, atendimento psicológico agendado e opções presenciais na rede, conforme a modalidade escolhida.'],
+    ['Consultas_e_Exames', 'Planeje o cuidado de quem importa.', 'Escolha o que faz sentido para você e confira o custo por pessoa se quiser contratar para familiares. A oferta tem carência zero após a ativação, observadas as regras de cada serviço.',
+      '<a class="text-link" href="#beneficios" data-route>Ver benefícios de cada atendimento <span aria-hidden="true">↓</span></a>']
+  ];
   const featured = [
     ['Telemedicina_24h_e_Especialistas', 'Apoio para o cuidado emocional', 'Psicologia e psiquiatria constam na oferta dos dois planos. Confirme como agendar e quais condições se aplicam.'],
     ['Consultas_e_Exames', 'Consultas e exames presenciais', 'Procure unidades na sua região e confirme o serviço e a coparticipação antes de marcar.'],
@@ -72,36 +94,10 @@ function home(plusPrice) {
     <div class="wrap quick-facts"><span>Psicologia com agendamento</span><span>Rede nacional de benefícios</span><span>Contratação online</span></div>
   </section>
 
-  <section class="section home-story" id="historia" aria-label="Como os benefícios acompanham sua rotina" data-scroll-story>
-    <div class="wrap story-frame">
-      <div class="story-mobile-panel">
-        <figure class="story-stage" aria-hidden="true">
-          <div class="story-stage-images">
-            ${img('home/carteirinha.webp','','class="story-layer story-layer--member" loading="lazy" width="740" height="740"')}
-            ${img('home/Telemedicina_24h_e_Especialistas.webp','','class="story-layer" loading="lazy" width="750" height="750"')}
-            ${img('home/Consultas_e_Exames.webp','','class="story-layer" loading="lazy" width="750" height="750"')}
-          </div>
-          <div class="story-meter"><span></span></div>
-        </figure>
-        <div class="story-steps">
-          <article class="story-step">
-            <h2 data-story-text>O custo de cuidar <em>não precisa ser uma surpresa.</em></h2>
-            <p class="intro">Entre o valor de uma consulta particular e a dificuldade de encontrar um profissional, é fácil deixar o cuidado para depois. Ter um próximo passo claro ajuda a se planejar.</p>
-          </article>
-          <article class="story-step">
-            <h2 data-story-text>Saúde física e emocional <em>na mesma rotina.</em></h2>
-            <p class="intro">Na Rede Samed, uma assinatura dá acesso a benefícios médicos, atendimento psicológico agendado e opções presenciais na rede, conforme a modalidade escolhida.</p>
-          </article>
-          <article class="story-step">
-            <h2 data-story-text>Planeje o cuidado <em>de quem importa.</em></h2>
-            <p class="intro">Escolha o que faz sentido para você e confira o custo por pessoa se quiser contratar para familiares. A oferta tem carência zero após a ativação, observadas as regras de cada serviço.</p>
-            <a class="text-link" href="#beneficios" data-route>Ver benefícios de cada atendimento <span aria-hidden="true">↓</span></a>
-          </article>
-        </div>
-      </div>
-      <div class="story-mobile-track" aria-hidden="true"></div>
-    </div>
-  </section>
+  <section class="section home-story" id="historia" aria-labelledby="story-title"><div class="wrap">
+    <div class="section-heading"><h2 id="story-title">Como a assinatura ajuda na rotina</h2></div>
+    ${cardsCarousel(stories,'story-title')}
+  </div></section>
 
   <section class="section care-focus" id="telemedicina" aria-labelledby="care-title"><div class="wrap">
     <div class="section-heading" data-reveal>
@@ -123,29 +119,14 @@ function home(plusPrice) {
     </div>
   </div></section>
 
-  <section class="section benefits" id="beneficios" aria-labelledby="benefits-title" data-scroll-story>
+  <section class="section benefits" id="beneficios" aria-labelledby="benefits-title">
     <div class="wrap">
       <div class="section-heading" data-reveal data-story>
         <h2 id="benefits-title" data-story-text>Veja onde a assinatura <em>ajuda no dia a dia.</em></h2>
         <p class="intro story-intro">Do atendimento psicológico aos exames na sua região, conheça as opções que você pode consultar antes de contratar.</p>
         <a class="text-link benefits-jump" href="#planos" data-route>Ir direto à comparação dos planos <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="story-frame">
-        <div class="story-mobile-panel">
-          <figure class="story-stage" aria-hidden="true">
-            <div class="story-stage-images">
-              ${featured.map(([file]) => img('home/'+file+'.webp','','class="story-layer" loading="lazy" width="750" height="750"')).join('')}
-            </div>
-            <div class="story-meter"><span></span></div>
-          </figure>
-          <div class="story-steps">
-            ${featured.map(([file,title,copy]) => '<article class="story-step">'+
-              img('home/'+file+'.webp','','class="story-step-photo" loading="lazy" width="750" height="750"')+
-              '<h3 data-story-text>'+title.replace(/(\S+(?:\s+\S+)?)$/u,'<em>$1</em>')+'</h3><p class="intro">'+copy+'</p></article>').join('')}
-          </div>
-        </div>
-        <div class="story-mobile-track" aria-hidden="true"></div>
-      </div>
+      ${cardsCarousel(featured,'benefits-title')}
       <details class="benefit-details"><summary>Ver a lista completa de benefícios</summary><ul>
         ${[...featured,...additionalBenefits].map(([,title,copy]) => '<li><strong>'+title+'</strong><p>'+copy+'</p></li>').join('')}
       </ul></details>

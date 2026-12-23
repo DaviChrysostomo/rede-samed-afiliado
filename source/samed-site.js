@@ -233,182 +233,31 @@
     for (const element of document.querySelectorAll('[data-reveal]')) reveal.observe(element);
   }
 
+  for (const carousel of document.querySelectorAll('[data-carousel]')) {
+    const track = carousel.querySelector('[data-carousel-track]');
+    const controls = carousel.querySelector('[data-carousel-controls]');
+    const previous = controls.querySelector('[data-carousel-previous]');
+    const next = controls.querySelector('[data-carousel-next]');
 
-  const stories = Array.from(document.querySelectorAll('[data-scroll-story]'),section => {
-    const photos = section.querySelectorAll('.story-layer');
-    return {
-      section,
-      frame: section.querySelector('.story-frame'),
-      panel: section.querySelector('.story-mobile-panel'),
-      track: section.querySelector('.story-mobile-track'),
-      activeIndex: -1,
-      steps: Array.from(section.querySelectorAll('.story-step'),(step,index) => ({
-        step,
-        heading: step.querySelector('[data-story-text]'),
-        photo: photos[index]
-      }))
-    };
-  });
-  const storyWide = matchMedia('(min-width: 790px)');
-  const storyMobile = matchMedia('(max-width: 789px) and (min-height: 560px)');
-
-  function updateStoryMode() {
-    const enabled = !reducedMotion.matches && (storyWide.matches || storyMobile.matches);
-    const mobile = enabled && storyMobile.matches;
-    for (const story of stories) {
-      const { section, frame, steps } = story;
-      story.activeIndex = -2;
-      section.classList.toggle('is-scroll-story',enabled);
-      section.classList.toggle('is-mobile-scroll-story',mobile);
-      if (mobile) frame.style.setProperty('--story-count',String(steps.length));
-      if (enabled && !steps[0].heading.querySelector('.story-word')) {
-        for (const { heading } of steps) prepareStoryWords(heading);
-      }
+    function updateControls() {
+      const end = track.scrollWidth - track.clientWidth;
+      controls.hidden = end <= 2;
+      previous.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= end - 2;
     }
-    schedule();
+
+    function move(direction) {
+      const [first,second] = track.children;
+      const step = second.offsetLeft - first.offsetLeft;
+      track.scrollBy({left:direction * step,behavior:reducedMotion.matches ? 'instant' : 'smooth'});
+    }
+
+    previous.addEventListener('click',()=>move(-1));
+    next.addEventListener('click',()=>move(1));
+    track.addEventListener('scroll',updateControls,{passive:true});
+    window.addEventListener('resize',updateControls,{passive:true});
+    updateControls();
   }
-
-  function paintStory(story, viewport) {
-    const { section, frame, panel, track, steps } = story;
-    if (!section.classList.contains('is-scroll-story')) return;
-    const bounds = section.getBoundingClientRect();
-    if (bounds.bottom <= 0 || bounds.top >= viewport) return;
-
-    let activeIndex;
-    if (storyMobile.matches) {
-      const stickyTop = parseFloat(getComputedStyle(panel).top);
-      const distance = Math.max(0,stickyTop - frame.getBoundingClientRect().top);
-      const interval = track.offsetHeight / steps.length;
-      activeIndex = Math.min(steps.length - 1,Math.floor(distance / interval));
-    } else {
-      activeIndex = steps.findLastIndex(({ heading }) => heading.getBoundingClientRect().top <= viewport * .68);
-    }
-    if (activeIndex === story.activeIndex) return;
-
-    // Scroll position selects the scene. CSS controls the timing of its transitions.
-    story.activeIndex = activeIndex;
-    section.style.setProperty('--story-progress',(activeIndex + 1) / steps.length);
-    steps.forEach(({ step, photo },index) => {
-      const visible = index <= activeIndex;
-      step.classList.toggle('is-story-step-visible',visible);
-      step.classList.toggle('is-story-step-current',index === activeIndex);
-      photo.classList.toggle('is-story-photo-visible',visible);
-    });
-  }
-
-  function enableReadingScroll() {
-    if (!stories.length) return;
-
-    const pixelsPerSecond = 600;
-    const maxQueuedPixels = 216;
-    const releaseDistance = 24;
-    const nativeInput = '.samed-chat, input, textarea, select, video, [contenteditable]';
-    let frame = 0;
-    let position = 0;
-    let target = 0;
-    let previousTime;
-
-    function stop() {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      previousTime = undefined;
-    }
-
-    function advance(time) {
-      if (Math.abs(window.scrollY - position) > 2) {
-        stop();
-        return;
-      }
-      const elapsed = Math.min(50, time - (previousTime ?? time));
-      previousTime = time;
-      const remaining = target - position;
-      const distance = Math.min(Math.abs(remaining), pixelsPerSecond * elapsed / 1000);
-      position += Math.sign(remaining) * distance;
-      window.scrollTo({ top: position, behavior: 'instant' });
-      if (distance < Math.abs(remaining)) frame = requestAnimationFrame(advance);
-      else stop();
-    }
-
-    function pace(delta) {
-      if (!Number.isFinite(delta) || !delta || reducedMotion.matches) return false;
-      const y = window.scrollY;
-      const direction = Math.sign(delta);
-      const readingLine = Math.round(window.innerHeight * .55);
-      const candidates = direction > 0 ? stories : [...stories].reverse();
-      for (const { section } of candidates) {
-        if (!section.classList.contains('is-scroll-story')) continue;
-        const bounds = section.getBoundingClientRect();
-        const start = Math.round(y + bounds.top - readingLine);
-        const end = Math.round(y + bounds.bottom - readingLine);
-        const remaining = direction > 0 ? end - y : y - start;
-        const reachesSection = direction > 0 ? y + delta > start : y + delta < end;
-        if (!reachesSection || remaining <= 2) continue;
-        // Release at the edge even when zoom rounds the final scroll position.
-        if (remaining <= releaseDistance && Math.abs(delta) >= remaining) continue;
-
-        const entry = Math.max(start, Math.min(end, y));
-        if (entry !== y) {
-          stop();
-          window.scrollTo({ top: entry, behavior: 'instant' });
-        } else if (frame && Math.abs(y - position) > 2) stop();
-
-        const queued = frame ? Math.max(0, direction * (target - position)) : 0;
-        const distance = Math.min(maxQueuedPixels, Math.abs(delta) - Math.abs(entry - y) + queued);
-        target = Math.max(start, Math.min(end, entry + direction * distance));
-        if (!frame) {
-          position = entry;
-          frame = requestAnimationFrame(advance);
-        }
-        return true;
-      }
-      stop();
-      return false;
-    }
-
-    window.addEventListener('wheel', event => {
-      if (event.defaultPrevented || !event.cancelable || event.ctrlKey || event.shiftKey || event.target.closest?.(nativeInput)) return;
-      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
-      if (Math.abs(event.deltaY) > Math.abs(event.deltaX) && pace(event.deltaY * unit)) event.preventDefault();
-    }, { passive: false });
-
-    let touch;
-    window.addEventListener('touchstart', event => {
-      const point = event.touches[0];
-      touch = event.touches.length === 1 && !event.target.closest?.(nativeInput)
-        ? { x: point.clientX, y: point.clientY, captured: false } : undefined;
-    }, { passive: true });
-    window.addEventListener('touchmove', event => {
-      if (!touch || event.defaultPrevented || !event.cancelable || event.touches.length !== 1) return;
-      const point = event.touches[0];
-      const delta = touch.y - point.clientY;
-      const vertical = Math.abs(delta) > Math.abs(touch.x - point.clientX);
-      touch.x = point.clientX;
-      touch.y = point.clientY;
-      if (!delta) return;
-      if ((touch.captured || vertical) && pace(delta)) {
-        touch.captured = true;
-        event.preventDefault();
-      } else if (touch.captured) {
-        // Keep the current swipe usable after it leaves the reading area.
-        stop();
-        window.scrollBy({ top: delta, behavior: 'instant' });
-        event.preventDefault();
-      }
-    }, { passive: false });
-
-    window.addEventListener('keydown', event => {
-      if (event.key === 'Escape') stop();
-      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.target.closest?.(nativeInput + ', button, a, summary')) return;
-      const page = window.innerHeight * .85;
-      const delta = {ArrowDown: 48, ArrowUp: -48, PageDown: page, PageUp: -page, ' ': event.shiftKey ? -page : page}[event.key];
-      if (pace(delta)) event.preventDefault();
-    });
-
-    reducedMotion.addEventListener('change',stop);
-    window.addEventListener('hashchange',stop);
-  }
-
-  enableReadingScroll();
 
   const hero = document.querySelector('.hero-image');
   const depths = new Set();
@@ -423,7 +272,6 @@
     } else if (hero) hero.style.removeProperty('--parallax');
 
     const viewport = window.innerHeight;
-    if (!reducedMotion.matches) for (const story of stories) paintStory(story,viewport);
     if (y > 0) interacted = true;
     const scrollable = root.scrollHeight - viewport;
     if (!interacted || scrollable <= 0) return;
@@ -442,8 +290,5 @@
   window.addEventListener('scroll',schedule,{passive:true});
   wide.addEventListener('change',schedule);
   window.addEventListener('resize',schedule,{passive:true});
-  storyWide.addEventListener('change',updateStoryMode);
-  storyMobile.addEventListener('change',updateStoryMode);
-  reducedMotion.addEventListener('change',updateStoryMode);
-  updateStoryMode();
+  reducedMotion.addEventListener('change',schedule);
 })();
