@@ -168,17 +168,6 @@ function home(plusPrice) {
 
 ${plans(plusPrice)}
 
-  <section class="section credibility" aria-labelledby="credibility-title"><div class="wrap credibility-grid">
-    <div class="section-heading">
-      <h2 id="credibility-title">Quem oferece a assinatura</h2>
-      <p class="intro">Você escolhe a modalidade e vê os dados da empresa, o valor e o resumo da assinatura no ambiente de contratação.</p>
-    </div>
-    <div class="credibility-detail">
-      <strong>Rede Samed Saúde Ltda.</strong><p>CNPJ 52.232.414/0001-40</p>
-      <a class="text-link" href="https://start.redesamed.com.br/parceirodc#coberturas" target="_blank" rel="noopener" data-route>Conferir a oferta da Rede Samed <span aria-hidden="true">↗</span></a>
-    </div>
-  </div></section>
-
   <section class="section decision" id="como-funciona" aria-labelledby="decision-title"><div class="wrap">
     <div class="section-heading"><h2 id="decision-title">Como contratar em três passos</h2></div>
     <ol class="decision-grid">

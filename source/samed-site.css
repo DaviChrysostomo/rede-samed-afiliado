@@ -238,26 +238,23 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
 .page-home .video-layout .button{margin:4px 0 16px}
 @media(min-width:660px){.plan-offers,.benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.benefit-card{grid-template-columns:105px minmax(0,1fr)}.page-home .video-layout .button{margin:12px 0 0}}
 @media(max-width:550px){.mobile-contract .button{padding-inline:12px}}
-.care-focus-grid,.credibility-grid,.decision-grid{display:grid;gap:14px}
-.care-focus-card,.credibility-detail,.decision-grid li{
+.care-focus-grid,.decision-grid{display:grid;gap:14px}
+.care-focus-card,.decision-grid li{
   min-width:0;padding:clamp(20px,4vw,35px);border:1px solid var(--line);border-radius:18px;background:#fff
 }
 .care-focus-card{display:grid;align-content:start;gap:12px}
 .care-focus-card img{width:50px;height:50px;object-fit:contain}
 .care-focus-card h3{font-size:clamp(1.15rem,3vw,1.55rem)}
-.care-focus-card p,.decision-grid p,.credibility-detail p,.care-focus-emotional{background:#e3f2df;border-color:#c1ddbe}
+.care-focus-emotional{background:#e3f2df;border-color:#c1ddbe}
 .decision{background:#edf4eb}
-.decision-grid p,.credibility-detail p{margin-top:7px}
-.credibility-detail{align-self:center}
-.credibility-detail .text-link{margin-top:12px}
+.decision-grid p{margin-top:7px}
 .decision-grid{margin:0;padding:0;list-style:none;counter-reset:decision}
 .decision-grid li{counter-increment:decision}
 .decision-grid li::before{content:counter(decision);display:grid;place-items:center;width:31px;height:31px;margin-bottom:11px;border-radius:50%;background:#ddf0d9;color:var(--deep);font-weight:750}
 .mobile-contract{display:none}
 @media(min-width:660px){
- .care-focus-grid,.credibility-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .care-focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .decision-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .credibility-grid .section-heading{margin-bottom:0}
 }
 @media(max-width:789px){
  .home-hero .hero-grid{padding-top:30px;gap:20px}
