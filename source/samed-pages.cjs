@@ -17,7 +17,7 @@ function plans(plusPrice) {
       <ul class="plan-features" role="list">
         ${planBenefits.map(({label,detail,plusOnly}) => {
           const available = !plusOnly || id === 'plus';
-          return `<li class="${available ? 'plan-feature' : 'plan-feature is-unavailable'}">
+          return `<li class="${available ? (plusOnly ? 'plan-feature is-plus-extra' : 'plan-feature') : 'plan-feature is-unavailable'}">
             <span class="plan-status" aria-hidden="true">${available ? '✓' : '–'}</span>
             <span>${!available ? '<span class="plan-unavailable-text">Exclusivo do Plus. </span>' : ''}<span class="plan-feature-name">${label}</span>${detail ? ' <span class="plan-feature-detail">· '+detail+'</span>' : ''}</span>
           </li>`;
@@ -41,7 +41,7 @@ function plans(plusPrice) {
     </div></section>`;
 }
 
-function partnerMarquee() {
+function partnerLogos() {
   const hospitals = [
     ['Hospital_Sirio_Libanes', 'Hospital Sírio-Libanês'],
     ['Hospital_Moinhos_de_Vento', 'Hospital Moinhos de Vento'],
@@ -54,14 +54,7 @@ function partnerMarquee() {
     ['Bronstein', 'Bronstein']
   ];
   const logos = hospitals.map(([file,name]) => '<li>'+img('parceiros/'+file+'.svg',name,'width="152" height="60" loading="lazy"')+'</li>').join('');
-  return `<div class="partner-marquee">
-    <div class="partner-viewport" data-marquee role="region" aria-labelledby="network-title" aria-description="Pressione Enter ou Espaço para pausar ou retomar o movimento." tabindex="0">
-      <div class="partner-track">
-        <ul class="partner-list" role="list">${logos}</ul>
-        <ul class="partner-list partner-list-copy" aria-hidden="true">${logos}</ul>
-      </div>
-    </div>
-  </div>`;
+  return '<ul class="partner-list" role="list" aria-label="Hospitais e laboratórios">'+logos+'</ul>';
 }
 
 function benefitStrip() {
@@ -108,10 +101,10 @@ function home(plusPrice) {
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow"><i></i> Rede Samed · Benefícios de saúde</p>
-        <h1>Cuide da sua saúde com uma <em>assinatura de benefícios acessível</em></h1>
-        <p class="hero-intro">Tenha acesso a plantão médico online 24h, psicologia por agendamento, consultas e exames presenciais e descontos em medicamentos na rede.</p>
+        <h1>Sua saúde merece cuidado. <em>Seu orçamento também.</em></h1>
+        <p class="hero-intro">Tenha acesso a atendimento médico online 24h, psicologia por agendamento e opções de consultas e exames presenciais com condições diferenciadas.</p>
         <p class="hero-price">A partir de <strong>R$ 29,90</strong> <span>por mês, por pessoa</span></p>
-        <div class="hero-actions"><a class="button button--primary" href="#planos" data-route data-cta-navigation="hero" data-hero-primary>Conhecer os planos e benefícios <span aria-hidden="true">↓</span></a><a class="text-link" href="#como-funciona" data-route data-cta-navigation="hero_secundario">Entenda como funciona <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-actions"><a class="button button--primary" href="#planos" data-route data-cta-navigation="hero" data-hero-primary>Conhecer planos e benefícios <span aria-hidden="true">↓</span></a><a class="text-link" href="#como-funciona" data-route data-cta-navigation="hero_secundario">Entenda como funciona <span aria-hidden="true">↓</span></a></div>
         <p class="note hero-kind">Carência zero após ativação. Consultas e exames presenciais com coparticipação.</p>
       </div>
       <div class="hero-visual home-visual"><div class="photo-field" aria-hidden="true"></div>${portrait('home','')}</div>
@@ -124,19 +117,27 @@ function home(plusPrice) {
     <div class="section-heading"><h2 id="story-title">O que a assinatura oferece</h2></div>
     <div class="care-focus-grid main-benefits">
       <article class="care-focus-card" id="telemedicina" aria-labelledby="care-title">
+        ${img('internacional/Clinica_Online_24h.svg','','width="42" height="42" loading="lazy"')}
         <h3 id="care-title">Saúde médica</h3>
-        <p>Fale com um médico pelo plantão online 24h ou agende entre 27 especialidades, como cardiologia e pediatria. A rede também oferece consultas presenciais e exames em clínicas e laboratórios, com coparticipação.</p>
+        <p>Plantão online 24h, 27 especialidades por agendamento e consultas e exames presenciais com coparticipação.</p>
+        <a class="text-link" href="#faq-atendimento-medico" data-route>Como funciona o atendimento <span aria-hidden="true">↓</span></a>
       </article>
       <article class="care-focus-card care-focus-emotional" id="psicologia" aria-labelledby="mental-title">
+        ${img('internacional/Atendimento_Psicologico.svg','','width="42" height="42" loading="lazy"')}
         <h3 id="mental-title">Saúde emocional</h3>
-        <p>Agende atendimento em psicologia ou psiquiatria no Essencial ou no Plus. A Rede Samed informa o formato, a frequência e eventual cobrança por sessão.</p>
+        <p>Psicologia e psiquiatria por agendamento, conforme a disponibilidade e as condições de cada serviço.</p>
+        <a class="text-link" href="#faq-psicologia" data-route>Como agendar as sessões <span aria-hidden="true">↓</span></a>
       </article>
       <article class="care-focus-card">
+        ${img('home/Carencia_Zero_Relogio.svg','','width="42" height="42" loading="lazy"')}
         <h3>Economia e conveniência</h3>
-        <p>Consulte quanto vai pagar pela consulta ou pelo exame antes de marcar. Em farmácias participantes, você também tem descontos em medicamentos elegíveis.</p>
+        <p>Condições da rede para consultas e exames, além de descontos em medicamentos elegíveis nas farmácias participantes.</p>
+        <a class="text-link" href="#faq-coparticipacao" data-route>Entenda os valores <span aria-hidden="true">↓</span></a>
       </article>
     </div>
   </div></section>
+
+  ${video('home','Como funciona a Rede Samed','Conheça os caminhos para falar com um médico, agendar um atendimento e encontrar a rede.',{action:cta('Escolher minha assinatura','video',{action:'planos'})})}
 
   <section class="section decision" id="como-funciona" aria-labelledby="decision-title"><div class="wrap">
     <div class="section-heading"><h2 id="decision-title">Como funciona a assinatura</h2></div>
@@ -145,20 +146,16 @@ function home(plusPrice) {
       <li><strong>Faça sua contratação</strong><p>Preencha o cadastro no ambiente da Rede Samed. Antes de pagar, revise os valores e as condições no resumo da assinatura.</p></li>
       <li><strong>Use seus benefícios</strong><p>Após a ativação, acesse a área do cliente para o atendimento online. Para agendar ou usar a rede presencial, confira os horários, a disponibilidade e os valores com o prestador.</p></li>
     </ol>
-    <a class="button button--outline decision-cta" href="#planos" data-route data-cta-navigation="como_funciona">Comparar benefícios <span aria-hidden="true">↓</span></a>
+    <a class="button button--outline decision-cta" href="#planos" data-route data-cta-navigation="como_funciona">Comparar planos <span aria-hidden="true">↓</span></a>
   </div></section>
-
-  <section class="section network-section" id="rede" aria-labelledby="network-title"><div class="wrap">
-    <div class="section-heading">
-      <h2 id="network-title">Hospitais e laboratórios</h2>
-      <p class="intro">A rede inclui hospitais, clínicas e laboratórios em todo o Brasil. Ao consultar a Rede Samed, informe sua cidade e o procedimento. Confirme com a unidade se o serviço está disponível pela sua modalidade e qual valor se aplica.</p>
-    </div>
-    ${partnerMarquee()}
-  </div></section>
-
-  ${video('home','Como funciona a Rede Samed','Conheça os caminhos para falar com um médico, agendar um atendimento e encontrar a rede.',{action:cta('Escolher minha assinatura','video',{action:'planos'})})}
 
 ${plans(plusPrice)}
+
+  <section class="section network-section" id="rede" aria-labelledby="network-title"><div class="wrap">
+    <div class="section-heading"><h2 id="network-title">Hospitais, clínicas e laboratórios</h2></div>
+    ${partnerLogos()}
+    <p class="intro network-availability">A disponibilidade varia conforme a região, a unidade e as condições da assinatura. Antes de agendar, confirme com o prestador se ele oferece o serviço pela Rede Samed e qual valor se aplica.</p>
+  </div></section>
 
   <section class="section benefits" id="beneficios" aria-labelledby="benefits-title"><div class="wrap">
     <div class="section-heading">
@@ -169,7 +166,7 @@ ${plans(plusPrice)}
     ${benefitGroup('Exclusivos do Plus','benefits-plus',plusBenefits)}
   </div></section>
 
-  ${faq(homeFaq.map(([question,answer]) => [question,answer.replaceAll('{{plus}}',plusPrice)]),'Perguntas frequentes','Respostas sobre agendamento, rede, preços, coparticipação e contratação.')}
+  ${faq(homeFaq.map(([question,answer,id]) => [question,answer.replaceAll('{{plus}}',plusPrice),id]),'Perguntas frequentes','Respostas sobre agendamento, rede, preços, coparticipação e contratação.')}
   ${close('Sua assinatura Rede Samed','Escolha a modalidade para você ou para quem você ama. A assinatura é feita diretamente com a Rede Samed.','Escolher minha assinatura',{action:'planos'})}
   <aside class="mobile-contract" data-mobile-contract aria-label="Contratar benefícios" hidden>
     <div><small>A partir de</small><strong>R$ 29,90 <span>/ mês por pessoa</span></strong></div>

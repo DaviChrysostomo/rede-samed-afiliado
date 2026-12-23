@@ -187,20 +187,12 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
  .benefit-strip:hover .benefit-strip-track{animation-play-state:paused}
 }
 .network-section{background:#f4f8f2}
-.partner-viewport{overflow:hidden;container-type:inline-size}
-.partner-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0;padding:0;list-style:none}
-.partner-list li{display:grid;place-items:center;min-height:105px;padding:12px;background:white;border:1px solid var(--line);border-radius:14px}
+.partner-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.partner-list li{display:grid;place-items:center;min-height:96px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px}
 .partner-list img{width:min(100%,152px);height:60px;object-fit:contain}
-.partner-list-copy{display:none}
-@media(prefers-reduced-motion:no-preference){
- .partner-marquee .partner-track{display:flex;width:max-content;animation:partner-loop 52s linear infinite}
- .partner-marquee .partner-list{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:max(100vw,1854px);width:max(100cqw,1854px);padding-right:12px}
- .partner-viewport{cursor:pointer}
- .partner-viewport.is-paused .partner-track{animation-play-state:paused}
-}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
- .partner-viewport:hover .partner-track{animation-play-state:paused}
-}
+.network-availability{margin-top:16px}
+@media(min-width:600px){.partner-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:980px){.partner-list{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @keyframes partner-loop{to{transform:translateX(-50%)}}
 .plan-offers{display:grid;gap:18px}
 .plan-offer{
@@ -225,6 +217,7 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
 .plan-feature.is-unavailable{color:#57655b}
 .is-unavailable .plan-status{background:#e5ebe5;color:#46564a}
 .is-unavailable .plan-feature-name{text-decoration:line-through}
+.plan-offer--plus .is-plus-extra .plan-feature-name{color:#c7f7c5;font-weight:740}
 .plan-unavailable-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .plan-offer .button{width:100%;min-height:49px;margin-top:auto;border-radius:100px}
 .plans-note{margin-top:14px}
@@ -255,6 +248,9 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
 .decision{background:#edf4eb}
 .decision-cta{margin-top:18px}
 .main-benefits p,.decision-grid p{color:var(--body)}
+.main-benefits .care-focus-card{grid-template-rows:auto auto 1fr auto}
+.main-benefits .care-focus-card img{width:42px;height:42px;object-fit:contain}
+.main-benefits .text-link{justify-self:start}
 .decision-grid p{margin-top:7px}
 .decision-grid{margin:0;padding:0;list-style:none;counter-reset:decision}
 .decision-grid li{counter-increment:decision}

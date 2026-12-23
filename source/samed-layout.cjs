@@ -40,7 +40,7 @@ function video(page, title, copy, {action = ''} = {}) {
     '<button type="button" class="play" aria-label="Reproduzir vídeo: '+labels[page]+'" hidden><span aria-hidden="true">▶</span></button><video controls playsinline preload="none" hidden aria-label="'+labels[page]+'" data-desktop="'+base+'video-desktop.mp4" data-mobile="'+base+'video-mobile.mp4"></video><p class="video-error" role="status" hidden>O vídeo não carregou. <button type="button" class="quiet" data-retry>Tentar novamente</button></p><noscript><a class="video-fallback" href="'+base+'video-desktop.mp4">Assistir ao vídeo</a></noscript></figure></div></section>';
 }
 function faq(items, title='Perguntas frequentes', intro='Confira as condições antes de contratar.') {
-  return '<section class="section faq-section" id="perguntas"><div class="wrap faq-layout">'+heading(title,intro)+'<div class="accordion">'+items.map(([question,answer]) => '<details><summary>'+question+'<span aria-hidden="true"></span></summary><p>'+answer+'</p></details>').join('')+'</div></div></section>';
+  return '<section class="section faq-section" id="perguntas"><div class="wrap faq-layout">'+heading(title,intro)+'<div class="accordion">'+items.map(([question,answer,id]) => '<details><summary>'+question+'<span aria-hidden="true"></span></summary><p'+(id?' id="'+esc(id)+'"':'')+'>'+answer+'</p></details>').join('')+'</div></div></section>';
 }
 function specialties() {
   return '<ul class="chips" aria-label="Exemplos de especialidades">'+specialty.map(label => '<li>'+label+'</li>').join('')+'</ul>';
