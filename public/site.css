@@ -234,22 +234,39 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
 .network-section,.mental-health{background:#f4f8f2}
 .network-actions{display:flex;flex-wrap:wrap;gap:10px}
 .network-actions .button{white-space:normal}
+.partner-marquee{margin-bottom:20px}
+.partner-marquee h3{font-size:1rem;margin-bottom:10px}
+.partner-viewport{overflow:hidden;container-type:inline-size}
+.partner-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0;padding:0;list-style:none}
+.partner-list li{display:grid;place-items:center;min-height:105px;padding:12px;background:white;border:1px solid var(--line);border-radius:14px}
+.partner-list img{width:min(100%,152px);height:60px;object-fit:contain}
+.partner-list-copy{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .partner-marquee .partner-track{display:flex;width:max-content;animation:partner-loop 52s linear infinite}
+ .partner-marquee .partner-list{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:max(100vw,1854px);width:max(100cqw,1854px);padding-right:12px}
+ .partner-viewport{cursor:pointer}
+ .partner-viewport.is-paused .partner-track{animation-play-state:paused}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .partner-viewport:hover .partner-track{animation-play-state:paused}
+}
+@keyframes partner-loop{to{transform:translateX(-50%)}}
 .mental-health .section-heading{margin-bottom:0}
 .mental-health .text-link{margin-top:12px}
 .compare-summary{display:block;margin:8px 0;color:var(--body);font-size:.85rem;line-height:1.35;font-weight:500}
 @media(max-width:550px){.network-actions .button{width:100%;justify-content:space-between}
 .mobile-contract .button{padding-inline:12px}}
-.care-focus-grid,.value-grid,.credibility-grid,.decision-grid{display:grid;gap:14px}
-.care-focus-card,.value-card,.credibility-detail,.decision-grid li{
+.care-focus-grid,.credibility-grid,.decision-grid{display:grid;gap:14px}
+.care-focus-card,.credibility-detail,.decision-grid li{
   min-width:0;padding:clamp(20px,4vw,35px);border:1px solid var(--line);border-radius:18px;background:#fff
 }
 .care-focus-card{display:grid;align-content:start;gap:12px}
 .care-focus-card img{width:50px;height:50px;object-fit:contain}
-.care-focus-card h3,.value-card h3{font-size:clamp(1.15rem,3vw,1.55rem)}
-.care-focus-card p,.value-card p,.decision-grid p,.credibility-detail p,.benefit-details li p{color:var(--body)}
+.care-focus-card h3{font-size:clamp(1.15rem,3vw,1.55rem)}
+.care-focus-card p,.decision-grid p,.credibility-detail p,.benefit-details li p{color:var(--body)}
 .care-focus-emotional{background:#e3f2df;border-color:#c1ddbe}
-.value-section,.decision{background:#edf4eb}
-.value-card p,.decision-grid p,.credibility-detail p{margin-top:7px}
+.decision{background:#edf4eb}
+.decision-grid p,.credibility-detail p{margin-top:7px}
 .credibility-detail{align-self:center}
 .credibility-detail .text-link{margin-top:12px}
 .benefit-details{margin-top:29px;padding:13px 18px;border:1px solid var(--line);background:#f8fbf7;border-radius:14px}
@@ -261,7 +278,7 @@ html:not(.js) .nav-toggle{display:none}@media(max-width:929px){.js .topbar nav:n
 .decision-grid li::before{content:counter(decision);display:grid;place-items:center;width:31px;height:31px;margin-bottom:11px;border-radius:50%;background:#ddf0d9;color:var(--deep);font-weight:750}
 .mobile-contract{display:none}
 @media(min-width:660px){
- .care-focus-grid,.value-grid,.credibility-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .care-focus-grid,.credibility-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .decision-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .credibility-grid .section-heading{margin-bottom:0}
 }

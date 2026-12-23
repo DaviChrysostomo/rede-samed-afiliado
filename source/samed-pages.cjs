@@ -64,6 +64,30 @@ function cardsCarousel(cards,labelId) {
   </div>`;
 }
 
+function partnerMarquee() {
+  const hospitals = [
+    ['Hospital_Sirio_Libanes', 'Hospital Sírio-Libanês'],
+    ['Hospital_Moinhos_de_Vento', 'Hospital Moinhos de Vento'],
+    ['Hospital_Samaritano', 'Hospital Samaritano'],
+    ['Rede_DOr', 'Rede D’Or'],
+    ['Grupo_Fleury', 'Grupo Fleury'],
+    ['Lavoisier', 'Lavoisier'],
+    ['Labs_a_Plus', 'Labs a+'],
+    ['Dasa', 'Dasa'],
+    ['Bronstein', 'Bronstein']
+  ];
+  const logos = hospitals.map(([file,name]) => '<li>'+img('parceiros/'+file+'.svg',name,'width="152" height="60" loading="lazy"')+'</li>').join('');
+  return `<div class="partner-marquee">
+    <h3 id="partner-title">Redes e laboratórios parceiros</h3>
+    <div class="partner-viewport" role="region" aria-labelledby="partner-title" aria-description="Pressione Enter ou Espaço para pausar ou retomar o movimento." tabindex="0">
+      <div class="partner-track">
+        <ul class="partner-list" role="list">${logos}</ul>
+        <ul class="partner-list partner-list-copy" aria-hidden="true">${logos}</ul>
+      </div>
+    </div>
+  </div>`;
+}
+
 function home(plusPrice) {
   const stories = [
     ['carteirinha', 'Quando a consulta fica para depois', 'Você precisa marcar uma consulta, mas adia porque ainda não sabe quanto vai custar ou onde pode ser atendido. Com a Samed, você pode consultar a rede e verificar o valor antes de marcar.'],
@@ -99,6 +123,7 @@ function home(plusPrice) {
       <h2 id="network-title">Confira onde você pode ser atendido na sua cidade.</h2>
       <p class="intro">Pesquise pelo serviço que precisa e confirme com a unidade se o atendimento está disponível pela Rede Samed. A participação e os valores variam conforme o prestador e o procedimento.</p>
     </div>
+    ${partnerMarquee()}
     <div class="network-actions">
       <a class="button button--outline" href="${networkDirectory}" target="_blank" rel="noopener">Buscar hospitais e clínicas <span aria-hidden="true">↗</span></a>
       <a class="button button--outline" href="${examDirectory}" target="_blank" rel="noopener">Buscar laboratórios e exames <span aria-hidden="true">↗</span></a>
@@ -145,17 +170,6 @@ function home(plusPrice) {
   </section>
 
 ${plans(plusPrice)}
-
-  <section class="section value-section" aria-labelledby="value-title"><div class="wrap">
-    <div class="section-heading" data-reveal>
-      <h2 id="value-title">Quanto você paga por mês. Quanto paga quando usa.</h2>
-      <p class="intro">Para comparar com o atendimento particular, some a mensalidade aos valores dos serviços que você pretende usar. Comece pela consulta ou pelo exame que já tem em mente.</p>
-    </div>
-    <div class="value-grid">
-      <article class="value-card"><h3>O valor da assinatura</h3><p>O Essencial custa <strong>R$ 29,90 por mês, por pessoa</strong>. Se a assinatura for para a família, considere o valor de cada pessoa no total mensal.</p></article>
-      <article class="value-card"><h3>O valor na hora de usar</h3><p>Consultas e exames presenciais têm coparticipação conforme as condições do serviço. Confirme quanto vai pagar com o prestador antes de marcar.</p></article>
-    </div>
-  </div></section>
 
   <section class="section credibility" aria-labelledby="credibility-title"><div class="wrap credibility-grid">
     <div class="section-heading" data-reveal>

@@ -263,6 +263,19 @@
     updateControls();
   }
 
+  const partnerViewport = document.querySelector('.partner-viewport');
+  if (partnerViewport) {
+    const toggleMarquee = () => {
+      if (!reducedMotion.matches) partnerViewport.classList.toggle('is-paused');
+    };
+    partnerViewport.addEventListener('click',toggleMarquee);
+    partnerViewport.addEventListener('keydown',event => {
+      if (reducedMotion.matches || event.repeat || !['Enter',' '].includes(event.key)) return;
+      event.preventDefault();
+      toggleMarquee();
+    });
+  }
+
   const hero = document.querySelector('.hero-image');
   const depths = new Set();
   let pending = false;
