@@ -22,8 +22,8 @@ function img(path, alt = '', attributes = '') {
 function iconCards(group, items) {
   return '<div class="icon-grid">'+items.map(([icon,title,copy]) => '<article class="icon-card" data-reveal>'+img(group+'/'+icon+'.svg','','width="52" height="52" loading="lazy"')+'<h3>'+title+'</h3><p>'+copy+'</p></article>').join('')+'</div>';
 }
-function heading(title, copy = '', label = '') {
-  return '<div class="section-heading" data-reveal>'+(label?'<p class="eyebrow">'+label+'</p>':'')+'<h2>'+title+'</h2>'+(copy?'<p class="intro">'+copy+'</p>':'')+'</div>';
+function heading(title, copy = '') {
+  return '<div class="section-heading" data-reveal><h2>'+title+'</h2>'+(copy?'<p class="intro">'+copy+'</p>':'')+'</div>';
 }
 function portrait(page, alt) {
   return '<picture class="hero-image"><source media="(max-width: 630px)" srcset="./media/'+page+'/hero-mobile.webp">'+img(page+'/hero.webp',alt,'fetchpriority="high"')+'</picture>';
@@ -31,10 +31,10 @@ function portrait(page, alt) {
 function video(page, title, copy, {action = ''} = {}) {
   const labels = { home: 'Planos e benefícios', internacional: 'Rede Samed Internacional' };
   const base = './media/'+page+'/';
-  const intro = heading(title,copy,'Vídeo institucional');
+  const intro = heading(title,copy);
   return '<section class="section video-section" id="video"><div class="wrap video-layout">'+(action ? '<div>'+intro+action+'</div>' : intro)+
     '<figure class="video-shell" data-player data-video="'+page+'"><picture class="video-cover"><source media="(max-width: 630px)" srcset="'+base+'capa-mobile.webp">'+img(page+'/capa-desktop.webp','','loading="lazy"')+'</picture>'+
-    '<button type="button" class="play" aria-label="Reproduzir vídeo: '+labels[page]+'" hidden><span aria-hidden="true">▶</span></button><video controls playsinline preload="none" hidden aria-label="'+labels[page]+'" data-desktop="'+base+'video-desktop.mp4" data-mobile="'+base+'video-mobile.mp4"></video><p class="video-error" role="status" hidden>O vídeo não carregou. <button type="button" class="quiet" data-retry>Tentar novamente</button></p><noscript><a class="video-fallback" href="'+base+'video-desktop.mp4">Abrir vídeo institucional</a></noscript></figure></div></section>';
+    '<button type="button" class="play" aria-label="Reproduzir vídeo: '+labels[page]+'" hidden><span aria-hidden="true">▶</span></button><video controls playsinline preload="none" hidden aria-label="'+labels[page]+'" data-desktop="'+base+'video-desktop.mp4" data-mobile="'+base+'video-mobile.mp4"></video><p class="video-error" role="status" hidden>O vídeo não carregou. <button type="button" class="quiet" data-retry>Tentar novamente</button></p><noscript><a class="video-fallback" href="'+base+'video-desktop.mp4">Assistir ao vídeo</a></noscript></figure></div></section>';
 }
 function faq(items, title='Perguntas frequentes', intro='Confira as condições antes de contratar.') {
   return '<section class="section faq-section" id="perguntas"><div class="wrap faq-layout">'+heading(title,intro)+'<div class="accordion">'+items.map(([question,answer]) => '<details><summary>'+question+'<span aria-hidden="true"></span></summary><p>'+answer+'</p></details>').join('')+'</div></div></section>';

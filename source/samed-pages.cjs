@@ -90,7 +90,7 @@ function home(plusPrice) {
         <div class="hero-actions">${cta('Quero cuidar da minha saúde','hero')}<a class="text-link" href="#beneficios" data-route>Conhecer todos os benefícios <span aria-hidden="true">↓</span></a></div>
         <p class="note hero-kind">Carência zero após ativação. Consultas e exames presenciais com coparticipação.</p>
       </div>
-      <div class="hero-visual home-visual"><div class="photo-field" aria-hidden="true"></div>${portrait('home','Imagem institucional da Rede Samed')}</div>
+      <div class="hero-visual home-visual"><div class="photo-field" aria-hidden="true"></div>${portrait('home','')}</div>
     </div>
   </section>
 
@@ -185,7 +185,7 @@ function international() {
   const body = `
     <section class="hero hero--global"><div class="wrap hero-grid"><div class="hero-copy"><p class="eyebrow"><i></i> Rede Samed Internacional</p><h1>Seu cuidado<br>atravessa <em>fronteiras.</em></h1><p class="hero-intro">Conte com atendimento online e benefícios de saúde em mais de 12 países, conforme as condições do serviço.</p><div class="hero-actions">${cta('Assinar agora','hero')}<a class="text-link" href="#cobertura" data-route>Ver cobertura <span aria-hidden="true">↓</span></a></div></div>
     <div class="hero-visual global-visual"><div class="orbit" aria-hidden="true"></div>${portrait('internacional','Parceiro da Rede Samed Internacional')}${img('internacional/Globo_Internacional.svg','','class="orbit-icon" width="62" height="62"')}<div class="visual-label"><span class="live-dot" aria-hidden="true"></span><div><strong>Mais de 12 países</strong><small>Consulte seu destino</small></div></div></div></div></section>
-    <section class="section global-coverage" id="cobertura"><div class="wrap">${heading('Benefícios para quando você está fora','Confira o atendimento disponível no seu destino e as condições da oferta antes de viajar.','Proteção internacional')}${iconCards('internacional',internationalBenefits)}</div></section>
+    <section class="section global-coverage" id="cobertura"><div class="wrap">${heading('Benefícios para quando você está fora','Confira o atendimento disponível no seu destino e as condições da oferta antes de viajar.')}${iconCards('internacional',internationalBenefits)}</div></section>
     ${video('internacional','Conheça a Rede Samed Internacional','Veja como funciona o atendimento quando você está em um destino atendido.')}
     <section class="section travel"><div class="wrap travel-panel"><div>${heading('Antes de viajar, confira a cobertura','Confirme o país de destino, quais atendimentos estão disponíveis e como acessar cada serviço.')}</div><ol><li>Verifique se o destino é atendido.</li><li>Confira a disponibilidade de clínica online, especialidades e atendimento psicológico.</li><li>Leia as condições de reembolso, assistência e descontos.</li></ol></div></section>
     ${faq(internationalFaq)}

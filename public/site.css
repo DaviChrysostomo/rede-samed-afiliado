@@ -68,7 +68,7 @@ h3{font-size:1.15rem;line-height:1.22;letter-spacing:-.028em}
 .icon-card img{object-fit:contain;margin:0 0 12px}
 .icon-card p{margin-top:7px;color:var(--body);font-size:.87rem}
 .video-section{background:#10261a;color:white}
-.video-section .intro,.video-section .eyebrow{color:#c0d6c2}
+.video-section .intro{color:#c0d6c2}
 .video-layout{display:grid;align-items:center;gap:8px}
 .video-shell{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;aspect-ratio:16 / 9;background:#08110b;border:1px solid #4a6350}
 .video-cover,.video-cover img,.video-shell video{width:100%;height:100%}
